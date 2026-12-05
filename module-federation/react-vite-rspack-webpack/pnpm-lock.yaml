@@ -13,13 +13,13 @@ importers:
         version: 1.9.3(rollup@4.60.2)
       vite-plugin-zephyr:
         specifier: latest
-        version: 1.5.0(@module-federation/vite@1.9.3(rollup@4.60.2))(rollup@4.60.2)(supports-color@8.1.1)(vite@7.3.2(@types/node@25.6.0)(jiti@2.7.0)(terser@5.46.2))
+        version: 1.9.0(@module-federation/vite@1.9.3(rollup@4.60.2))(rollup@4.60.2)(supports-color@8.1.1)(vite@7.3.2(@types/node@25.6.0)(jiti@2.7.0)(terser@5.46.2))
       zephyr-rspack-plugin:
         specifier: latest
-        version: 1.5.0(@rspack/core@1.7.11)(supports-color@8.1.1)
+        version: 1.9.0(@rspack/core@1.7.11)(supports-color@8.1.1)
       zephyr-webpack-plugin:
         specifier: latest
-        version: 1.5.0(supports-color@8.1.1)(webpack@5.106.2)
+        version: 1.9.0(supports-color@8.1.1)(webpack@5.106.2)
 
   host:
     dependencies:
@@ -142,16 +142,16 @@ importers:
         version: 19.2.3(@types/react@19.2.14)
       autoprefixer:
         specifier: ^10.4.21
-        version: 10.5.0(postcss@8.5.12)
+        version: 10.5.0(postcss@8.5.23)
       cross-env:
         specifier: ^10.1.0
         version: 10.1.0
       postcss:
         specifier: ^8.5.6
-        version: 8.5.12
+        version: 8.5.23
       postcss-loader:
         specifier: ^8.2.0
-        version: 8.2.1(@rspack/core@1.7.11)(postcss@8.5.12)(typescript@5.9.3)(webpack@5.106.2)
+        version: 8.2.1(@rspack/core@1.7.11)(postcss@8.5.23)(typescript@5.9.3)(webpack@5.106.2)
       react-refresh:
         specifier: ^0.18.0
         version: 0.18.0
@@ -200,7 +200,7 @@ importers:
         version: 19.2.3(@types/react@19.2.14)
       autoprefixer:
         specifier: ^10.4.21
-        version: 10.5.0(postcss@8.5.12)
+        version: 10.5.0(postcss@8.5.23)
       babel-loader:
         specifier: ^10.0.0
         version: 10.1.1(@babel/core@7.29.6(supports-color@8.1.1))(@rspack/core@1.7.11)(webpack@5.106.2)
@@ -215,10 +215,10 @@ importers:
         version: 5.6.7(@rspack/core@1.7.11)(webpack@5.106.2)
       postcss:
         specifier: ^8.5.6
-        version: 8.5.12
+        version: 8.5.23
       postcss-loader:
         specifier: ^8.2.0
-        version: 8.2.1(@rspack/core@1.7.11)(postcss@8.5.12)(typescript@5.9.3)(webpack@5.106.2)
+        version: 8.2.1(@rspack/core@1.7.11)(postcss@8.5.23)(typescript@5.9.3)(webpack@5.106.2)
       style-loader:
         specifier: ^4.0.0
         version: 4.0.0(webpack@5.106.2)
@@ -3077,8 +3077,8 @@ packages:
   mz@2.7.0:
     resolution: {integrity: sha512-z81GNO7nnYMEhrGh9LeymoE4+Yr0Wn5McHIZMK5cfQCl+NDX08sCZgUc9/6MHni9IWuFLm1Z3HTCXu2z9fN62Q==}
 
-  nanoid@3.3.11:
-    resolution: {integrity: sha512-N8SpfPUnUp1bK+PMYW8qSWdl9U+wwNWI4QKxOYDy9JAro3WMX7p2OeVRF9v+347pnakNevPmiHhNmZ2HbFA76w==}
+  nanoid@3.3.20:
+    resolution: {integrity: sha512-uKdg2G3GNCKQn9byYOpxbGqrT2fGO5KRt5J/8b3pok8rT6qxGWF6hxMyJiEYtAf+FVyYuD9hRaDqX5uPFYJ4ZQ==}
     engines: {node: ^10 || ^12 || ^13.7 || ^14 || >=15.0.1}
     hasBin: true
 
@@ -3330,8 +3330,8 @@ packages:
   postcss-value-parser@4.2.0:
     resolution: {integrity: sha512-1NNCs6uurfkVbeXG4S8JFT9t19m45ICnif8zWLd5oPSZ50QnwMfK+H3jv408d4jw/7Bttv5axS5IiHoLaVNHeQ==}
 
-  postcss@8.5.12:
-    resolution: {integrity: sha512-W62t/Se6rA0Az3DfCL0AqJwXuKwBeYg6nOaIgzP+xZ7N5BFCI7DYi1qs6ygUYT6rvfi6t9k65UMLJC+PHZpDAA==}
+  postcss@8.5.23:
+    resolution: {integrity: sha512-g50586zr4bZmwFiTlflMu8E0bDTb5I5gertgwAKmsdUlTQIhZtunzUlD1WSzwcVWPoAVpsrA6vlfCD7oXvRwgg==}
     engines: {node: ^10 || ^12 || >=14}
 
   powershell-utils@0.1.0:
@@ -3851,8 +3851,8 @@ packages:
     resolution: {integrity: sha512-BNGbWLfd0eUPabhkXUVm0j8uuvREyTh5ovRa/dyow/BqAbZJyC+5fU+IzQOzmAKzYqYRAISoRhdQr3eIZ/PXqg==}
     engines: {node: '>= 0.8'}
 
-  vite-plugin-zephyr@1.5.0:
-    resolution: {integrity: sha512-0U8HBD0BnNLt93z/SX+z6Qs8i7sghkeloZA+3CGPo13UB2C3uyNT9FTJgts+aX4nP6KB3OllOcMMrhsUBNZPmw==}
+  vite-plugin-zephyr@1.9.0:
+    resolution: {integrity: sha512-7PU3LuWixIpJ4Lyj/8CDmHHf+CF+4uttjk28RQ/hJfPce2yrsoOGtoV/GM9XDBdMeMg1R/4UsxVbqLfaaUcIng==}
     peerDependencies:
       '@module-federation/vite': ^1.13.2
       rollup: ^4.0.0
@@ -4055,24 +4055,24 @@ packages:
     resolution: {integrity: sha512-rVksvsnNCdJ/ohGc6xgPwyN8eheCxsiLM8mxuE/t/mOVqJewPuO1miLpTHQiRgTKCLexL4MeAFVagts7HmNZ2Q==}
     engines: {node: '>=10'}
 
-  zephyr-agent@1.5.0:
-    resolution: {integrity: sha512-ehb2DSm1mcd5Enu/jLI3BS/TRUtiPEZQZvedKbgQbykRQv7hJIpAixnfop8OFf1iRwTLVXVcc/twqQ1VimJ1Qw==}
+  zephyr-agent@1.9.0:
+    resolution: {integrity: sha512-77LdW+lF+nCBU1zT65Exmtljj2CrI1r2BSuPVpCTDAkuGemenmwHyaMp1HgnyJHSHWakdRYs4LizcpZvAry4dw==}
 
-  zephyr-edge-contract@1.5.0:
-    resolution: {integrity: sha512-yJCb7+t+PO7HPTftbELxn7WnV7wau+3IMUpCIpQCspFA5kifzYYs/c+K2qDktCDNfXhUmYSfNH9SB5muFct+MQ==}
+  zephyr-edge-contract@1.9.0:
+    resolution: {integrity: sha512-G93o2CkhTlJjyNem6cYx1nfnEYbWxDwHRrD6mgd/8+hF/OedxFhtTdSUzXf6YdRD8BtZUBzJOEDZEKTHeDEr6g==}
 
-  zephyr-rspack-plugin@1.5.0:
-    resolution: {integrity: sha512-LKc7Y0BytH8cH7YBgjaBhww7UxmGt90MMXX6LEqDYrVZWhnQXD/Bd+ODR+M82bIy7xh1LfefRTmebeK03C0vrQ==}
+  zephyr-rspack-plugin@1.9.0:
+    resolution: {integrity: sha512-0z1sU8KoPNNytCju4xZkJ3zGZcU07cS57g4mqy0CnuaidHvy+D9LRVOmQqX5sqjUnXCkunY+SHCnh4ZhGKyLMQ==}
     peerDependencies:
       '@rspack/core': ^1.0.0 || ^2.0.0-0
 
-  zephyr-webpack-plugin@1.5.0:
-    resolution: {integrity: sha512-dYx1DU2CJCLSC4+KM1XlS5C56G6he6gMUKp7U5LgRpCCW1u9CasdzMAhdxYLDRiDW4YhmoLmI6Drc0ys5YJpKg==}
+  zephyr-webpack-plugin@1.9.0:
+    resolution: {integrity: sha512-1uAIIqpSn0he7uAMgXtH+fvEZ8bJlIS1IfZ6wTb4CF6oWUhIs0wbGwu/+pMoxWPjLva+WcOfWjZ1YVRrLWhyzg==}
     peerDependencies:
       webpack: ^5.0.0
 
-  zephyr-xpack-internal@1.5.0:
-    resolution: {integrity: sha512-Bb0MiRLXvmUkzJyEICByitdnzI1ztcpt1NiCkVGjHjL3q8XgPtWEOa9XpRE1Z4BDM0UFF7nCEIkNdp4QdnrnQw==}
+  zephyr-xpack-internal@1.9.0:
+    resolution: {integrity: sha512-h6jXO1wiTByzN9Sb+uht/5jX8/5aMrL68s/a+rZkoOoyMx2u8NsP2bzMoXtrJw2mO8ZnIt+GQW4tALOgHBW1lw==}
 
   zod-validation-error@4.0.2:
     resolution: {integrity: sha512-Q6/nZLe6jxuU80qb/4uJ4t5v2VEZ44lzQjPDhYJNztRQ4wyWc6VF3D3Kb/fAuPetZQnhS3hnajCf9CsWesghLQ==}
@@ -6090,13 +6090,13 @@ snapshots:
 
   asynckit@0.4.0: {}
 
-  autoprefixer@10.5.0(postcss@8.5.12):
+  autoprefixer@10.5.0(postcss@8.5.23):
     dependencies:
       browserslist: 4.28.2
       caniuse-lite: 1.0.30001791
       fraction.js: 5.3.4
       picocolors: 1.1.1
-      postcss: 8.5.12
+      postcss: 8.5.23
       postcss-value-parser: 4.2.0
 
   axios@1.20.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1):
@@ -6354,12 +6354,12 @@ snapshots:
 
   css-loader@7.1.4(@rspack/core@1.7.11)(webpack@5.106.2):
     dependencies:
-      icss-utils: 5.1.0(postcss@8.5.12)
-      postcss: 8.5.12
-      postcss-modules-extract-imports: 3.1.0(postcss@8.5.12)
-      postcss-modules-local-by-default: 4.2.0(postcss@8.5.12)
-      postcss-modules-scope: 3.2.1(postcss@8.5.12)
-      postcss-modules-values: 4.0.0(postcss@8.5.12)
+      icss-utils: 5.1.0(postcss@8.5.23)
+      postcss: 8.5.23
+      postcss-modules-extract-imports: 3.1.0(postcss@8.5.23)
+      postcss-modules-local-by-default: 4.2.0(postcss@8.5.23)
+      postcss-modules-scope: 3.2.1(postcss@8.5.23)
+      postcss-modules-values: 4.0.0(postcss@8.5.23)
       postcss-value-parser: 4.2.0
       semver: 7.7.4
     optionalDependencies:
@@ -6985,9 +6985,9 @@ snapshots:
     dependencies:
       safer-buffer: 2.1.2
 
-  icss-utils@5.1.0(postcss@8.5.12):
+  icss-utils@5.1.0(postcss@8.5.23):
     dependencies:
-      postcss: 8.5.12
+      postcss: 8.5.23
 
   ignore@5.3.2: {}
 
@@ -7232,7 +7232,7 @@ snapshots:
       object-assign: 4.1.1
       thenify-all: 1.6.0
 
-  nanoid@3.3.11: {}
+  nanoid@3.3.20: {}
 
   natural-compare@1.4.0: {}
 
@@ -7386,30 +7386,30 @@ snapshots:
       pvutils: 1.1.5
       tslib: 2.8.1
 
-  postcss-import@15.1.0(postcss@8.5.12):
+  postcss-import@15.1.0(postcss@8.5.23):
     dependencies:
-      postcss: 8.5.12
+      postcss: 8.5.23
       postcss-value-parser: 4.2.0
       read-cache: 1.0.0
       resolve: 1.22.12
 
-  postcss-js@4.1.0(postcss@8.5.12):
+  postcss-js@4.1.0(postcss@8.5.23):
     dependencies:
       camelcase-css: 2.0.1
-      postcss: 8.5.12
+      postcss: 8.5.23
 
-  postcss-load-config@6.0.1(jiti@1.21.7)(postcss@8.5.12):
+  postcss-load-config@6.0.1(jiti@1.21.7)(postcss@8.5.23):
     dependencies:
       lilconfig: 3.1.3
     optionalDependencies:
       jiti: 1.21.7
-      postcss: 8.5.12
+      postcss: 8.5.23
 
-  postcss-loader@8.2.1(@rspack/core@1.7.11)(postcss@8.5.12)(typescript@5.9.3)(webpack@5.106.2):
+  postcss-loader@8.2.1(@rspack/core@1.7.11)(postcss@8.5.23)(typescript@5.9.3)(webpack@5.106.2):
     dependencies:
       cosmiconfig: 9.0.1(typescript@5.9.3)
       jiti: 2.6.1
-      postcss: 8.5.12
+      postcss: 8.5.23
       semver: 7.7.4
     optionalDependencies:
       '@rspack/core': 1.7.11
@@ -7417,30 +7417,30 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
-  postcss-modules-extract-imports@3.1.0(postcss@8.5.12):
+  postcss-modules-extract-imports@3.1.0(postcss@8.5.23):
     dependencies:
-      postcss: 8.5.12
+      postcss: 8.5.23
 
-  postcss-modules-local-by-default@4.2.0(postcss@8.5.12):
+  postcss-modules-local-by-default@4.2.0(postcss@8.5.23):
     dependencies:
-      icss-utils: 5.1.0(postcss@8.5.12)
-      postcss: 8.5.12
+      icss-utils: 5.1.0(postcss@8.5.23)
+      postcss: 8.5.23
       postcss-selector-parser: 7.1.1
       postcss-value-parser: 4.2.0
 
-  postcss-modules-scope@3.2.1(postcss@8.5.12):
+  postcss-modules-scope@3.2.1(postcss@8.5.23):
     dependencies:
-      postcss: 8.5.12
+      postcss: 8.5.23
       postcss-selector-parser: 7.1.1
 
-  postcss-modules-values@4.0.0(postcss@8.5.12):
+  postcss-modules-values@4.0.0(postcss@8.5.23):
     dependencies:
-      icss-utils: 5.1.0(postcss@8.5.12)
-      postcss: 8.5.12
+      icss-utils: 5.1.0(postcss@8.5.23)
+      postcss: 8.5.23
 
-  postcss-nested@6.2.0(postcss@8.5.12):
+  postcss-nested@6.2.0(postcss@8.5.23):
     dependencies:
-      postcss: 8.5.12
+      postcss: 8.5.23
       postcss-selector-parser: 6.1.2
 
   postcss-selector-parser@6.1.2:
@@ -7455,9 +7455,9 @@ snapshots:
 
   postcss-value-parser@4.2.0: {}
 
-  postcss@8.5.12:
+  postcss@8.5.23:
     dependencies:
-      nanoid: 3.3.11
+      nanoid: 3.3.20
       picocolors: 1.1.1
       source-map-js: 1.2.1
 
@@ -7878,11 +7878,11 @@ snapshots:
       normalize-path: 3.0.0
       object-hash: 3.0.0
       picocolors: 1.1.1
-      postcss: 8.5.12
-      postcss-import: 15.1.0(postcss@8.5.12)
-      postcss-js: 4.1.0(postcss@8.5.12)
-      postcss-load-config: 6.0.1(jiti@1.21.7)(postcss@8.5.12)
-      postcss-nested: 6.2.0(postcss@8.5.12)
+      postcss: 8.5.23
+      postcss-import: 15.1.0(postcss@8.5.23)
+      postcss-js: 4.1.0(postcss@8.5.23)
+      postcss-load-config: 6.0.1(jiti@1.21.7)(postcss@8.5.23)
+      postcss-nested: 6.2.0(postcss@8.5.23)
       postcss-selector-parser: 6.1.2
       resolve: 1.22.12
       sucrase: 3.35.1
@@ -8017,14 +8017,14 @@ snapshots:
 
   vary@1.1.2: {}
 
-  vite-plugin-zephyr@1.5.0(@module-federation/vite@1.9.3(rollup@4.60.2))(rollup@4.60.2)(supports-color@8.1.1)(vite@7.3.2(@types/node@25.6.0)(jiti@2.7.0)(terser@5.46.2)):
+  vite-plugin-zephyr@1.9.0(@module-federation/vite@1.9.3(rollup@4.60.2))(rollup@4.60.2)(supports-color@8.1.1)(vite@7.3.2(@types/node@25.6.0)(jiti@2.7.0)(terser@5.46.2)):
     dependencies:
       acorn: 8.18.0
       acorn-walk: 8.3.5
       magic-string: 1.2.3
       rollup: 4.60.2
       vite: 7.3.2(@types/node@25.6.0)(jiti@2.7.0)(terser@5.46.2)
-      zephyr-agent: 1.5.0(supports-color@8.1.1)
+      zephyr-agent: 1.9.0(supports-color@8.1.1)
     optionalDependencies:
       '@module-federation/vite': 1.9.3(rollup@4.60.2)
     transitivePeerDependencies:
@@ -8036,7 +8036,7 @@ snapshots:
       esbuild: 0.27.7
       fdir: 6.5.0(picomatch@4.0.4)
       picomatch: 4.0.4
-      postcss: 8.5.12
+      postcss: 8.5.23
       rollup: 4.60.2
       tinyglobby: 0.2.16
     optionalDependencies:
@@ -8265,7 +8265,7 @@ snapshots:
 
   yocto-queue@0.1.0: {}
 
-  zephyr-agent@1.5.0(supports-color@8.1.1):
+  zephyr-agent@1.9.0(supports-color@8.1.1):
     dependencies:
       '@bybrave/proper-lockfile2': 5.0.0
       '@toon-format/toon': 4.1.1
@@ -8277,35 +8277,35 @@ snapshots:
       jiti: 2.7.0
       jose: 6.2.12
       open: 11.0.4
-      zephyr-edge-contract: 1.5.0
+      zephyr-edge-contract: 1.9.0
     transitivePeerDependencies:
       - kerberos
       - supports-color
 
-  zephyr-edge-contract@1.5.0: {}
+  zephyr-edge-contract@1.9.0: {}
 
-  zephyr-rspack-plugin@1.5.0(@rspack/core@1.7.11)(supports-color@8.1.1):
+  zephyr-rspack-plugin@1.9.0(@rspack/core@1.7.11)(supports-color@8.1.1):
     dependencies:
       '@rspack/core': 1.7.11
-      zephyr-agent: 1.5.0(supports-color@8.1.1)
-      zephyr-xpack-internal: 1.5.0(supports-color@8.1.1)
+      zephyr-agent: 1.9.0(supports-color@8.1.1)
+      zephyr-xpack-internal: 1.9.0(supports-color@8.1.1)
     transitivePeerDependencies:
       - kerberos
       - supports-color
 
-  zephyr-webpack-plugin@1.5.0(supports-color@8.1.1)(webpack@5.106.2):
+  zephyr-webpack-plugin@1.9.0(supports-color@8.1.1)(webpack@5.106.2):
     dependencies:
       webpack: 5.106.2(esbuild@0.27.7)(webpack-cli@6.0.1)
-      zephyr-agent: 1.5.0(supports-color@8.1.1)
-      zephyr-xpack-internal: 1.5.0(supports-color@8.1.1)
+      zephyr-agent: 1.9.0(supports-color@8.1.1)
+      zephyr-xpack-internal: 1.9.0(supports-color@8.1.1)
     transitivePeerDependencies:
       - kerberos
       - supports-color
 
-  zephyr-xpack-internal@1.5.0(supports-color@8.1.1):
+  zephyr-xpack-internal@1.9.0(supports-color@8.1.1):
     dependencies:
-      zephyr-agent: 1.5.0(supports-color@8.1.1)
-      zephyr-edge-contract: 1.5.0
+      zephyr-agent: 1.9.0(supports-color@8.1.1)
+      zephyr-edge-contract: 1.9.0
     transitivePeerDependencies:
       - kerberos
       - supports-color
