@@ -12,13 +12,13 @@ importers:
     dependencies:
       '@tanstack/react-router':
         specifier: ^1.170.0
-        version: 1.170.41(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        version: 1.170.41(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react:
         specifier: ^19.2.0
-        version: 19.3.0
+        version: 19.3.1
       react-dom:
         specifier: ^19.2.0
-        version: 19.3.0(react@19.3.0)
+        version: 19.3.1(react@19.3.1)
     devDependencies:
       '@module-federation/rsbuild-plugin':
         specifier: ^2.9.0
@@ -30,29 +30,29 @@ importers:
         specifier: ^2.1.0
         version: 2.1.1(@rsbuild/core@2.2.12(@module-federation/runtime-tools@2.9.2))(@rspack/core@2.2.8(@module-federation/runtime-tools@2.9.2)(@swc/helpers@0.5.23))
       '@types/react':
-        specifier: ^19.2.2
+        specifier: 19.3.0
         version: 19.3.0
       '@types/react-dom':
-        specifier: ^19.2.2
+        specifier: 19.3.0
         version: 19.3.0(@types/react@19.3.0)
       typescript:
         specifier: ^5.9.3
         version: 5.9.3
       zephyr-rsbuild-plugin:
         specifier: latest
-        version: 1.6.0(@rsbuild/core@2.2.12(@module-federation/runtime-tools@2.9.2))(@rspack/core@2.2.8(@module-federation/runtime-tools@2.9.2)(@swc/helpers@0.5.23))
+        version: 1.9.0(@rsbuild/core@2.2.12(@module-federation/runtime-tools@2.9.2))(@rspack/core@2.2.8(@module-federation/runtime-tools@2.9.2)(@swc/helpers@0.5.23))
 
   host:
     dependencies:
       '@tanstack/react-router':
         specifier: ^1.170.0
-        version: 1.170.41(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        version: 1.170.41(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react:
         specifier: ^19.2.0
-        version: 19.3.0
+        version: 19.3.1
       react-dom:
         specifier: ^19.2.0
-        version: 19.3.0(react@19.3.0)
+        version: 19.3.1(react@19.3.1)
     devDependencies:
       '@module-federation/rsbuild-plugin':
         specifier: ^2.9.0
@@ -64,17 +64,17 @@ importers:
         specifier: ^2.1.0
         version: 2.1.1(@rsbuild/core@2.2.12(@module-federation/runtime-tools@2.9.2))(@rspack/core@2.2.8(@module-federation/runtime-tools@2.9.2)(@swc/helpers@0.5.23))
       '@types/react':
-        specifier: ^19.2.2
+        specifier: 19.3.0
         version: 19.3.0
       '@types/react-dom':
-        specifier: ^19.2.2
+        specifier: 19.3.0
         version: 19.3.0(@types/react@19.3.0)
       typescript:
         specifier: ^5.9.3
         version: 5.9.3
       zephyr-rsbuild-plugin:
         specifier: latest
-        version: 1.6.0(@rsbuild/core@2.2.12(@module-federation/runtime-tools@2.9.2))(@rspack/core@2.2.8(@module-federation/runtime-tools@2.9.2)(@swc/helpers@0.5.23))
+        version: 1.9.0(@rsbuild/core@2.2.12(@module-federation/runtime-tools@2.9.2))(@rspack/core@2.2.8(@module-federation/runtime-tools@2.9.2)(@swc/helpers@0.5.23))
 
 packages:
 
@@ -616,17 +616,17 @@ packages:
     resolution: {integrity: sha512-cJ+oHTW1VAEa8cJslgmUZrc+sjRKgAKl3Zyse6+PV38hZe/V6Z14TbCuXcan9F9ghlz4QrFr2c92TNF82UkYHA==}
     engines: {node: '>=10'}
 
-  react-dom@19.3.0:
-    resolution: {integrity: sha512-JDk8dgif51OjFoDE70+OT9ICyYr+69HlmihNwp1+Nsfbna3t5sIiCa9ZJktDmQ4/1b/rn26hIAR2uYXDMr5r0Q==}
+  react-dom@19.3.1:
+    resolution: {integrity: sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ==}
     peerDependencies:
-      react: ^19.3.0
+      react: ^19.3.1
 
   react-refresh@0.19.0:
     resolution: {integrity: sha512-5HdstYgoJBbBofjapO5qCPcovECJCBfvjLb+iTcsmqDFVMRdqy0qs7iiInBJTUXmIFc2bjoc5b2HVLp2zRtYhQ==}
     engines: {node: '>=0.10.0'}
 
-  react@19.3.0:
-    resolution: {integrity: sha512-E8LUcbtBWt20bbl2YoHfx4ZDBdxVTfOKtCZn9cDSJ4l6/nuoApcpIBcj47t2wZoVX8g2ZHuMHbiShgCR1T5Sog==}
+  react@19.3.1:
+    resolution: {integrity: sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==}
     engines: {node: '>=0.10.0'}
 
   require-from-string@2.0.2:
@@ -710,24 +710,24 @@ packages:
     resolution: {integrity: sha512-c16PKLIRxBYpR3jSWsdS7SFp0COm5SOQdiFjY818dYFHJbMGuLBszpF07LBWmOS1uzrHa9VGdynsEgoeKy0oOQ==}
     engines: {node: '>=20'}
 
-  zephyr-agent@1.6.0:
-    resolution: {integrity: sha512-BPs3XoWUWTa+EOPupDHQPnDgxoP4XItDqIpm47KRYBa3mFSsu5FybLQp9KBmKHgUfRY0W4x8WbKkretHdFmlwA==}
+  zephyr-agent@1.9.0:
+    resolution: {integrity: sha512-77LdW+lF+nCBU1zT65Exmtljj2CrI1r2BSuPVpCTDAkuGemenmwHyaMp1HgnyJHSHWakdRYs4LizcpZvAry4dw==}
 
-  zephyr-edge-contract@1.6.0:
-    resolution: {integrity: sha512-zNnXTyNx8OJEtLM70hbuk9cyGZiNiPftgWox78AlDTflglug8XUs57FdIlfy5JWcMqzQ8eo+MtqBixv9ITbz2g==}
+  zephyr-edge-contract@1.9.0:
+    resolution: {integrity: sha512-G93o2CkhTlJjyNem6cYx1nfnEYbWxDwHRrD6mgd/8+hF/OedxFhtTdSUzXf6YdRD8BtZUBzJOEDZEKTHeDEr6g==}
 
-  zephyr-rsbuild-plugin@1.6.0:
-    resolution: {integrity: sha512-s54lZnFaLYpJ5IYmjPdMNEGIvcKfzCT/BTtViQXrgCP/ieVRp9xm5IJ6tYqs/ugyPrmNTd1lXaMkhESF86iGqA==}
+  zephyr-rsbuild-plugin@1.9.0:
+    resolution: {integrity: sha512-j8irAutwQtY5FR7n08PxfBxpp8x+4Io0DmHSU9JvgtPpXZsUbNXk3Y4gxFc9X2PPN6Q3+g1lVzcqFCpcGFhzAg==}
     peerDependencies:
       '@rsbuild/core': ^1.0.0 || ^2.0.0-0
 
-  zephyr-rspack-plugin@1.6.0:
-    resolution: {integrity: sha512-t4BVX3LWLBvt6nldF0xlm++J5KUhzYdndNi+S9Jj78BKMcwLkHCC3EE07gPMsRDkZqptPR9cfqM771T3d2sGSg==}
+  zephyr-rspack-plugin@1.9.0:
+    resolution: {integrity: sha512-0z1sU8KoPNNytCju4xZkJ3zGZcU07cS57g4mqy0CnuaidHvy+D9LRVOmQqX5sqjUnXCkunY+SHCnh4ZhGKyLMQ==}
     peerDependencies:
       '@rspack/core': ^1.0.0 || ^2.0.0-0
 
-  zephyr-xpack-internal@1.6.0:
-    resolution: {integrity: sha512-CkTS3VSuVfo10a8G0vX4kAIs/qLQ2UkcK/Ts5Vvpr6N0I2j0xkt13rtCNZS2GiVd2y7d4SqAHbCEqwBeAqw2Nw==}
+  zephyr-xpack-internal@1.9.0:
+    resolution: {integrity: sha512-h6jXO1wiTByzN9Sb+uht/5jX8/5aMrL68s/a+rZkoOoyMx2u8NsP2bzMoXtrJw2mO8ZnIt+GQW4tALOgHBW1lw==}
 
 snapshots:
 
@@ -1004,21 +1004,21 @@ snapshots:
 
   '@tanstack/history@1.162.4': {}
 
-  '@tanstack/react-router@1.170.41(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+  '@tanstack/react-router@1.170.41(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@tanstack/history': 1.162.4
-      '@tanstack/react-store': 0.11.2(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      '@tanstack/react-store': 0.11.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@tanstack/router-core': 1.171.34
       isbot: 5.2.2
-      react: 19.3.0
-      react-dom: 19.3.0(react@19.3.0)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
-  '@tanstack/react-store@0.11.2(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+  '@tanstack/react-store@0.11.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@tanstack/store': 0.11.2
-      react: 19.3.0
-      react-dom: 19.3.0(react@19.3.0)
-      use-sync-external-store: 1.7.0(react@19.3.0)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      use-sync-external-store: 1.7.0(react@19.3.1)
 
   '@tanstack/router-core@1.171.34':
     dependencies:
@@ -1056,8 +1056,8 @@ snapshots:
 
   agent-base@9.0.0: {}
 
-  ajv-formats@2.1.1(ajv@8.20.0):
-    optionalDependencies:
+  ajv-formats@2.1.1:
+    dependencies:
       ajv: 8.20.0
 
   ajv-keywords@5.1.0(ajv@8.20.0):
@@ -1278,14 +1278,14 @@ snapshots:
 
   proxy-from-env@2.1.0: {}
 
-  react-dom@19.3.0(react@19.3.0):
+  react-dom@19.3.1(react@19.3.1):
     dependencies:
-      react: 19.3.0
+      react: 19.3.1
       scheduler: 0.28.0
 
   react-refresh@0.19.0: {}
 
-  react@19.3.0: {}
+  react@19.3.1: {}
 
   require-from-string@2.0.2: {}
 
@@ -1301,7 +1301,7 @@ snapshots:
     dependencies:
       '@types/json-schema': 7.0.15
       ajv: 8.20.0
-      ajv-formats: 2.1.1(ajv@8.20.0)
+      ajv-formats: 2.1.1
       ajv-keywords: 5.1.0(ajv@8.20.0)
 
   seroval-plugins@1.6.9(seroval@1.6.9):
@@ -1322,9 +1322,9 @@ snapshots:
 
   undici@7.29.1: {}
 
-  use-sync-external-store@1.7.0(react@19.3.0):
+  use-sync-external-store@1.7.0(react@19.3.1):
     dependencies:
-      react: 19.3.0
+      react: 19.3.1
 
   webidl-conversions@3.0.1: {}
 
@@ -1340,7 +1340,7 @@ snapshots:
       is-wsl: 3.1.1
       powershell-utils: 0.2.1
 
-  zephyr-agent@1.6.0:
+  zephyr-agent@1.9.0:
     dependencies:
       '@bybrave/proper-lockfile2': 5.0.0
       '@toon-format/toon': 4.4.0
@@ -1352,37 +1352,37 @@ snapshots:
       jiti: 2.7.0
       jose: 6.2.12
       open: 11.0.4
-      zephyr-edge-contract: 1.6.0
+      zephyr-edge-contract: 1.9.0
     transitivePeerDependencies:
       - kerberos
       - supports-color
 
-  zephyr-edge-contract@1.6.0: {}
+  zephyr-edge-contract@1.9.0: {}
 
-  zephyr-rsbuild-plugin@1.6.0(@rsbuild/core@2.2.12(@module-federation/runtime-tools@2.9.2))(@rspack/core@2.2.8(@module-federation/runtime-tools@2.9.2)(@swc/helpers@0.5.23)):
+  zephyr-rsbuild-plugin@1.9.0(@rsbuild/core@2.2.12(@module-federation/runtime-tools@2.9.2))(@rspack/core@2.2.8(@module-federation/runtime-tools@2.9.2)(@swc/helpers@0.5.23)):
     dependencies:
       '@rsbuild/core': 2.2.12(@module-federation/runtime-tools@2.9.2)
-      zephyr-agent: 1.6.0
-      zephyr-rspack-plugin: 1.6.0(@rspack/core@2.2.8(@module-federation/runtime-tools@2.9.2)(@swc/helpers@0.5.23))
-      zephyr-xpack-internal: 1.6.0
+      zephyr-agent: 1.9.0
+      zephyr-rspack-plugin: 1.9.0(@rspack/core@2.2.8(@module-federation/runtime-tools@2.9.2)(@swc/helpers@0.5.23))
+      zephyr-xpack-internal: 1.9.0
     transitivePeerDependencies:
       - '@rspack/core'
       - kerberos
       - supports-color
 
-  zephyr-rspack-plugin@1.6.0(@rspack/core@2.2.8(@module-federation/runtime-tools@2.9.2)(@swc/helpers@0.5.23)):
+  zephyr-rspack-plugin@1.9.0(@rspack/core@2.2.8(@module-federation/runtime-tools@2.9.2)(@swc/helpers@0.5.23)):
     dependencies:
       '@rspack/core': 2.2.8(@module-federation/runtime-tools@2.9.2)(@swc/helpers@0.5.23)
-      zephyr-agent: 1.6.0
-      zephyr-xpack-internal: 1.6.0
+      zephyr-agent: 1.9.0
+      zephyr-xpack-internal: 1.9.0
     transitivePeerDependencies:
       - kerberos
       - supports-color
 
-  zephyr-xpack-internal@1.6.0:
+  zephyr-xpack-internal@1.9.0:
     dependencies:
-      zephyr-agent: 1.6.0
-      zephyr-edge-contract: 1.6.0
+      zephyr-agent: 1.9.0
+      zephyr-edge-contract: 1.9.0
     transitivePeerDependencies:
       - kerberos
       - supports-color
