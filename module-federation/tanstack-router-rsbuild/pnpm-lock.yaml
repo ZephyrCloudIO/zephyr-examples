@@ -21,13 +21,13 @@ importers:
         version: 19.3.0(react@19.3.0)
     devDependencies:
       '@module-federation/rsbuild-plugin':
-        specifier: ^2.9.0
+        specifier: 2.9.2
         version: 2.9.2(@rsbuild/core@2.2.12(@module-federation/runtime-tools@2.9.2))(@rspack/core@2.2.8(@module-federation/runtime-tools@2.9.2)(@swc/helpers@0.5.23))(typescript@5.9.3)
       '@rsbuild/core':
-        specifier: ^2.2.0
+        specifier: 2.2.12
         version: 2.2.12(@module-federation/runtime-tools@2.9.2)
       '@rsbuild/plugin-react':
-        specifier: ^2.1.0
+        specifier: 2.1.1
         version: 2.1.1(@rsbuild/core@2.2.12(@module-federation/runtime-tools@2.9.2))(@rspack/core@2.2.8(@module-federation/runtime-tools@2.9.2)(@swc/helpers@0.5.23))
       '@types/react':
         specifier: ^19.2.2
@@ -36,7 +36,7 @@ importers:
         specifier: ^19.2.2
         version: 19.3.0(@types/react@19.3.0)
       typescript:
-        specifier: ^5.9.3
+        specifier: 5.9.3
         version: 5.9.3
       zephyr-rsbuild-plugin:
         specifier: latest
@@ -55,13 +55,13 @@ importers:
         version: 19.3.0(react@19.3.0)
     devDependencies:
       '@module-federation/rsbuild-plugin':
-        specifier: ^2.9.0
+        specifier: 2.9.2
         version: 2.9.2(@rsbuild/core@2.2.12(@module-federation/runtime-tools@2.9.2))(@rspack/core@2.2.8(@module-federation/runtime-tools@2.9.2)(@swc/helpers@0.5.23))(typescript@5.9.3)
       '@rsbuild/core':
-        specifier: ^2.2.0
+        specifier: 2.2.12
         version: 2.2.12(@module-federation/runtime-tools@2.9.2)
       '@rsbuild/plugin-react':
-        specifier: ^2.1.0
+        specifier: 2.1.1
         version: 2.1.1(@rsbuild/core@2.2.12(@module-federation/runtime-tools@2.9.2))(@rspack/core@2.2.8(@module-federation/runtime-tools@2.9.2)(@swc/helpers@0.5.23))
       '@types/react':
         specifier: ^19.2.2
@@ -70,7 +70,7 @@ importers:
         specifier: ^19.2.2
         version: 19.3.0(@types/react@19.3.0)
       typescript:
-        specifier: ^5.9.3
+        specifier: 5.9.3
         version: 5.9.3
       zephyr-rsbuild-plugin:
         specifier: latest

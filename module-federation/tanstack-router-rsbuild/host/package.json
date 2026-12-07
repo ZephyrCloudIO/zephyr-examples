@@ -15,12 +15,12 @@
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
-    "@module-federation/rsbuild-plugin": "^2.9.0",
-    "@rsbuild/core": "^2.2.0",
-    "@rsbuild/plugin-react": "^2.1.0",
+    "@module-federation/rsbuild-plugin": "2.9.2",
+    "@rsbuild/core": "2.2.12",
+    "@rsbuild/plugin-react": "2.1.1",
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.2",
-    "typescript": "^5.9.3",
+    "typescript": "5.9.3",
     "zephyr-rsbuild-plugin": "latest"
   },
   "zephyr:dependencies": {
