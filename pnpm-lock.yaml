@@ -1151,7 +1151,7 @@ importers:
     dependencies:
       hono:
         specifier: ^4.11.8
-        version: 4.12.7
+        version: 4.13.7
     devDependencies:
       nitro:
         specifier: ^3.0.260311-beta
@@ -12566,8 +12566,8 @@ packages:
     resolution: {integrity: sha512-5IAMJOXfpA5nT+K0MNjClchzz0IhBHs2Szl7WFAhrFOsbtQsYmNynFyJRg/a3IPsmCfxcrf8txUGiNShXpK5Rg==}
     engines: {node: '>=16.0.0'}
 
-  hono@4.12.7:
-    resolution: {integrity: sha512-jq9l1DM0zVIvsm3lv9Nw9nlJnMNPOcAtsbsgiUhWcFzPE99Gvo6yRTlszSLLYacMeQ6quHD6hMfId8crVHvexw==}
+  hono@4.13.7:
+    resolution: {integrity: sha512-c8/gF9ac8Y78/agExVocyLevgR+JlpNB444Py0FSX8pJoPdYUfUzRcXtYEYGwt6l19qIlVZPN5Mfsw9jFShmQQ==}
     engines: {node: '>=16.9.0'}
 
   hookable@5.5.3:
@@ -34320,7 +34320,7 @@ snapshots:
 
   hono@3.12.12: {}
 
-  hono@4.12.7: {}
+  hono@4.13.7: {}
 
   hookable@5.5.3: {}
 
