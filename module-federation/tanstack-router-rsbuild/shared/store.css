@@ -875,6 +875,7 @@ dialog h2 {
     gap: 32px;
     align-items: start;
   }
+  [data-inspect] .body,
   [data-inspect] .rail {
     row-gap: 48px;
   }

@@ -209,6 +209,14 @@ test('responsive layout keeps the complete catalog and inspector in bounds', asy
         .map(el => el.className || el.tagName)
     );
     expect(clipped, 'width ' + width).toEqual([]);
+    if (width <= 1240) {
+      const gap = await page.evaluate(() => {
+        const tag = document.querySelector('#cart .tag')!.getBoundingClientRect();
+        const recs = document.querySelector('.recs')!.getBoundingClientRect();
+        return tag.top - recs.bottom;
+      });
+      expect(gap, 'checkout tag clearance at ' + width).toBeGreaterThan(6);
+    }
   }
 });
 
