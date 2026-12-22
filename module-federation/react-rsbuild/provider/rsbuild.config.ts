@@ -4,22 +4,18 @@ import { pluginModuleFederation } from '@module-federation/rsbuild-plugin';
 import { withZephyr } from 'zephyr-rsbuild-plugin';
 
 export default defineConfig({
-  output: {
-    assetPrefix: 'auto',
-  },
+  html: { title: 'Obsidian Emerald · v1.4' },
+  output: { assetPrefix: 'auto' },
   plugins: [
     pluginReact(),
     pluginModuleFederation({
-      name: 'federation_provider',
+      name: 'rsbuild_emerald',
       filename: 'remoteEntry.js',
-      exposes: {
-        './button': './src/Button.tsx',
-      },
-      shared: ['react', 'react-dom'],
+      exposes: { './design': './src/design.tsx' },
+      shared: { react: { singleton: true }, 'react-dom': { singleton: true } },
+      dts: false,
     }),
     withZephyr(),
   ],
-  server: {
-    port: 3000,
-  },
+  server: { port: 6141, strictPort: true },
 });

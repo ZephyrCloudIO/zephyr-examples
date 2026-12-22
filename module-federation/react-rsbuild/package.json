@@ -4,12 +4,33 @@
   "description": "Rsbuild Module Federation example with Zephyr",
   "private": true,
   "scripts": {
-    "build": "pnpm build-provider && pnpm build-consumer",
+    "build": "pnpm typecheck && pnpm build-provider && pnpm build-provider-v2 && pnpm build-consumer",
     "build-provider": "pnpm --filter=mf-react-rsbuild-provider build",
+    "build-provider-v2": "pnpm --filter=mf-react-rsbuild-aurora build",
     "build-consumer": "pnpm --filter=mf-react-rsbuild-consumer build",
-    "dev": "pnpm --filter=mf-react-rsbuild-provider dev & pnpm --filter=mf-react-rsbuild-consumer dev"
+    "dev": "pnpm -r --parallel run dev",
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test"
   },
-  "keywords": ["rsbuild", "module-federation", "zephyr"],
+  "keywords": [
+    "rsbuild",
+    "module-federation",
+    "zephyr"
+  ],
   "author": "",
-  "license": "MIT"
+  "license": "MIT",
+  "packageManager": "pnpm@10.33.0",
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.0",
+    "@fontsource/roboto-condensed": "^5.2.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "typescript": "^5.9.3"
+  }
 }

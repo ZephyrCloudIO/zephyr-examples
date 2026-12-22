@@ -199,10 +199,16 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
     uniqueText: ["Astro", "Starter", "Zephyr Cloud"],
   },
   "mf-react-rsbuild-consumer": {
-    uniqueText: ["Rsbuild with React", "Provider button"],
+    uniqueText: ["Zephyr Store", "Edge Hoodie", "Your Cart", "Obsidian Emerald v1.4"],
+    required: true,
   },
   "mf-react-rsbuild-provider": {
-    uniqueText: ["Basic Host-Remote", "Provider button"],
+    uniqueText: ["Design system · Rsbuild", "Obsidian Emerald v1.4", "Edge Hoodie"],
+    required: true,
+  },
+  "mf-react-rsbuild-aurora": {
+    uniqueText: ["Design system · Rsbuild", "Aurora Precision v2.0", "Edge Hoodie"],
+    required: true,
   },
   "angular-rsbuild-host": {
     uniqueText: ["Angular + Rsbuild", "Remote loaded by the host"],

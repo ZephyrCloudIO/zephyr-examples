@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.__mf__temp/
+test-results/
+playwright-report/
+.env*
