@@ -12,6 +12,8 @@ complexity: intermediate
 
 The Zephyr Store landing page combines five independently deployed remotes. The host owns navigation, layout, the cart and release settings.
 
+[Open the deployed storefront](https://zackary-chapple-34372-tanstack-store-rsbuild-host-dabc58bd6-ze.zephyrcloud.app/) or start the example locally.
+
 ## Run the storefront
 
 Use Node.js 24 and pnpm 10.33.0. Run these commands in this directory. The example has its own workspace, lockfile and images.
@@ -21,16 +23,16 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open [the storefront](http://localhost:7280). Each remote also has a standalone preview.
+Open [the storefront](http://localhost:7280). To run one remote, use its directory name. For example, run `pnpm -C catalog dev`.
 
-| App | Port | Responsibility |
-| --- | --- | --- |
-| [Host](http://localhost:7280) | 7280 | TanStack Router, shared state, navigation, footer and inspector |
-| [Catalog](http://localhost:7281) | 7281 | Hero, search, filters, sorting, product grid and campaign |
-| [Product](http://localhost:7282) | 7282 | Recommendations, product photos and options |
-| [Checkout](http://localhost:7283) | 7283 | Quantities, discount, totals and demo order |
-| [Account](http://localhost:7284) | 7284 | Profile and release channels |
-| [Design system](http://localhost:7285) | 7285 | Versioned cards, buttons and color tokens |
+| App | Local port | Zephyr deployment | Responsibility |
+| --- | --- | --- | --- |
+| Host | [7280](http://localhost:7280) | [Storefront](https://zackary-chapple-34372-tanstack-store-rsbuild-host-dabc58bd6-ze.zephyrcloud.app/) | TanStack Router, shared state, navigation, footer and inspector |
+| Catalog | [7281](http://localhost:7281) | [Catalog](https://zackary-chapple-34331-tanstack-store-rsbuild-cata-61778a9e1-ze.zephyrcloud.app/) | Hero, search, filters, sorting, product grid and campaign |
+| Product | [7282](http://localhost:7282) | [Product](https://zackary-chapple-34367-tanstack-store-rsbuild-prod-bdc6b5bfb-ze.zephyrcloud.app/) | Recommendations, product photos and options |
+| Checkout | [7283](http://localhost:7283) | [Checkout](https://zackary-chapple-34341-tanstack-store-rsbuild-chec-d44e7e3e7-ze.zephyrcloud.app/) | Quantities, discount, totals and demo order |
+| Account | [7284](http://localhost:7284) | [Account](https://zackary-chapple-34325-tanstack-store-rsbuild-acco-04bd703a7-ze.zephyrcloud.app/) | Profile and release channels |
+| Design system | [7285](http://localhost:7285) | [Design system](https://zackary-chapple-34350-tanstack-store-rsbuild-desi-cf9ee7788-ze.zephyrcloud.app/) | Versioned cards, buttons and color tokens |
 
 ## Inspect the remotes
 
@@ -45,27 +47,27 @@ The default **v1.4** and **v2.0** settings apply one design to all regions. **Sp
 
 - On `/`, select a product. Its dialog has a product URL. Back closes the dialog and Forward opens it again.
 - Select **Shop the Drop** to open `/products`. Search by name or SKU, select a category and sort by price. The URL stores the filters.
-- Open [a direct product link](http://localhost:7280/products/edge-hoodie) for the full page. Select a size and add the item to open `/checkout`.
+- Open [a direct product link](https://zackary-chapple-34372-tanstack-store-rsbuild-host-dabc58bd6-ze.zephyrcloud.app/products/edge-hoodie) for the full page. Select a size and add the item to open `/checkout`.
 - Reload checkout. The cart keeps SKUs, options and quantities in session storage. It starts with two hoodies and a mug. Confirm a demo order to clear it. No payment occurs.
 
-The host passes lazy federated imports to the typed route tree in `shared/router.tsx`. A direct visit loads the active region and the design system. The landing page loads all five remotes. The host and catalog share TanStack Router so both use the same search parameters and history. The standalone catalog uses hash history and local components.
+The host connects lazy federated imports in `host/src/bootstrap.tsx` and `host/src/App.tsx` to the typed routes in `shared/router.tsx`. A direct visit loads the active region and the design system. The landing page loads all five remotes. The host and catalog share TanStack Router so both use the same search parameters and history. The standalone catalog uses hash history and local components.
 
 Each region has its own loading and error states. If the design system fails, the host keeps the built-in v1.4 components. Use **Reload page** to retry a failed region.
 
 ## Deploy and test
 
-Sign in to Zephyr Cloud. The build checks TypeScript and deploys all five remotes before the host. For production builds, `host/zephyr.config.ts` maps the federation names to the Zephyr apps. The `tanstack-store-rsbuild-*` names keep older router deployments with different exports out of this store.
+Sign in to Zephyr Cloud. Run `pnpm build` to check types, deploy the five remotes in sequence and deploy the host last. To deploy one app, run its build from this workspace. For example, use `pnpm -C product build`. Rebuild the host to resolve updated remotes through `host/zephyr.config.ts`.
 
-```bash
-pnpm build
-```
+Each remote declares its own port, name and exports in `rsbuild.config.ts`. The helper in `shared/remoteConfig.ts` configures React, Module Federation and Zephyr.
 
-Install Chromium once. Run the tests locally or set `STORE_URL` to the deployed host URL.
+Keep `dev.lazyCompilation` off so the inspector can read module names and standalone apps can start on the first visit. The browser still loads routes on demand.
+
+Run `pnpm typecheck` to check all six apps, shared code and tests with one TypeScript configuration. Install Chromium once. Run the tests locally or set `STORE_URL` to the deployed host URL.
 
 ```bash
 pnpm exec playwright install chromium
 pnpm test
-STORE_URL=https://your-host.zephyrcloud.app pnpm test
+STORE_URL=https://zackary-chapple-34372-tanstack-store-rsbuild-host-dabc58bd6-ze.zephyrcloud.app/ pnpm test
 ```
 
-The desktop and mobile tests check the inspector, design versions, release channels, navigation, cart, checkout and standalone previews. They also block each remote separately to check how the store handles failures.
+The desktop and mobile tests compare host imports with each remote’s exports. They check the inspector, release channels, navigation, cart, checkout and standalone previews. They also block each remote separately to check how the store handles failures.
