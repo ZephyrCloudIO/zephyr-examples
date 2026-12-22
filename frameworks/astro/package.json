@@ -16,6 +16,6 @@
     "sharp": "^0.35.0"
   },
   "devDependencies": {
-    "zephyr-astro-integration": "1.11.0"
+    "zephyr-astro-integration": "latest"
   }
 }

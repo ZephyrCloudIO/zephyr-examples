@@ -31,3 +31,6 @@ scripts/test-results/
 scripts/playwright-report/
 test-results/
 playwright-report/
+
+# Local design review settings
+.impeccable/
