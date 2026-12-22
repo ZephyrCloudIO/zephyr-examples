@@ -2,10 +2,31 @@
   "name": "mf-react-webpack",
   "version": "0.0.1",
   "scripts": {
-    "start": "concurrently \"pnpm --filter=./app2 start\" \"pnpm --filter=./app1 start\"",
-    "build": "pnpm --filter=./app2 build && pnpm --filter=./app1 build"
+    "start": "pnpm dev",
+    "dev": "pnpm -r --parallel run dev",
+    "build": "pnpm --filter=./app2 build && pnpm --filter=./app1 build",
+    "test": "playwright test"
   },
   "devDependencies": {
-    "concurrently": "^9.2.1"
+    "@babel/core": "^7.28.5",
+    "@babel/preset-react": "^7.28.5",
+    "@module-federation/enhanced": "^2.9.0",
+    "@playwright/test": "^1.66.1",
+    "babel-loader": "^10.0.0",
+    "css-loader": "^7.1.2",
+    "html-webpack-plugin": "^5.6.4",
+    "style-loader": "^4.0.0",
+    "webpack": "5.106.2",
+    "webpack-cli": "^6.0.1",
+    "webpack-dev-server": "^5.2.2",
+    "zephyr-webpack-plugin": "1.11.0"
+  },
+  "private": true,
+  "packageManager": "pnpm@10.33.0",
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.0",
+    "@fontsource/roboto-condensed": "^5.2.0",
+    "react": "19.2.5",
+    "react-dom": "19.2.5"
   }
 }

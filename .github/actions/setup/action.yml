@@ -45,6 +45,7 @@ runs:
           build-systems/turborepo-rspack-mf
           module-federation/airbnb-clone
           module-federation/react-vite-rspack-webpack
+          module-federation/react-webpack
         )
         for example in "${standalone[@]}"; do
           if [ -f "${example}/package.json" ]; then

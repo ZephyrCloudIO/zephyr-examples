@@ -1,15 +1,9 @@
 module.exports = {
-  name: 'default_webpack_mf_second',
+  name: 'webpack_store_remote',
   filename: 'remoteEntry.js',
   exposes: {
-    './App': './src/App',
-  },
-  shared: {
-    react: {
-      singleton: true,
-    },
-    'react-dom': {
-      singleton: true,
-    },
+    './Catalog': './src/Catalog',
+    './ProductDetail': './src/ProductDetail',
+    './Checkout': './src/Checkout',
   },
 };

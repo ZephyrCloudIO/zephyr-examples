@@ -8,94 +8,70 @@ features: [module-federation]
 complexity: intermediate
 ---
 
-# Webpack Module Federation Example
+# NEVER LOCALHOST · Zephyr Store
 
-A basic Module Federation setup with two React applications demonstrating micro-frontend architecture using Webpack 5.
+Two React 19 apps use Webpack 5 Module Federation. Zephyr deploys each app separately.
+The host loads three components from one remote at runtime.
 
-## Technology Stack
+| Directory | Local URL | Responsibility |
+| --- | --- | --- |
+| app1 | [Host](http://localhost:6441) | Navigation, campaign, selected product, cart state and boundary inspector |
+| app2 | [Remote](http://localhost:6442) | Catalog, product details and checkout |
 
-- **Framework**: React 18
-- **Architecture**: Module Federation
-- **Bundler**: Webpack 5
-- **Language**: JavaScript
-- **Deployment**: Zephyr Cloud
-- **Development**: Webpack Dev Server
+## Run both apps
 
-## Prerequisites
+Use Node.js 24 and pnpm 10.33.0. Run these commands from this directory.
+Sign in to Zephyr if prompted. The development servers can upload builds to Zephyr.
 
-- Node.js (version 16 or higher)
-- pnpm (recommended) or yarn/npm
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
 
-## Getting Started
+Open the [host](http://localhost:6441) after both servers start.
+On localhost, the development host sets a Zephyr remote override for the current tab.
+The deployed host uses the remote URL from Zephyr.
 
-1. **Install dependencies**
-   ```bash
-   pnpm install
-   ```
+## Try the storefront
 
-2. **Start development servers**
-   ```bash
-   pnpm start
-   ```
-   
-   This starts both applications concurrently:
-   - **app1** (Host): http://localhost:3001
-   - **app2** (Remote): http://localhost:3002
-   
-   Or start them individually:
-   ```bash
-   cd app1 && pnpm start  # Host on port 3001
-   cd app2 && pnpm start  # Remote on port 3002
-   ```
+1. Select **See How Remotes Compose**. The outlines identify the host and each remote component.
+2. Select **Apparel**. Select **Edge Hoodie** and compare the front and back views.
+3. Select size **L**. Add the hoodie to the cart.
+4. Check the host cart count and the remote total. The sample cart starts with three items.
+   The fourth item increases the total from $160.00 to $230.40 after the 20% discount.
+5. Change a quantity. Select **Proceed to Checkout** and place a demo order.
 
-3. **Build for production**
-   ```bash
-   pnpm build
-   ```
+The demo clears the cart without sending an order or taking payment.
+Reload the page to restore the sample cart.
 
-## Project Structure
+## Trace the Webpack imports
 
-This example consists of two federated applications:
+The host uses `React.lazy` in [app1/src/App.js](app1/src/App.js).
+The [remote configuration](app2/module-federation.config.js) exposes `./Catalog`, `./ProductDetail` and `./Checkout` through `remoteEntry.js`.
+Both apps share React and React DOM as singletons.
 
-- **`app1/`** - Host application that consumes remotes
-- **`app2/`** - Remote application that exposes components
+[Shop.js](shared/Shop.js) passes product data and cart callbacks to these components.
+Each component has its own loading and error states.
+The [standalone remote](http://localhost:6442) imports the same components directly and runs with its own cart.
+This directory contains all product data, images and styles.
 
-## Zephyr Cloud Integration
+## Run the browser checks
 
-To use this example with Zephyr Cloud:
+Stop any running development servers. Playwright starts both apps for the local tests.
 
-1. Build and deploy `app2` to Zephyr Cloud
-2. Copy the deployment URL for the `remoteEntry.js` file
-3. Update the `app2Url` variable in `/app1/src/index.js` with the Zephyr Cloud URL
-4. Build and deploy `app1`
+```sh
+pnpm exec playwright install chromium --only-shell
+pnpm test
+```
 
-## Module Federation Configuration
+The tests check the remote entry, desktop and mobile shopping flows, standalone remote and product detail failure.
 
-Each application has its own `webpack.config.js` with Module Federation plugin configuration:
+## Build and deploy
 
-- **app1**: Configured as a host to consume remote modules
-- **app2**: Configured as a remote to expose components
+Run `pnpm build` with Zephyr credentials. The build deploys the remote first.
+The host declares `webpack_store_remote` in `zephyr:dependencies`.
+Zephyr resolves that dependency when Webpack builds the host.
 
-## About Module Federation
-
-Module Federation enables:
-- **Independent deployment**: Each micro-frontend can be deployed separately
-- **Runtime composition**: Applications are composed at runtime, not build time
-- **Shared dependencies**: Efficient sharing of common libraries
-- **Technology diversity**: Different teams can use different tech stacks
-
-## About Zephyr Cloud
-
-Zephyr Cloud is a micro-frontend deployment platform that provides:
-- **Auto-deployment**: Seamless deployment from your build process
-- **Live preview links**: Instant preview URLs for your applications
-- **SemVer versioning**: Semantic versioning for your frontend modules
-- **Rollback capabilities**: Easy rollback to previous versions
-- **Enterprise-scale orchestration**: Built for composable frontend systems
-
-## Learn More
-
-- [Module Federation Documentation](https://module-federation.io/)
-- [Webpack Module Federation](https://webpack.js.org/concepts/module-federation/)
-- [Module Federation Examples](https://github.com/module-federation/module-federation-examples)
-- [Zephyr Cloud Documentation](https://docs.zephyr-cloud.io)
+Set `STORE_URL` to the deployed host URL and run `pnpm test` again.
+The tests read the remote URL from the Zephyr manifest and check for requests to localhost.
+Set `REMOTE_URL` to test a specific standalone remote deployment.

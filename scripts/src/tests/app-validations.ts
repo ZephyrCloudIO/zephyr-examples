@@ -66,11 +66,11 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
   "create-mf-app-rspack-host": {
     uniqueText: ["with zephyr", "react", "TypeScript"],
   },
-  "default-webpack-mf-first": {
-    uniqueText: ["App1", "App 2"],
+  "webpack-store-host": {
+    uniqueText: ["Zephyr Store", "Shop the Drop", "BYOC Travel Pack", "Your Cart"],
   },
-  "default-webpack-mf-second": {
-    uniqueText: ["App 2"],
+  "webpack-store-remote": {
+    uniqueText: ["Store remote · Webpack", "Edge Hoodie", "Proceed to Checkout"],
   },
   host: {
     uniqueText: ["Hello there", "Welcome host", "Remote1", "Remote2"],
