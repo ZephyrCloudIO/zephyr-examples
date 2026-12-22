@@ -13,14 +13,18 @@ complexity: advanced
 The Rspack host loads five independently deployed React remotes.
 It keeps the cart and release settings in memory while you switch design versions.
 
-| Project | Owner | Responsibility | Local port | Zephyr demo |
-| --- | --- | --- | --- | --- |
-| `nx_store_host` | Storefront | Navigation, layout, footer and shared state | [7400](http://localhost:7400) | [Host](https://zackary-chapple-35109-nx-store-host-zephyr-exampl-d502dec80-ze.zephyrcloud.app/) |
-| `nx_catalog` | Merchandising | Hero, search, filters, product grid and campaign | [7401](http://localhost:7401) | [Catalog](https://zackary-chapple-35105-nx-catalog-zephyr-examples--c33510e73-ze.zephyrcloud.app/) |
-| `nx_product` | Product experience | Recommendations, product photos and options | [7402](http://localhost:7402) | [Product](https://zackary-chapple-35108-nx-product-zephyr-examples--ae5dafa30-ze.zephyrcloud.app/) |
-| `nx_checkout` | Commerce | Cart, discounts and demo orders | [7403](http://localhost:7403) | [Checkout](https://zackary-chapple-35106-nx-checkout-zephyr-examples-2d62c027d-ze.zephyrcloud.app/) |
-| `nx_account` | Identity | Profile and release channels | [7404](http://localhost:7404) | [Account](https://zackary-chapple-35107-nx-account-zephyr-examples--480c8ba3a-ze.zephyrcloud.app/) |
-| `nx_design` | Design systems | Versioned buttons, cards and color tokens | [7405](http://localhost:7405) | [Design](https://zackary-chapple-35104-nx-design-zephyr-examples-z-a4be67565-ze.zephyrcloud.app/) |
+For live links, use the Zephyr URLs that `pnpm build` prints for each app.
+
+| Project | Owner | Responsibility | Local port |
+| --- | --- | --- | --- |
+| `nx_store_host` | Storefront | Navigation, layout, footer and shared state | [7400](http://localhost:7400) |
+| `nx_catalog` | Merchandising | Hero, search, filters, product grid and campaign | [7401](http://localhost:7401) |
+| `nx_product` | Product experience | Recommendations, product photos and options | [7402](http://localhost:7402) |
+| `nx_checkout` | Commerce | Cart, discounts and demo orders | [7403](http://localhost:7403) |
+| `nx_account` | Identity | Profile and release channels | [7404](http://localhost:7404) |
+| `nx_design` | Design systems | Versioned buttons, cards and color tokens | [7405](http://localhost:7405) |
+
+The channel controls simulate design changes in this tab. They do not change Zephyr tags, environments or deployments.
 
 ## Run the store
 

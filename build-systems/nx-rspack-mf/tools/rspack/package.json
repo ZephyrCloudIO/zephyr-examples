@@ -11,6 +11,6 @@
   "dependencies": {
     "@rspack/core": "^2.3.7",
     "@rspack/plugin-react-refresh": "^2.0.4",
-    "zephyr-rspack-plugin": "1.11.1"
+    "zephyr-rspack-plugin": "latest"
   }
 }

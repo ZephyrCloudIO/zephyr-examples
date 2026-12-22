@@ -165,7 +165,7 @@ importers:
         specifier: ^2.0.4
         version: 2.0.4(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7))(react-refresh@0.19.0)
       zephyr-rspack-plugin:
-        specifier: 1.11.1
+        specifier: latest
         version: 1.11.1(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7))
 
   packages/ui:

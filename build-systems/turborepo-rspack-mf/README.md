@@ -14,14 +14,18 @@ complexity: advanced
 The Rspack host loads five independently deployed React remotes.
 It keeps the cart and release settings in memory while you switch design versions.
 
-| Project            | Owner              | Responsibility                                   | Local port                    | Zephyr demo                                                                                         |
-| ------------------ | ------------------ | ------------------------------------------------ | ----------------------------- | --------------------------------------------------------------------------------------------------- |
-| `turbo_store_host` | Storefront         | Navigation, layout, footer and shared state      | [7420](http://localhost:7420) | [Host](https://zackary-chapple-35116-turbo-store-host-zephyr-exa-baeb154a9-ze.zephyrcloud.app/)     |
-| `turbo_catalog`    | Merchandising      | Hero, search, filters, product grid and campaign | [7421](http://localhost:7421) | [Catalog](https://zackary-chapple-35111-turbo-catalog-zephyr-exampl-fa86543fd-ze.zephyrcloud.app/)  |
-| `turbo_product`    | Product experience | Recommendations, product photos and options      | [7422](http://localhost:7422) | [Product](https://zackary-chapple-35112-turbo-product-zephyr-exampl-05456b664-ze.zephyrcloud.app/)  |
-| `turbo_checkout`   | Commerce           | Cart, discounts and demo orders                  | [7423](http://localhost:7423) | [Checkout](https://zackary-chapple-35114-turbo-checkout-zephyr-examp-323f9348a-ze.zephyrcloud.app/) |
-| `turbo_account`    | Identity           | Profile and release channels                     | [7424](http://localhost:7424) | [Account](https://zackary-chapple-35115-turbo-account-zephyr-exampl-6f3f76b84-ze.zephyrcloud.app/)  |
-| `turbo_design`     | Design systems     | Versioned buttons, cards and color tokens        | [7425](http://localhost:7425) | [Design](https://zackary-chapple-35113-turbo-design-zephyr-example-0faf301ae-ze.zephyrcloud.app/)   |
+For live links, use the Zephyr URLs that `pnpm build` prints for each app.
+
+| Project            | Owner              | Responsibility                                   | Local port                    |
+| ------------------ | ------------------ | ------------------------------------------------ | ----------------------------- |
+| `turbo_store_host` | Storefront         | Navigation, layout, footer and shared state      | [7420](http://localhost:7420) |
+| `turbo_catalog`    | Merchandising      | Hero, search, filters, product grid and campaign | [7421](http://localhost:7421) |
+| `turbo_product`    | Product experience | Recommendations, product photos and options      | [7422](http://localhost:7422) |
+| `turbo_checkout`   | Commerce           | Cart, discounts and demo orders                  | [7423](http://localhost:7423) |
+| `turbo_account`    | Identity           | Profile and release channels                     | [7424](http://localhost:7424) |
+| `turbo_design`     | Design systems     | Versioned buttons, cards and color tokens        | [7425](http://localhost:7425) |
+
+The channel controls simulate design changes in this tab. They do not change Zephyr tags, environments or deployments.
 
 ## Run the store
 
