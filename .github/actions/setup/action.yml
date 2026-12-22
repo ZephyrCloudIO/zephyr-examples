@@ -44,6 +44,8 @@ runs:
           build-systems/nx-rspack-mf
           build-systems/turborepo-rspack-mf
           module-federation/airbnb-clone
+          module-federation/angular-rsbuild
+          module-federation/angular-vite
           module-federation/react-vite-rspack-webpack
         )
         for example in "${standalone[@]}"; do

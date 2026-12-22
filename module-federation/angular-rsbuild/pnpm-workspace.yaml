@@ -13,3 +13,6 @@ onlyBuiltDependencies:
   - esbuild
   - lmdb
   - msgpackr-extract
+
+# Nx patches @angular/build during postinstall. Cached Nx files omit that change.
+sideEffectsCache: false
