@@ -1,22 +1,39 @@
 {
   "name": "mf-react-vite-rspack-webpack",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Zephyr Store with Vite, Rspack and Webpack",
   "scripts": {
-    "build": "pnpm build-webpack && pnpm build-rspack && pnpm build-remote && pnpm build-host",
+    "dev": "pnpm -r --parallel run dev",
+    "typecheck": "tsc -p tsconfig.json && pnpm --filter vite-host exec tsc -p tsconfig.node.json && pnpm --filter vite_remote exec tsc -p tsconfig.node.json",
+    "test": "playwright test",
+    "build": "pnpm typecheck && pnpm build-design && pnpm build-product && pnpm build-webpack && pnpm build-rspack && pnpm build-remote && pnpm build-host",
     "build-host": "pnpm --filter=vite-host build",
     "build-remote": "pnpm --filter=vite_remote build",
     "build-rspack": "pnpm --filter=vite_rspack build",
-    "build-webpack": "pnpm --filter=vite_webpack build"
+    "build-webpack": "pnpm --filter=vite_webpack build",
+    "build-design": "pnpm --filter vite_design build",
+    "build-product": "pnpm --filter vite_product build"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "@module-federation/vite": "1.9.3",
-    "vite-plugin-zephyr": "latest",
-    "zephyr-rspack-plugin": "latest",
-    "zephyr-webpack-plugin": "latest"
+    "@module-federation/vite": "1.21.2",
+    "@playwright/test": "1.61.1",
+    "@rspack/core": "^1.6.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "tslib": "^2.8.1",
+    "typescript": "^5.9.3",
+    "vite-plugin-zephyr": "1.9.0",
+    "zephyr-rspack-plugin": "1.9.0",
+    "zephyr-webpack-plugin": "1.9.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.0",
+    "@fontsource/roboto-condensed": "^5.2.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
   }
 }

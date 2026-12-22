@@ -1,24 +1,13 @@
-import Button from './Button';
-import reactLogo from './assets/react.svg';
-import viteLogo from '/vite.svg';
-import './App.css';
+import { renderRemote, ui } from '../../shared/standalone';
+import { useChannels } from '../../shared/channels';
+import Account from './Account';
 
-function App() {
+export default function App() {
+  const channels = useChannels();
   return (
-    <>
-      <div>
-        <a href="https://vitejs.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <Button />
-      <p className="read-the-docs">Click on the Vite and React logos to learn more</p>
-    </>
+    <section className="panel">
+      <Account ui={ui} {...channels} />
+    </section>
   );
 }
-
-export default App;
+renderRemote('Account · Vite', <App />);

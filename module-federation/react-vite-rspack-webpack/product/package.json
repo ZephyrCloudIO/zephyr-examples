@@ -1,0 +1,21 @@
+{
+  "name": "vite_product",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "rspack dev --mode development",
+    "build": "cross-env NODE_ENV=production rspack build"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@rspack/cli": "^1.6.0",
+    "@rspack/core": "^1.6.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "cross-env": "^10.1.0"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "private": true
+}

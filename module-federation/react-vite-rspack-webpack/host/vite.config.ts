@@ -1,36 +1,12 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { withZephyr } from 'vite-plugin-zephyr';
-
-const mfConfig = {
-  name: 'vite-host',
-  filename: 'remoteEntry.js',
-  remotes: {
-    'vite_remote': {
-      name: 'vite_remote',
-      entry: 'http://localhost:5174/remoteEntry.js',
-      type: 'module',
-    },
-    vite_webpack: {
-      name: 'vite_webpack',
-      entry: 'http://localhost:8080/remoteEntry.js',
-      type: 'var',
-    },
-    vite_rspack: {
-      name: 'vite_rspack',
-      entry: 'http://localhost:8081/remoteEntry.js',
-      type: 'var',
-    },
-  },
-  shared: {
-    react: { singleton: true },
-    'react-dom': { singleton: true },
-  },
-};
+import { mfConfig } from './src/federation';
 
 export default defineConfig({
   plugins: [react(), withZephyr({ mfConfig })],
-  build: {
-    target: 'chrome89',
-  },
+  // Refresh the federation runtime and React proxies together on dev server restarts.
+  optimizeDeps: { force: true },
+  server: { port: 5173, strictPort: true },
+  build: { target: 'chrome89' },
 });

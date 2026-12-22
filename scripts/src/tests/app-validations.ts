@@ -172,21 +172,22 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
 
   // Other
   "vite-host": {
-    uniqueText: [
-      "button from Vite remote",
-      "component from Webpack",
-      "component from Rspack",
-      "Vite + React",
-    ],
+    uniqueText: ["Zephyr Store", "Edge Hoodie", "Frequently Federated Together", "Your Cart", "Release channels"],
   },
   "vite-remote": {
-    uniqueText: ["Vite + React", "button"],
+    uniqueText: ["Account · Vite", "Release channels"],
   },
   "vite-rspack": {
-    uniqueText: ["This is a component from Rspack.", "react"],
+    uniqueText: ["Catalog · Rspack", "Edge Hoodie"],
   },
   "vite-webpack": {
-    uniqueText: ["This is a component from Webpack.", "Button"],
+    uniqueText: ["Checkout · Webpack", "Your Cart"],
+  },
+  "vite-product": {
+    uniqueText: ["Product · Rspack", "Add to cart"],
+  },
+  "vite-design": {
+    uniqueText: ["Design system · Rspack", "Obsidian Emerald", "Aurora Precision"],
   },
   "-react-vite-nx-source": {
     uniqueText: ["Welcome react-vite-nx", "Hello there"],

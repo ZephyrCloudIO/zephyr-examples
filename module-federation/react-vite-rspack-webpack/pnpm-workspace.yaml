@@ -2,6 +2,8 @@ packages:
   - "host"
   - "remote"
   - "rspack"
+  - "product"
+  - "design-system"
   - "webpack"
 
 # Fails if trusted package stops being trusted

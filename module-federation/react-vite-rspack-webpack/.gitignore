@@ -1,1 +1,6 @@
+node_modules/
+dist/
+.__mf__temp/
 vite.config.ts.timestamp-*
+test-results/
+playwright-report/
