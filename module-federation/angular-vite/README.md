@@ -10,8 +10,8 @@ complexity: intermediate
 
 # Angular + Vite Module Federation
 
-NEVER LOCALHOST is a six-product storefront. The Angular 21.2.28 host loads a standalone catalog component at runtime.
-The host manages the campaign, cart, discount and demo checkout. The remote handles search, filters, sorting and product details.
+NEVER LOCALHOST uses Angular 21.2.28 and Vite. One host loads five independently built remotes.
+The example includes its own product photos, fonts and styles. Each remote also runs as a standalone Angular app.
 
 ## Run the store
 
@@ -24,26 +24,40 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open the [host](http://localhost:6552) or the [standalone catalog](http://localhost:6553).
-The catalog has its own cart when you run it separately.
-Select **See How Remotes Compose** to show the boundaries. Select **Inspect Config** to see the remote name and entry type.
+| Development app | Responsibilities or exposed modules |
+| --- | --- |
+| [`angular_vite_host`](http://localhost:7370) | Navigation, layout, footer, cart state and release settings |
+| [`angular_vite_catalog`](http://localhost:7371) | `Hero`, `Catalog` and `Campaign` |
+| [`angular_vite_product`](http://localhost:7372) | `ProductDetail` and `Recommendations` |
+| [`angular_vite_checkout`](http://localhost:7373) | `Checkout` with cart quantities, discounts and demo orders |
+| [`angular_vite_account`](http://localhost:7374) | `Account` with profile and release controls |
+| [`angular_vite_design`](http://localhost:7375) | `v1` and `v2` with buttons, product cards and CSS tokens |
+
+## Inspect the boundaries
+
+Select **Boundaries** to show a colored outline and version tag for each region.
+Select **Inspect Config** to see the bundler, module names, exposed modules and active entry URLs.
+
+The store starts with **v1.4**. Select **See How Remotes Compose** to turn on the inspector and select **Split**.
+Production uses v1.4 for the catalog and checkout. Canary uses v2.0 for products. Preview uses v2.0 for the account.
+Select **Manage channels** under Account to change a region's release.
+Select **v1.4** or **v2.0** to use one version throughout the store.
+
+Release changes affect only this page. The cart keeps its contents when you switch versions.
+The demo starts with three items and applies a 20% discount. Checkout takes no payment and stores no order.
 
 ## How federation works
 
-The Angular CLI keeps its Vite configuration internal. This example runs Vite 8 directly with `@analogjs/vite-plugin-angular`.
+The Angular CLI keeps its Vite configuration internal. This example runs Vite 8 through `@analogjs/vite-plugin-angular`.
 `withZephyr({ mfConfig })` registers `@module-federation/vite` and the Zephyr runtime plugin.
-The host imports the remote as an ES module through `remoteEntry.js`.
+Vite registers lazy remotes separately. Before Angular starts, the host reads `zephyr-manifest.json`.
+A runtime hook assigns each deployed `remoteEntry.js` URL as Vite registers the corresponding module.
+In development, the host uses the local entries from `host/src/remotes.ts`.
 
-- `remote/` exposes `CatalogComponent` as `angular_vite_remote/Catalog`.
-- `host/` imports the component and renders it with `NgComponentOutlet`.
-- `shared/` contains the product data, images, input types, styles and cart component for this example.
-- Both apps use Angular signals, zoneless change detection and shared Angular singletons.
-
-The host passes products and an `add` callback to the catalog.
-The callback updates the cart by SKU and option. If the catalog fails to load, the host keeps the cart available.
-
-The development entry is [`remoteEntry.js`](http://localhost:6553/remoteEntry.js).
-Zephyr can resolve a deployed remote during development. Check the network requests to identify the active entry.
+The host renders each remote through `NgComponentOutlet`.
+It passes the same store instance and the selected design system components to each region.
+Angular signals keep the cart count, product selection and release channels in sync.
+If one remote fails, the other regions stay available. A built-in v1.4 kit covers a design system outage.
 
 ## Deploy
 
@@ -53,21 +67,21 @@ Sign in to Zephyr or configure `ZE_SERVER_TOKEN` in your build environment.
 pnpm build
 ```
 
-The build deploys the remote first. The host declares `angular_vite_remote` in `zephyr:dependencies`.
-Zephyr resolves that dependency for the host build.
+The build deploys all five remotes before the host. Zephyr resolves the entries from the host's `zephyr:dependencies`.
+To deploy only the product remote, run `pnpm --filter angular_vite_product build`.
 
 ## Test
 
-Run these commands in a second terminal while both development servers run.
+Keep the development servers running. Use a second terminal for the tests.
 
 ```bash
 pnpm exec playwright install chromium
 pnpm test
 ```
 
-To test a deployment, set `HOST_URL` and `REMOTE_URL` to the two application URLs before you run `pnpm test`.
-The tests check the remote request, responsive layout, product options, cart totals, demo checkout and catalog failure.
-The demo starts with three items and applies a 20% discount. It takes no payment and stores no orders.
+Set `HOST_URL` to the deployed host URL to test Zephyr instead.
+The tests compare the inspector entries with browser requests, open each remote and simulate each remote failure.
+They also check desktop and mobile shopping, release changes, cart totals and layout at six widths.
 
 ## Learn More
 

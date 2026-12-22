@@ -25,6 +25,214 @@ importers:
         specifier: 1.61.1
         version: 1.61.1
 
+  account:
+    dependencies:
+      '@angular/common':
+        specifier: 20.3.36
+        version: 20.3.36(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2)
+      '@angular/compiler':
+        specifier: 20.3.36
+        version: 20.3.36
+      '@angular/core':
+        specifier: 20.3.36
+        version: 20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1)
+      '@angular/platform-browser':
+        specifier: 20.3.36
+        version: 20.3.36(@angular/common@20.3.36(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1))
+      '@angular/platform-server':
+        specifier: 20.3.36
+        version: 20.3.36(@angular/common@20.3.36(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/compiler@20.3.36)(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@20.3.36(@angular/common@20.3.36(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2)
+      '@angular/router':
+        specifier: 20.3.36
+        version: 20.3.36(@angular/common@20.3.36(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@20.3.36(@angular/common@20.3.36(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2)
+      '@angular/ssr':
+        specifier: 20.3.43
+        version: 20.3.43(19a7494ce7208285435c42786418c1bb)
+      rxjs:
+        specifier: ^7.8.2
+        version: 7.8.2
+      tslib:
+        specifier: ^2.8.1
+        version: 2.8.1
+      zone.js:
+        specifier: ^0.15.1
+        version: 0.15.1
+    devDependencies:
+      '@angular/compiler-cli':
+        specifier: 20.3.36
+        version: 20.3.36(@angular/compiler@20.3.36)(typescript@5.8.3)
+      '@module-federation/rsbuild-plugin':
+        specifier: ^2.4.0
+        version: 2.4.0(@rsbuild/core@1.7.5)(@rspack/core@1.7.11(@swc/helpers@0.5.21))(node-fetch@2.7.0(encoding@0.1.13))(typescript@5.8.3)
+      '@nx/angular-rsbuild':
+        specifier: ^21.2.0
+        version: 21.2.0(a856ba5450ba0d51105b81e8fd20057b)
+      '@rsbuild/core':
+        specifier: ^1.7.5
+        version: 1.7.5
+      typescript:
+        specifier: 5.8.3
+        version: 5.8.3
+      zephyr-rsbuild-plugin:
+        specifier: latest
+        version: 1.9.0(@rsbuild/core@1.7.5)(@rspack/core@1.7.11(@swc/helpers@0.5.21))
+
+  catalog:
+    dependencies:
+      '@angular/common':
+        specifier: 20.3.36
+        version: 20.3.36(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2)
+      '@angular/compiler':
+        specifier: 20.3.36
+        version: 20.3.36
+      '@angular/core':
+        specifier: 20.3.36
+        version: 20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1)
+      '@angular/platform-browser':
+        specifier: 20.3.36
+        version: 20.3.36(@angular/common@20.3.36(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1))
+      '@angular/platform-server':
+        specifier: 20.3.36
+        version: 20.3.36(@angular/common@20.3.36(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/compiler@20.3.36)(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@20.3.36(@angular/common@20.3.36(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2)
+      '@angular/router':
+        specifier: 20.3.36
+        version: 20.3.36(@angular/common@20.3.36(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@20.3.36(@angular/common@20.3.36(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2)
+      '@angular/ssr':
+        specifier: 20.3.43
+        version: 20.3.43(19a7494ce7208285435c42786418c1bb)
+      rxjs:
+        specifier: ^7.8.2
+        version: 7.8.2
+      tslib:
+        specifier: ^2.8.1
+        version: 2.8.1
+      zone.js:
+        specifier: ^0.15.1
+        version: 0.15.1
+    devDependencies:
+      '@angular/compiler-cli':
+        specifier: 20.3.36
+        version: 20.3.36(@angular/compiler@20.3.36)(typescript@5.8.3)
+      '@module-federation/rsbuild-plugin':
+        specifier: ^2.4.0
+        version: 2.4.0(@rsbuild/core@1.7.5)(@rspack/core@1.7.11(@swc/helpers@0.5.21))(node-fetch@2.7.0(encoding@0.1.13))(typescript@5.8.3)
+      '@nx/angular-rsbuild':
+        specifier: ^21.2.0
+        version: 21.2.0(a856ba5450ba0d51105b81e8fd20057b)
+      '@rsbuild/core':
+        specifier: ^1.7.5
+        version: 1.7.5
+      typescript:
+        specifier: 5.8.3
+        version: 5.8.3
+      zephyr-rsbuild-plugin:
+        specifier: latest
+        version: 1.9.0(@rsbuild/core@1.7.5)(@rspack/core@1.7.11(@swc/helpers@0.5.21))
+
+  checkout:
+    dependencies:
+      '@angular/common':
+        specifier: 20.3.36
+        version: 20.3.36(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2)
+      '@angular/compiler':
+        specifier: 20.3.36
+        version: 20.3.36
+      '@angular/core':
+        specifier: 20.3.36
+        version: 20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1)
+      '@angular/platform-browser':
+        specifier: 20.3.36
+        version: 20.3.36(@angular/common@20.3.36(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1))
+      '@angular/platform-server':
+        specifier: 20.3.36
+        version: 20.3.36(@angular/common@20.3.36(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/compiler@20.3.36)(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@20.3.36(@angular/common@20.3.36(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2)
+      '@angular/router':
+        specifier: 20.3.36
+        version: 20.3.36(@angular/common@20.3.36(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@20.3.36(@angular/common@20.3.36(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2)
+      '@angular/ssr':
+        specifier: 20.3.43
+        version: 20.3.43(19a7494ce7208285435c42786418c1bb)
+      rxjs:
+        specifier: ^7.8.2
+        version: 7.8.2
+      tslib:
+        specifier: ^2.8.1
+        version: 2.8.1
+      zone.js:
+        specifier: ^0.15.1
+        version: 0.15.1
+    devDependencies:
+      '@angular/compiler-cli':
+        specifier: 20.3.36
+        version: 20.3.36(@angular/compiler@20.3.36)(typescript@5.8.3)
+      '@module-federation/rsbuild-plugin':
+        specifier: ^2.4.0
+        version: 2.4.0(@rsbuild/core@1.7.5)(@rspack/core@1.7.11(@swc/helpers@0.5.21))(node-fetch@2.7.0(encoding@0.1.13))(typescript@5.8.3)
+      '@nx/angular-rsbuild':
+        specifier: ^21.2.0
+        version: 21.2.0(a856ba5450ba0d51105b81e8fd20057b)
+      '@rsbuild/core':
+        specifier: ^1.7.5
+        version: 1.7.5
+      typescript:
+        specifier: 5.8.3
+        version: 5.8.3
+      zephyr-rsbuild-plugin:
+        specifier: latest
+        version: 1.9.0(@rsbuild/core@1.7.5)(@rspack/core@1.7.11(@swc/helpers@0.5.21))
+
+  design:
+    dependencies:
+      '@angular/common':
+        specifier: 20.3.36
+        version: 20.3.36(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2)
+      '@angular/compiler':
+        specifier: 20.3.36
+        version: 20.3.36
+      '@angular/core':
+        specifier: 20.3.36
+        version: 20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1)
+      '@angular/platform-browser':
+        specifier: 20.3.36
+        version: 20.3.36(@angular/common@20.3.36(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1))
+      '@angular/platform-server':
+        specifier: 20.3.36
+        version: 20.3.36(@angular/common@20.3.36(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/compiler@20.3.36)(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@20.3.36(@angular/common@20.3.36(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2)
+      '@angular/router':
+        specifier: 20.3.36
+        version: 20.3.36(@angular/common@20.3.36(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@20.3.36(@angular/common@20.3.36(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2)
+      '@angular/ssr':
+        specifier: 20.3.43
+        version: 20.3.43(19a7494ce7208285435c42786418c1bb)
+      rxjs:
+        specifier: ^7.8.2
+        version: 7.8.2
+      tslib:
+        specifier: ^2.8.1
+        version: 2.8.1
+      zone.js:
+        specifier: ^0.15.1
+        version: 0.15.1
+    devDependencies:
+      '@angular/compiler-cli':
+        specifier: 20.3.36
+        version: 20.3.36(@angular/compiler@20.3.36)(typescript@5.8.3)
+      '@module-federation/rsbuild-plugin':
+        specifier: ^2.4.0
+        version: 2.4.0(@rsbuild/core@1.7.5)(@rspack/core@1.7.11(@swc/helpers@0.5.21))(node-fetch@2.7.0(encoding@0.1.13))(typescript@5.8.3)
+      '@nx/angular-rsbuild':
+        specifier: ^21.2.0
+        version: 21.2.0(a856ba5450ba0d51105b81e8fd20057b)
+      '@rsbuild/core':
+        specifier: ^1.7.5
+        version: 1.7.5
+      typescript:
+        specifier: 5.8.3
+        version: 5.8.3
+      zephyr-rsbuild-plugin:
+        specifier: latest
+        version: 1.9.0(@rsbuild/core@1.7.5)(@rspack/core@1.7.11(@swc/helpers@0.5.21))
+
   host:
     dependencies:
       '@angular/common':
@@ -77,7 +285,7 @@ importers:
         specifier: latest
         version: 1.9.0(@rsbuild/core@1.7.5)(@rspack/core@1.7.11(@swc/helpers@0.5.21))
 
-  remote:
+  product:
     dependencies:
       '@angular/common':
         specifier: 20.3.36

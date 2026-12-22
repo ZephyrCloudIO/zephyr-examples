@@ -4,10 +4,10 @@
   "description": "Angular Module Federation example with Rsbuild and Zephyr",
   "private": true,
   "scripts": {
-    "build": "pnpm build-remote && pnpm build-host",
-    "build-host": "pnpm --filter=angular_rsbuild_host build",
-    "build-remote": "pnpm --filter=angular_rsbuild_remote build",
     "dev": "pnpm -r --parallel run dev",
+    "build": "pnpm build-remotes && pnpm build-host",
+    "build-remotes": "pnpm --filter \"angular_rsbuild_*\" --filter \"!angular_rsbuild_host\" --workspace-concurrency=2 run build",
+    "build-host": "pnpm --filter angular_rsbuild_host build",
     "test": "playwright test"
   },
   "keywords": [

@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "pnpm -r --parallel run dev",
-    "build": "pnpm build-remote && pnpm build-host",
+    "build": "pnpm build-remotes && pnpm build-host",
+    "build-remotes": "pnpm --filter \"angular_vite_*\" --filter \"!angular_vite_host\" --workspace-concurrency=2 run build",
     "build-host": "pnpm --filter angular_vite_host build",
-    "build-remote": "pnpm --filter angular_vite_remote build",
     "test": "playwright test"
   },
   "devDependencies": {

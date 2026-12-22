@@ -11,24 +11,16 @@
 [data-region='catalog'] {
   --c: #10b981;
 }
-:root {
-  --bg: #09090b;
-  --deep: #010101;
-  --surface: #111114;
-  --raised: #18181b;
-  --line: #27272a;
-  color: var(--text);
-  --text: #fafafa;
-  --soft: #a1a1aa;
-  --accent: #10b981;
-  --accent-text: #34d399;
-  --action: #10b981;
-  --on-action: #04130d;
-  --tint: #10b9811a;
-  --card-r: 14px;
-  --btn-r: 8px;
-  --field-r: 8px;
+[data-region='product'] {
+  --c: #60a5fa;
 }
+[data-region='checkout'] {
+  --c: #f59e0b;
+}
+[data-region='account'] {
+  --c: #f472b6;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -191,6 +183,33 @@ svg.i {
 .switch[aria-pressed='true'] i::after {
   translate: 12px;
 }
+.ds {
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  gap: 2px;
+  padding: 4px 5px 4px 12px;
+  color: var(--soft);
+}
+.ds button {
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font:
+    500 11px 'JetBrains Mono',
+    ui-monospace,
+    Menlo,
+    monospace;
+}
+.ds button[aria-pressed='true'] {
+  background: var(--tint);
+  color: var(--accent-text);
+  font-weight: 700;
+}
+.ds button[data-set='split'][aria-pressed='true'],
+.ds button[data-set='v2'][aria-pressed='true'] {
+  background: linear-gradient(120deg, #22d3ee, #818cf8);
+  color: #071022;
+}
 .inspectbar {
   display: none;
   align-items: center;
@@ -207,7 +226,7 @@ svg.i {
 }
 .inspectbar b {
   color: #fafafa;
-  margin-right: auto;
+  margin: 0 auto 0 188px;
 }
 .inspectbar span::before {
   content: '';
@@ -341,9 +360,15 @@ svg.i {
 .body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 352px;
-  align-items: start;
-  gap: 48px 32px;
+  gap: 32px;
   padding: 44px 32px 48px;
+}
+main.main,
+.rail {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  min-width: 0;
 }
 .vh {
   position: absolute;
@@ -412,6 +437,9 @@ svg.i {
   background: var(--surface);
 }
 
+[data-ds='v2'] .card {
+  box-shadow: inset 0 0 0 1px var(--line);
+}
 .card img {
   aspect-ratio: 317/200;
   height: auto;
@@ -470,10 +498,44 @@ svg.i {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+.recs h2 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  margin-bottom: 14px;
+}
+.recs .grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.recs .card {
+  container-type: inline-size;
+}
+.recs .card img {
+  aspect-ratio: 229/150;
+}
+.recs .card .sku {
+  top: calc(65.5cqw - 30px);
+}
+[data-ds='v2'].recs {
+  background: var(--deep);
+  padding: 14px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+[data-ds='v2'].recs h2 {
+  color: var(--accent-text);
+}
+
 .panel {
   background: var(--surface);
   border-radius: 16px;
   padding: 20px;
+}
+[data-ds='v2'].panel {
+  background: var(--deep);
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 .panel h2 {
   font-size: 16px;
@@ -563,13 +625,91 @@ svg.i {
 .panel .btn {
   width: 100%;
 }
+[data-ds='v2'].panel .btn {
+  background: var(--action);
+  color: var(--on-action);
+}
+.sync {
+  font-size: 12px;
+  color: var(--soft);
+  margin-top: 12px;
+}
+.who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  line-height: 1.35;
+}
+.who i {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ec489933;
+  color: #f9a8d4;
+  display: grid;
+  place-items: center;
+  font:
+    700 12px Inter,
+    sans-serif;
+}
+.who small,
+.panel p {
+  font-size: 12px;
+  color: var(--soft);
+}
+.chan {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 0 12px;
+  margin-top: 8px;
+  border-radius: var(--field-r);
+  background: var(--deep);
+  font-size: 12px;
+}
+[data-ds='v2'] .chan {
+  background: var(--surface);
+}
+.chan code {
+  font:
+    400 12px 'JetBrains Mono',
+    ui-monospace,
+    Menlo,
+    monospace;
+}
+.chan code::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--c);
+  margin-right: 8px;
+}
+.chan span {
+  color: var(--soft);
+  white-space: nowrap;
+}
+.chan .canary {
+  color: #fbbf24;
+}
+.chan .preview {
+  color: #7db0ff;
+}
+.panel p {
+  margin: 14px 0;
+}
+
 .campaign {
   margin: 0 32px 48px;
   display: grid;
   grid-template-columns: 920px minmax(0, 1fr);
   gap: 24px;
 }
-.campaign > img {
+.campaign store-campaign > img {
   height: 460px;
 }
 .campaign figure img {
@@ -593,6 +733,27 @@ footer {
   padding: 40px 32px 28px;
   font-size: 13px;
 }
+.cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 160px 160px 160px;
+  gap: 40px;
+}
+.cols p {
+  max-width: 360px;
+  margin-top: 12px;
+  color: var(--soft);
+}
+.cols h3 {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.cols a:not(.logo) {
+  display: block;
+  color: var(--soft);
+  line-height: 26px;
+}
+
 dialog {
   margin: auto;
   width: min(560px, 92vw);
@@ -649,6 +810,14 @@ dialog h2 {
   left: 14px;
   top: 10px;
 }
+[data-inspect] header.flush > .tag {
+  left: 32px;
+  top: 84px;
+}
+[data-inspect] footer.flush > .tag {
+  left: auto;
+  right: 14px;
+}
 
 @media (max-width: 1439px) {
   .hero .photo {
@@ -666,6 +835,9 @@ dialog h2 {
     flex-wrap: wrap;
     padding-block: 14px;
   }
+  [data-inspect] header.flush > .tag {
+    display: none;
+  }
   .inspectbar b {
     margin-left: 0;
   }
@@ -677,6 +849,16 @@ dialog h2 {
   }
   .body {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .rail {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 32px;
+    align-items: start;
+  }
+  [data-inspect] .body,
+  [data-inspect] .rail {
+    row-gap: 48px;
   }
   .hero h1 {
     font-size: 8.8vw;
@@ -728,7 +910,8 @@ dialog h2 {
     order: 2;
     padding: 12px 20px 0;
   }
-  .grid {
+  .grid,
+  .recs .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
@@ -742,9 +925,15 @@ dialog h2 {
     grid-template-columns: minmax(0, 1fr);
     margin-inline: 20px;
   }
-  .campaign > img,
+  .campaign store-campaign > img,
   .campaign figure img {
     height: auto;
+  }
+  .cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cols > :first-child {
+    grid-column: 1/-1;
   }
   .filters label {
     margin: 0;
@@ -766,6 +955,9 @@ dialog h2 {
   }
   [data-inspect] .hero.flush > .tag {
     top: calc(66.67vw - 32px);
+  }
+  .cols a:not(.logo) {
+    line-height: 32px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -793,6 +985,15 @@ dialog h2 {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+.aurora-card {
+  min-width: 0;
+}
+.aurora-card .card {
+  height: 100%;
+}
+.btn span {
+  margin-left: 6px;
+}
 .close {
   font-size: 26px;
   line-height: 1;
@@ -808,6 +1009,16 @@ dialog p,
 .detail p {
   margin-block: 16px;
   color: var(--soft);
+}
+dialog pre {
+  font-size: 12px;
+  overflow: auto;
+  max-height: 52vh;
+  background: var(--deep);
+  padding: 12px;
+}
+[data-inspect] dialog .remote {
+  margin-top: 38px;
 }
 .choices {
   display: flex;
@@ -833,6 +1044,18 @@ dialog p,
 .detail .btn {
   width: 100%;
 }
+.standalone {
+  max-width: 1120px;
+  margin: auto;
+  padding: 24px;
+}
+.standalone h1,
+.standalone h2 {
+  margin-bottom: 16px;
+}
+.standalone .panel {
+  max-width: 560px;
+}
 @media (max-width: 860px) {
   [data-inspect] .body {
     padding-top: 44px;
@@ -844,7 +1067,6 @@ dialog p,
   }
   .top nav {
     order: 1;
-    margin: 0;
   }
   .top {
     gap: 8px;
@@ -869,12 +1091,23 @@ dialog p,
     padding-inline: 8px;
     font-size: 12px;
   }
+  .ds button {
+    padding-inline: 6px;
+  }
 
   .switch {
     order: 3;
   }
   .top > .pill:last-child {
     order: 4;
+  }
+  .ds {
+    order: 2;
+    flex-basis: 100%;
+    justify-content: space-evenly;
+  }
+  .ds button {
+    flex: 1;
   }
   .body {
     padding-inline: 16px;
@@ -891,43 +1124,11 @@ dialog p,
   }
 }
 
-store-catalog,
-store-cart {
-  display: block;
-  min-width: 0;
+/* Angular component hosts must not add grid or flex items to a remote. */
+store-hero, store-campaign, store-button, store-card {
+  display: contents;
 }
-footer, main > .top {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 16px;
-}
-footer p {
-  color: var(--soft);
-}
-main > .top h1 {
-  font-size: 20px;
-}
-dialog code {
+dialog pre {
+  white-space: pre-wrap;
   overflow-wrap: anywhere;
-  color: var(--accent-text);
-}
-@media (max-width: 600px) {
-  .top {
-    justify-content: space-between;
-  }
-  .top nav {
-    width: 100%;
-    justify-content: space-evenly;
-  }
-  .switch, .top > .pill:last-child {
-    order: 2;
-  }
-  .top {
-    padding-inline: 16px;
-  }
-  .logo {
-    font-size: 16px;
-  }
 }

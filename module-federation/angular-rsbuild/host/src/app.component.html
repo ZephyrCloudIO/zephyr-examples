@@ -1,10 +1,12 @@
-<div class="page" id="top" [attr.data-inspect]="inspect() ? '' : null">
+<div class="page" id="top" [attr.data-ds]="kit().version" [style]="kit().tokens" [attr.data-inspect]="store.inspect() ? '' : null">
   <header class="remote flush" data-region="host">
+    <span class="tag">host · Rsbuild · ds&#64;{{ kit().version === 'v1' ? '1.4' : '2.0' }}</span>
     <div class="top">
       <a class="logo" href="#top"><span><img [src]="logo" alt="" /></span>Zephyr Store</a>
       <nav aria-label="Main">
         <a href="#products">Shop</a>
         <a href="#campaign">Lookbook</a>
+        <a href="#account">Account</a>
       </nav>
       <button class="pill find" [disabled]="!catalog()" (click)="search()">
         <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
@@ -16,77 +18,89 @@
         <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0" />
         </svg>
-        Cart <span class="count">{{ cart.count() }}</span>
+        Cart <span class="count">{{ store.count() }}</span>
       </a>
-      <button class="pill switch" [attr.aria-pressed]="inspect()" (click)="inspect.set(!inspect())">
+      <button class="pill switch" [attr.aria-pressed]="store.inspect()" (click)="store.inspect.set(!store.inspect())">
         Boundaries <i></i>
       </button>
-      <button class="pill" (click)="config.showModal()">Inspect Config</button>
+      <div class="pill ds" role="group" aria-label="Design system version">
+        DS
+        @for (mode of modes; track mode) {
+          <button [disabled]="!kits()" [attr.data-set]="mode" [attr.aria-pressed]="store.mode() === mode"
+            (click)="store.mode.set(mode)">{{ labels[mode] }}</button>
+        }
+      </div>
+      <button class="pill" (click)="settings.showModal()">Inspect Config</button>
     </div>
     <div class="inspectbar">
       <b>Boundary Inspector on</b>
-      <span data-region="host">Angular + Rsbuild host</span>
-      <span data-region="catalog">Catalog remote</span>
+      <span data-region="host">host</span>
+      @for (region of regions; track region) {
+        <span [attr.data-region]="region">{{ region }}</span>
+      }
     </div>
+    @if (kits() === null) {
+      <p class="none" role="alert">Design system unavailable. Using built-in v1.4 styles.</p>
+    }
   </header>
-  <section class="remote hero flush" data-region="host">
-    <span class="tag">host · Angular + Rsbuild</span>
-    <img class="photo" [src]="shot().src" [alt]="shot().alt" [style.object-position]="shot().objectPosition" />
-    <div class="copy">
-      <h1 class="display">Never<br />Localhost</h1>
-      <div class="name">{{ hoodie.name }} <span>${{ hoodie.price }}</span> <small>{{ hoodie.badge }}</small></div>
-      <p>{{ hoodie.description }}</p>
-      <div class="acts">
-        <a class="btn main" href="#products">Shop the Drop</a>
-        <a class="btn" href="#products" (click)="inspect.set(true)">See How Remotes Compose</a>
+
+  <section class="hero flush" region="catalog" [storeRemote]="hero()" [store]="store" [ui]="kit('catalog')"></section>
+  <div class="body">
+    <main class="main">
+      <section id="products" region="catalog" [storeRemote]="catalog()" [store]="store" [ui]="kit('catalog')"></section>
+      <section class="recs" region="product" [storeRemote]="recommendations()" [store]="store" [ui]="kit('product')"></section>
+    </main>
+    <aside class="rail">
+      <section id="cart" class="panel" region="checkout" [storeRemote]="checkout()" [store]="store" [ui]="kit('checkout')"></section>
+      <section id="account" class="panel" region="account" [storeRemote]="account()" [store]="store" [ui]="kit('account')"></section>
+    </aside>
+  </div>
+  <section id="campaign" class="campaign" region="catalog" [storeRemote]="campaign()" [store]="store" [ui]="kit('catalog')"></section>
+
+  <footer class="remote flush" data-region="host">
+    <span class="tag">host · Rsbuild · ds&#64;{{ kit().version === 'v1' ? '1.4' : '2.0' }}</span>
+    <div class="cols">
+      <div>
+        <a class="logo" href="#top"><span><img [src]="logo" alt="" /></span>Zephyr Store</a>
+        <p>NEVER LOCALHOST · Drop 04</p>
+      </div>
+      <div>
+        <h3>Shop</h3>
+        @for (category of ['Apparel', 'Desk Hardware', 'Accessories']; track category) {
+          <a href="#products" (click)="store.category.set(category)">{{ category }}</a>
+        }
+      </div>
+      <div>
+        <h3>Collection</h3>
+        <a href="#campaign">Lookbook</a>
+        <a href="#cart">Your cart</a>
+        <a href="#account">Account</a>
+      </div>
+      <div>
+        <h3>Federation</h3>
+        <a href="#top" (click)="store.compose()">Boundary inspector</a>
+        <a href="#account">Release channels</a>
+        <a href="https://github.com/ZephyrCloudIO/zephyr-examples/tree/main/module-federation/angular-rsbuild">View source</a>
       </div>
     </div>
-    <div class="views" role="group" aria-label="Edge Hoodie view">
-      @for (look of hoodie.looks; track look.src) {
-        <button [attr.aria-pressed]="look === shot()" (click)="shot.set(look)">
-          <img [src]="look.src" alt="" />{{ $first ? 'Front' : 'Back' }}
-        </button>
-      }
-    </div>
-  </section>
-  <main class="body">
-    <section class="remote" id="products" data-region="catalog">
-      <span class="tag">angular_rsbuild_remote/Catalog</span>
-      @if (catalog(); as component) {
-        <ng-container *ngComponentOutlet="component; inputs: { products, add: cart.add }" />
-      } @else if (failed()) {
-        <div class="none" role="alert">Catalog remote is unavailable. <button (click)="reload()">Reload store</button></div>
-      } @else {
-        <p class="none" role="status">Loading catalog…</p>
-      }
-    </section>
-    <aside class="remote panel" id="cart" data-region="host">
-      <span class="tag">host · Cart &amp; checkout</span>
-      <store-cart #cart />
-    </aside>
-  </main>
-  <section class="remote campaign" id="campaign" data-region="host">
-    <span class="tag">host · Lookbook</span>
-    <img loading="lazy" [src]="campaign.src" [alt]="campaign.alt" />
-    <div>
-      <figure><img loading="lazy" [src]="portrait.src" [alt]="portrait.alt" /></figure>
-      <h2 class="display">Push to prod.<br />Pull up at six.</h2>
-      <p>The court is cracked. The lights still work. Meet us there after the last deploy.</p>
-    </div>
-  </section>
-  <footer class="remote flush" data-region="host">
-    <a class="logo" href="#top"><span><img [src]="logo" alt="" /></span>Zephyr Store</a>
-    <p>NEVER LOCALHOST · Drop 04</p>
-    <a href="https://github.com/ZephyrCloudIO/zephyr-examples/tree/main/module-federation/angular-rsbuild">Angular + Rsbuild · View source ↗</a>
   </footer>
-  <dialog #config aria-labelledby="config-title">
+
+  <dialog #settings aria-labelledby="config-title">
     <div class="row">
       <h2 id="config-title">Federation config</h2>
-      <button class="close" aria-label="Close" (click)="config.close()">×</button>
+      <button class="close" aria-label="Close" (click)="settings.close()">×</button>
     </div>
-    <p>Angular + Rsbuild host · angular_rsbuild_host</p>
-    <code>angular_rsbuild_remote/Catalog</code>
-    <p>Rsbuild loads the remote through mf-manifest.json. Zephyr resolves the remote URL at build time.</p>
-    <p>NgComponentOutlet renders the catalog. The host passes products and an add function to the remote. The host owns the cart.</p>
+    <p>Angular + Rsbuild · Active entries</p>
+    <pre>{{ config() }}</pre>
+    <p>Split uses v1.4 for Production and v2.0 for Canary and Preview. Manage these demo channels under Account.</p>
+  </dialog>
+  <dialog #productDialog aria-labelledby="detail-title" (close)="store.selected.set(null)">
+    <div class="row">
+      <h2 id="detail-title">{{ store.selected()?.name }}</h2>
+      <button class="close" aria-label="Close" (click)="productDialog.close()">×</button>
+    </div>
+    @if (store.selected()) {
+      <section region="product" [storeRemote]="detail()" [store]="store" [ui]="kit('product')"></section>
+    }
   </dialog>
 </div>

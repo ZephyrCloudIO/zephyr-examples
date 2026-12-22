@@ -1,6 +1,10 @@
 packages:
   - host
-  - remote
+  - catalog
+  - product
+  - checkout
+  - account
+  - design
 
 onlyBuiltDependencies:
   - "@nx/angular-rspack-compiler"

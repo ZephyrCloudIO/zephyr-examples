@@ -1,0 +1,25 @@
+<div class="detail">
+  @let product = item();
+  @if (photo(); as shot) {
+    <img [src]="shot.src" [alt]="shot.alt" />
+  }
+  @if (product.looks.length) {
+    <div class="choices" role="group" aria-label="Product view">
+      @for (look of product.looks; track look.src) {
+        <button [attr.aria-pressed]="photo() === look" (click)="photo.set(look)">
+          {{ product.looks.length === 1 ? 'On model' : $first ? 'Front' : 'Back' }}
+        </button>
+      }
+      <button [attr.aria-pressed]="photo() === product.image" (click)="photo.set(product.image)">Product only</button>
+    </div>
+  }
+  <p>{{ product.description }}</p>
+  <div class="choices" role="group" aria-label="Choose an option">
+    @for (value of product.options; track value) {
+      <button [attr.aria-pressed]="option() === value" (click)="option.set(value)">{{ value }}</button>
+    }
+  </div>
+  <ng-container *ngComponentOutlet="ui().Button; inputs: {
+    primary: true, label: 'Add to cart · $' + product.price, action: add
+  }" />
+</div>

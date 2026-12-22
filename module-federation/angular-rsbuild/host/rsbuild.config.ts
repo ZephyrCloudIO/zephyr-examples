@@ -1,3 +1,4 @@
+import { remotes } from './src/entries';
 import { pluginModuleFederation } from '@module-federation/rsbuild-plugin';
 import { createConfig } from '@nx/angular-rsbuild';
 import { withZephyr } from 'zephyr-rsbuild-plugin';
@@ -14,7 +15,7 @@ export default async () => createConfig({
     assets: [],
     browser: './src/main.ts',
     devServer: {
-      port: 6550,
+      port: 7360,
     },
     index: './src/index.html',
     outputHashing: 'none',
@@ -44,9 +45,9 @@ export default async () => createConfig({
         dts: false,
         shareStrategy: 'loaded-first',
         name: 'angular_rsbuild_host',
-        remotes: {
-          angular_rsbuild_remote: 'angular_rsbuild_remote@http://localhost:6551/mf-manifest.json',
-        },
+        remotes: Object.fromEntries(
+          Object.entries(remotes).map(([name, entry]) => [name, name + '@' + entry]),
+        ),
         shared,
       }),
       withZephyr(),

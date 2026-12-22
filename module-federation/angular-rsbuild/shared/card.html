@@ -1,0 +1,13 @@
+@let item = product();
+<article class="card">
+  <img [src]="photo().src" [alt]="photo().alt" [style.object-position]="photo().objectPosition" />
+  <span class="sku">{{ item.sku }}</span>
+  <div>
+    <h3><button (click)="store().selected.set(item)">{{ item.name }}</button></h3>
+    <b>${{ item.price }}</b>
+    <span>{{ item.category }}</span>
+    <span [class.low]="item.badge === 'Low Stock'" [class.hot]="item.badge === 'Edge Exclusive'">
+      {{ item.badge }}
+    </span>
+  </div>
+</article>

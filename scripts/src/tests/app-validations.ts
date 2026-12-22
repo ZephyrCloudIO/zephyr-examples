@@ -91,11 +91,35 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
     uniqueText: ["Remote 2", "Module Federation"],
   },
   "angular-vite-host": {
-    uniqueText: ["Angular + Vite", "NEVER LOCALHOST", "Sub-ms Mechanical Keyboard", "Your Cart"],
+    uniqueText: [
+      "Zephyr Store",
+      "NEVER LOCALHOST",
+      "Sub-ms Mechanical Keyboard",
+      "Frequently Federated Together",
+      "Your Cart",
+      "Release channels",
+      "Inspect Config",
+    ],
     required: true,
   },
-  "angular-vite-remote": {
-    uniqueText: ["Catalog · Angular + Vite", "Edge Hoodie", "Rolldown Studio Cap"],
+  "angular-vite-catalog": {
+    uniqueText: ["Catalog · Vite", "Edge Hoodie", "Sub-ms Mechanical Keyboard"],
+    required: true,
+  },
+  "angular-vite-product": {
+    uniqueText: ["Product · Vite", "Edge Hoodie", "Frequently Federated Together"],
+    required: true,
+  },
+  "angular-vite-checkout": {
+    uniqueText: ["Checkout · Vite", "Your Cart", "ZEPHYR20", "Proceed to Checkout"],
+    required: true,
+  },
+  "angular-vite-account": {
+    uniqueText: ["Account · Vite", "Ada Park", "Release channels", "Manage channels"],
+    required: true,
+  },
+  "angular-vite-design": {
+    uniqueText: ["Design system · Vite", "Obsidian Emerald v1.4", "Aurora Precision v2.0"],
     required: true,
   },
 
@@ -198,11 +222,35 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
     uniqueText: ["Basic Host-Remote", "Provider button"],
   },
   "angular-rsbuild-host": {
-    uniqueText: ["Angular + Rsbuild", "NEVER LOCALHOST", "Sub-ms Mechanical Keyboard", "Your Cart"],
+    uniqueText: [
+      "Zephyr Store",
+      "NEVER LOCALHOST",
+      "Sub-ms Mechanical Keyboard",
+      "Frequently Federated Together",
+      "Your Cart",
+      "Release channels",
+      "Inspect Config",
+    ],
     required: true,
   },
-  "angular-rsbuild-remote": {
-    uniqueText: ["Catalog · Angular + Rsbuild", "Edge Hoodie", "Rolldown Studio Cap"],
+  "angular-rsbuild-catalog": {
+    uniqueText: ["Catalog · Rsbuild", "Edge Hoodie", "Sub-ms Mechanical Keyboard"],
+    required: true,
+  },
+  "angular-rsbuild-product": {
+    uniqueText: ["Product · Rsbuild", "Edge Hoodie", "Frequently Federated Together"],
+    required: true,
+  },
+  "angular-rsbuild-checkout": {
+    uniqueText: ["Checkout · Rsbuild", "Your Cart", "ZEPHYR20", "Proceed to Checkout"],
+    required: true,
+  },
+  "angular-rsbuild-account": {
+    uniqueText: ["Account · Rsbuild", "Ada Park", "Release channels", "Manage channels"],
+    required: true,
+  },
+  "angular-rsbuild-design": {
+    uniqueText: ["Design system · Rsbuild", "Obsidian Emerald v1.4", "Aurora Precision v2.0"],
     required: true,
   },
   "tanstack-router-rsbuild-host": {

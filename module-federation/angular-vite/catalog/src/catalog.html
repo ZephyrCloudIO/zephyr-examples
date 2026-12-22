@@ -1,0 +1,31 @@
+<h2 class="vh">Products</h2>
+<div class="filters">
+  @for (item of categories(); track item) {
+    <button [attr.aria-pressed]="item === store().category()" (click)="store().category.set(item)">{{ item || 'All' }}</button>
+  }
+  <label class="pill">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" />
+    </svg>
+    <input #search type="search" placeholder="Search products" aria-label="Search products"
+      [value]="query()" (input)="query.set(search.value)" />
+  </label>
+  <select #order class="sort" aria-label="Sort products" (change)="sort.set(+order.value)">
+    <option value="0">Sort: Featured</option>
+    <option value="1">Price: low to high</option>
+    <option value="-1">Price: high to low</option>
+  </select>
+</div>
+@if (visible().length) {
+  <div class="grid">
+    @for (product of visible(); track product.sku) {
+      <ng-container *ngComponentOutlet="ui().Card; inputs: {
+        store: store(), product, photo: product.image
+      }" />
+    }
+  </div>
+} @else {
+  <div class="none" role="status">
+    No products match. <button (click)="query.set(''); store().category.set('')">Reset Filters</button>
+  </div>
+}
