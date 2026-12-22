@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Button, Card } from '../../shared/components';
+import { fallback } from '../../shared/components';
 import type { Kit, Version } from '../../shared/contracts';
 
-const fallback: Kit = { version: 'v1', name: 'Built-in v1.4', Button, Card };
 const providers = {
   v1: () => import('rsbuild_emerald/design'),
   v2: () => import('rsbuild_aurora/design'),

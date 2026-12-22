@@ -62,3 +62,5 @@ export const Card: Kit['Card'] = ({ product, photo, open }) => (
     </div>
   </article>
 );
+
+export const fallback: Kit = { version: 'v1', name: 'Built-in v1.4', Button, Card };

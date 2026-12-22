@@ -1,6 +1,5 @@
 import Preview from '../../shared/Preview';
+import { render } from '../../shared/standalone';
 import ui from './design';
 
-export default function App() {
-  return <Preview ui={ui} />;
-}
+render(<Preview ui={ui} />);

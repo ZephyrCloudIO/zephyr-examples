@@ -3,7 +3,6 @@ import { Dialog } from './components';
 import type { Kit, Product } from './contracts';
 import { products } from './products';
 import logo from './zephyr.svg';
-import './store.css';
 
 export default function Preview({ ui }: { ui: Kit }) {
   const [selected, select] = useState<Product>();

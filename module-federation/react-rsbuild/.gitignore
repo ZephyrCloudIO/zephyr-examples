@@ -4,3 +4,9 @@ dist/
 test-results/
 playwright-report/
 .env*
+.DS_Store
+*.local
+*.log*
+.vscode/*
+!.vscode/extensions.json
+.idea/

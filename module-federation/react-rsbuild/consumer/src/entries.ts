@@ -13,10 +13,10 @@ export const dependencies = () =>
     .catch(() => ({}) as Record<string, Dependency>);
 
 export async function resolveEntries() {
-  const manifest = await dependencies();
+  const manifest = local ? undefined : await dependencies();
   return Object.fromEntries(
     Object.entries(localEntries).map(([name, url]) => {
-      const dep = manifest[name];
+      const dep = manifest?.[name];
       const entry = local ? new URL('remoteEntry.js', url).href : dep?.remote_entry_url;
       return [name, entry ?? 'Unavailable'];
     })

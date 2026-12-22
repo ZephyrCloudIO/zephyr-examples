@@ -118,12 +118,18 @@ for (const width of [1440, 390]) {
     await page.keyboard.press('Escape');
     await page.getByText('Inspect Config').click();
     const config = page.locator('dialog pre');
+    await expect(config).toContainText(entries.rsbuild_emerald);
+    const settings = JSON.parse(await config.innerText());
+    expect(settings.host).toEqual({ name: 'rsbuild_store', url: new URL(page.url()).origin });
+    expect(settings.bundler).toBe('Rsbuild');
+    expect(Object.keys(settings.remotes).sort()).toEqual([...names].sort());
     for (const name of names) {
-      await expect(config).toContainText(name);
-      await expect(config).toContainText(entries[name]);
+      expect(settings.remotes[name]).toEqual({
+        region: remotes[name].label,
+        modules: remotes[name].modules,
+        entry: entries[name],
+      });
     }
-    await expect(config).toContainText('rsbuild_store');
-    await expect(config).toContainText('Rsbuild');
     if (deployed) await expect(config).not.toContainText('localhost');
     await page.keyboard.press('Escape');
     await page.getByRole('button', { name: 'v2.0' }).click();

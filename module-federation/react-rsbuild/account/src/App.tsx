@@ -2,7 +2,7 @@ import { renderRemote, ui } from '../../shared/standalone';
 import { useChannels } from '../../shared/channels';
 import Account from './Account';
 
-export default function App() {
+function App() {
   const channels = useChannels();
   return (
     <section className="panel">

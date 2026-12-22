@@ -1,5 +1,6 @@
 import { lazy, useState } from 'react';
 import { Dialog, SearchIcon } from '../../shared/components';
+import { render } from '../../shared/standalone';
 import { useCart } from '../../shared/cart';
 import { useChannels } from '../../shared/channels';
 import type { Product, Region } from '../../shared/contracts';
@@ -31,7 +32,7 @@ function Logo() {
   );
 }
 
-export default function App() {
+function App() {
   const [inspect, setInspect] = useState(false);
   const [config, setConfig] = useState(false);
   const [mode, setMode] = useState<keyof typeof modes>('v1');
@@ -220,3 +221,5 @@ export default function App() {
     </div>
   );
 }
+
+render(<App />);

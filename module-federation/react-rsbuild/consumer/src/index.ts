@@ -10,7 +10,7 @@ async function start() {
       if (uid) sessionStorage.setItem(uid, url);
     }
   }
-  await import('./bootstrap');
+  await import('./App');
 }
 
 void start();

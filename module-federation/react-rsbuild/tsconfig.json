@@ -7,7 +7,6 @@
     "strict": true,
     "skipLibCheck": true,
     "isolatedModules": true,
-    "resolveJsonModule": true,
     "moduleResolution": "bundler"
   },
   "include": ["shared", "*/src", "*/rsbuild.config.ts", "tests", "playwright.config.ts"]
