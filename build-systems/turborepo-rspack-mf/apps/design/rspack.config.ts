@@ -1,4 +1,4 @@
-import { configure } from '../../rspack.shared.ts';
+import { configure } from '@repo/rspack';
 
 export default configure(7425, {
   name: 'turbo_design',

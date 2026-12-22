@@ -158,6 +158,11 @@ jobs:
           echo "Creating fresh .zephyr directory..."
           mkdir -p "$HOME/.zephyr"
 
+      - name: Check storefront package boundaries
+        run: |
+          pnpm -C build-systems/nx-rspack-mf run boundaries
+          pnpm -C build-systems/turborepo-rspack-mf run boundaries
+
       - name: Build all examples
         run: |
           cd scripts

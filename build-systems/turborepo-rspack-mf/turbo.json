@@ -1,5 +1,24 @@
 {
   "$schema": "https://turbo.build/schema.json",
+  "boundaries": {
+    "tags": {
+      "host": {
+        "dependencies": {
+          "allow": ["shared"]
+        }
+      },
+      "remote": {
+        "dependencies": {
+          "allow": ["shared"]
+        }
+      },
+      "shared": {
+        "dependencies": {
+          "deny": ["host", "remote"]
+        }
+      }
+    }
+  },
   "ui": "stream",
   "tasks": {
     "build": {

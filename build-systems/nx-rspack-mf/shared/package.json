@@ -12,5 +12,10 @@
     "./channels": "./channels.ts",
     "./standalone": "./standalone.tsx",
     "./tokens": "./tokens.ts"
+  },
+  "nx": {
+    "tags": [
+      "shared"
+    ]
   }
 }

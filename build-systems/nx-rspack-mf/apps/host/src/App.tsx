@@ -8,13 +8,13 @@ import logo from '@store/ui/zephyr.svg';
 import { Config } from './Config';
 import { InspectProject, Remote, Tag } from './Remote';
 
-const Hero = lazy(() => import('nx_catalog/Hero'));
-const Catalog = lazy(() => import('nx_catalog/Catalog'));
-const Campaign = lazy(() => import('nx_catalog/Campaign'));
-const ProductDetail = lazy(() => import('nx_product/ProductDetail'));
-const Recommendations = lazy(() => import('nx_product/Recommendations'));
-const Checkout = lazy(() => import('nx_checkout/Checkout'));
-const Account = lazy(() => import('nx_account/Account'));
+const Hero = lazy(() => import('remote_catalog/Hero'));
+const Catalog = lazy(() => import('remote_catalog/Catalog'));
+const Campaign = lazy(() => import('remote_catalog/Campaign'));
+const ProductDetail = lazy(() => import('remote_product/ProductDetail'));
+const Recommendations = lazy(() => import('remote_product/Recommendations'));
+const Checkout = lazy(() => import('remote_checkout/Checkout'));
+const Account = lazy(() => import('remote_account/Account'));
 
 const modes = { v1: 'v1.4', split: 'Split', v2: 'v2.0' };
 const recommended = [products[1], products[3], products[4], products[5]];
@@ -41,7 +41,7 @@ export default function App() {
   const { channels, release } = useChannels();
 
   useEffect(() => {
-    Promise.all([import('nx_design/v1'), import('nx_design/v2')])
+    Promise.all([import('remote_design/v1'), import('remote_design/v2')])
       .then(([v1, v2]) => setKits({ v1: v1.default, v2: v2.default }))
       .catch(() => setKits(null));
   }, []);

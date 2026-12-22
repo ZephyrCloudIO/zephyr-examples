@@ -11,6 +11,12 @@
     "dev": "rspack dev"
   },
   "nx": {
-    "projectType": "application"
+    "projectType": "application",
+    "tags": [
+      "remote"
+    ]
+  },
+  "devDependencies": {
+    "@store/rspack": "workspace:*"
   }
 }

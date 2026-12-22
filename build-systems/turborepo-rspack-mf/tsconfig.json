@@ -12,5 +12,5 @@
     "noImplicitReturns": true,
     "allowImportingTsExtensions": true
   },
-  "include": ["apps/*/src", "apps/*/*.ts", "packages/ui/src", "tests", "*.ts"]
+  "include": ["apps/*/src", "apps/*/*.ts", "packages", "tests", "*.ts"]
 }

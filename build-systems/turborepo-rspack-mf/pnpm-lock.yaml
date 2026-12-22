@@ -4,25 +4,18 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+catalogs:
+  default:
+    react:
+      specifier: ^19.3.1
+      version: 19.3.1
+    react-dom:
+      specifier: ^19.3.1
+      version: 19.3.1
+
 importers:
 
   .:
-    dependencies:
-      '@fontsource-variable/inter':
-        specifier: ^5.3.2
-        version: 5.3.2
-      '@fontsource/roboto-condensed':
-        specifier: ^5.3.1
-        version: 5.3.1
-      react:
-        specifier: ^19.3.1
-        version: 19.3.1
-      react-dom:
-        specifier: ^19.3.1
-        version: 19.3.1(react@19.3.1)
-      react-router:
-        specifier: ^8.5.5
-        version: 8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     devDependencies:
       '@biomejs/biome':
         specifier: ^2.6.11
@@ -42,9 +35,6 @@ importers:
       '@rspack/dev-server':
         specifier: ^2.2.3
         version: 2.2.3(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7))
-      '@rspack/plugin-react-refresh':
-        specifier: ^2.0.4
-        version: 2.0.4(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7))(react-refresh@0.19.0)
       '@types/debug':
         specifier: ^4.1.13
         version: 4.1.13
@@ -66,47 +56,132 @@ importers:
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
-      zephyr-rspack-plugin:
-        specifier: 1.11.1
-        version: 1.11.1(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7))
 
   apps/account:
     dependencies:
       '@repo/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@repo/rspack':
+        specifier: workspace:*
+        version: link:../../packages/rspack
 
   apps/catalog:
     dependencies:
       '@repo/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@repo/rspack':
+        specifier: workspace:*
+        version: link:../../packages/rspack
 
   apps/checkout:
     dependencies:
       '@repo/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@repo/rspack':
+        specifier: workspace:*
+        version: link:../../packages/rspack
 
   apps/design:
     dependencies:
       '@repo/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@repo/rspack':
+        specifier: workspace:*
+        version: link:../../packages/rspack
 
   apps/host:
     dependencies:
       '@repo/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 19.3.1(react@19.3.1)
+      react-router:
+        specifier: ^8.5.5
+        version: 8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+    devDependencies:
+      '@repo/rspack':
+        specifier: workspace:*
+        version: link:../../packages/rspack
 
   apps/product:
     dependencies:
       '@repo/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@repo/rspack':
+        specifier: workspace:*
+        version: link:../../packages/rspack
 
-  packages/ui: {}
+  packages/rspack:
+    dependencies:
+      '@rspack/core':
+        specifier: ^2.3.7
+        version: 2.3.7(@module-federation/runtime-tools@2.9.7)
+      '@rspack/plugin-react-refresh':
+        specifier: ^2.0.4
+        version: 2.0.4(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7))(react-refresh@0.19.0)
+      zephyr-rspack-plugin:
+        specifier: 1.11.1
+        version: 1.11.1(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7))
+
+  packages/ui:
+    dependencies:
+      '@fontsource-variable/inter':
+        specifier: ^5.3.2
+        version: 5.3.2
+      '@fontsource/roboto-condensed':
+        specifier: ^5.3.1
+        version: 5.3.1
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 19.3.1(react@19.3.1)
 
 packages:
 

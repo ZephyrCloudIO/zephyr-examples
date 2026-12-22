@@ -42,9 +42,6 @@ importers:
       '@rspack/dev-server':
         specifier: ^2.2.3
         version: 2.2.3(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7)(@swc/helpers@0.5.24))
-      '@rspack/plugin-react-refresh':
-        specifier: ^2.0.4
-        version: 2.0.4(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7)(@swc/helpers@0.5.24))(react-refresh@0.19.0)
       '@types/debug':
         specifier: ^4.1.13
         version: 4.1.13
@@ -72,47 +69,80 @@ importers:
       typescript-eslint:
         specifier: ^8.76.0
         version: 8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
-      zephyr-rspack-plugin:
-        specifier: 1.11.1
-        version: 1.11.1(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7)(@swc/helpers@0.5.24))
 
   apps/account:
     dependencies:
       '@store/ui':
         specifier: workspace:*
         version: link:../../shared
+    devDependencies:
+      '@store/rspack':
+        specifier: workspace:*
+        version: link:../../tools/rspack
 
   apps/catalog:
     dependencies:
       '@store/ui':
         specifier: workspace:*
         version: link:../../shared
+    devDependencies:
+      '@store/rspack':
+        specifier: workspace:*
+        version: link:../../tools/rspack
 
   apps/checkout:
     dependencies:
       '@store/ui':
         specifier: workspace:*
         version: link:../../shared
+    devDependencies:
+      '@store/rspack':
+        specifier: workspace:*
+        version: link:../../tools/rspack
 
   apps/design:
     dependencies:
       '@store/ui':
         specifier: workspace:*
         version: link:../../shared
+    devDependencies:
+      '@store/rspack':
+        specifier: workspace:*
+        version: link:../../tools/rspack
 
   apps/host:
     dependencies:
       '@store/ui':
         specifier: workspace:*
         version: link:../../shared
+    devDependencies:
+      '@store/rspack':
+        specifier: workspace:*
+        version: link:../../tools/rspack
 
   apps/product:
     dependencies:
       '@store/ui':
         specifier: workspace:*
         version: link:../../shared
+    devDependencies:
+      '@store/rspack':
+        specifier: workspace:*
+        version: link:../../tools/rspack
 
   shared: {}
+
+  tools/rspack:
+    dependencies:
+      '@rspack/core':
+        specifier: ^2.3.7
+        version: 2.3.7(@module-federation/runtime-tools@2.9.7)(@swc/helpers@0.5.24)
+      '@rspack/plugin-react-refresh':
+        specifier: ^2.0.4
+        version: 2.0.4(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7)(@swc/helpers@0.5.24))(react-refresh@0.19.0)
+      zephyr-rspack-plugin:
+        specifier: 1.11.1
+        version: 1.11.1(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7)(@swc/helpers@0.5.24))
 
 packages:
 

@@ -1,6 +1,7 @@
 packages:
   - "apps/*"
   - "shared"
+  - "tools/*"
 
 # Fails if trusted package stops being trusted
 trustPolicy: no-downgrade

@@ -15,12 +15,12 @@ It keeps the cart and release settings in memory while you switch design version
 
 | Project | Owner | Responsibility | Local port | Zephyr demo |
 | --- | --- | --- | --- | --- |
-| `nx_store_host` | Storefront | Navigation, layout, footer and shared state | [7400](http://localhost:7400) | [Host](https://zackary-chapple-34716-nx-store-host-zephyr-exampl-2f73704a1-ze.zephyrcloud.app/) |
-| `nx_catalog` | Merchandising | Hero, search, filters, product grid and campaign | [7401](http://localhost:7401) | [Catalog](https://zackary-chapple-34696-nx-catalog-zephyr-examples--7fba76a15-ze.zephyrcloud.app/) |
-| `nx_product` | Product experience | Recommendations, product photos and options | [7402](http://localhost:7402) | [Product](https://zackary-chapple-34695-nx-product-zephyr-examples--819945fb7-ze.zephyrcloud.app/) |
-| `nx_checkout` | Commerce | Cart, discounts and demo orders | [7403](http://localhost:7403) | [Checkout](https://zackary-chapple-34701-nx-checkout-zephyr-examples-3698d82a4-ze.zephyrcloud.app/) |
-| `nx_account` | Identity | Profile and release channels | [7404](http://localhost:7404) | [Account](https://zackary-chapple-34702-nx-account-zephyr-examples--0389af346-ze.zephyrcloud.app/) |
-| `nx_design` | Design systems | Versioned buttons, cards and color tokens | [7405](http://localhost:7405) | [Design](https://zackary-chapple-34712-nx-design-zephyr-examples-z-8aa3e9e43-ze.zephyrcloud.app/) |
+| `nx_store_host` | Storefront | Navigation, layout, footer and shared state | [7400](http://localhost:7400) | [Host](https://zackary-chapple-35109-nx-store-host-zephyr-exampl-d502dec80-ze.zephyrcloud.app/) |
+| `nx_catalog` | Merchandising | Hero, search, filters, product grid and campaign | [7401](http://localhost:7401) | [Catalog](https://zackary-chapple-35105-nx-catalog-zephyr-examples--c33510e73-ze.zephyrcloud.app/) |
+| `nx_product` | Product experience | Recommendations, product photos and options | [7402](http://localhost:7402) | [Product](https://zackary-chapple-35108-nx-product-zephyr-examples--ae5dafa30-ze.zephyrcloud.app/) |
+| `nx_checkout` | Commerce | Cart, discounts and demo orders | [7403](http://localhost:7403) | [Checkout](https://zackary-chapple-35106-nx-checkout-zephyr-examples-2d62c027d-ze.zephyrcloud.app/) |
+| `nx_account` | Identity | Profile and release channels | [7404](http://localhost:7404) | [Account](https://zackary-chapple-35107-nx-account-zephyr-examples--480c8ba3a-ze.zephyrcloud.app/) |
+| `nx_design` | Design systems | Versioned buttons, cards and color tokens | [7405](http://localhost:7405) | [Design](https://zackary-chapple-35104-nx-design-zephyr-examples-z-a4be67565-ze.zephyrcloud.app/) |
 
 ## Run the store
 
@@ -49,6 +49,16 @@ The design remote supplies both versions. If it fails, the host uses its built-i
 Channel changes affect only this page. Checkout does not collect payment.
 Open any remote directly to test it in isolation.
 
+## Check package boundaries
+
+Run `pnpm boundaries` to check imports. Both `pnpm lint` and CI run this check.
+Nx checks project tags with the ESLint rule `@nx/enforce-module-boundaries`.
+
+The host and remotes can import shared packages. Shared packages cannot import apps.
+The host loads `remote_catalog/Hero` through Module Federation.
+Do not import `nx_catalog` or its source files from another app.
+Build order does not grant access to app code.
+
 ## Build and deploy
 
 Nx reads the host's five implicit dependencies from `apps/host/package.json`.
@@ -59,7 +69,7 @@ Nx 24 removed its Module Federation wrapper. The projects use Rspack's federatio
 Use TypeScript 6 with Nx 24 and TypeScript ESLint 8.
 
 Run `pnpm build` for the first deployment. The build runs up to two tasks at a time.
-Each app uses `rspack.shared.ts` and declares its modules and port in its own `rspack.config.ts`.
+Each app uses `tools/rspack/index.ts` and declares its modules and port in its own `rspack.config.ts`.
 Zephyr uses `zephyr:dependencies` in `apps/host/package.json` to resolve the deployed remotes.
 
 To change the filters, edit `apps/catalog/src/Catalog.tsx`. Deploy only the catalog.

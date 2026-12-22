@@ -20,6 +20,7 @@
     "apps/*/src",
     "apps/*/*.ts",
     "shared",
+    "tools",
     "tests",
     "*.ts"
   ]

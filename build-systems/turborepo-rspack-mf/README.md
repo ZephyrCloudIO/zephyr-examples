@@ -16,12 +16,12 @@ It keeps the cart and release settings in memory while you switch design version
 
 | Project            | Owner              | Responsibility                                   | Local port                    | Zephyr demo                                                                                         |
 | ------------------ | ------------------ | ------------------------------------------------ | ----------------------------- | --------------------------------------------------------------------------------------------------- |
-| `turbo_store_host` | Storefront         | Navigation, layout, footer and shared state      | [7420](http://localhost:7420) | [Host](https://zackary-chapple-34667-turbo-store-host-zephyr-exa-e81c46779-ze.zephyrcloud.app/)     |
-| `turbo_catalog`    | Merchandising      | Hero, search, filters, product grid and campaign | [7421](http://localhost:7421) | [Catalog](https://zackary-chapple-34659-turbo-catalog-zephyr-exampl-1cf02895f-ze.zephyrcloud.app/)  |
-| `turbo_product`    | Product experience | Recommendations, product photos and options      | [7422](http://localhost:7422) | [Product](https://zackary-chapple-34651-turbo-product-zephyr-exampl-cd224f590-ze.zephyrcloud.app/)  |
-| `turbo_checkout`   | Commerce           | Cart, discounts and demo orders                  | [7423](http://localhost:7423) | [Checkout](https://zackary-chapple-34657-turbo-checkout-zephyr-examp-4fd75dbf1-ze.zephyrcloud.app/) |
-| `turbo_account`    | Identity           | Profile and release channels                     | [7424](http://localhost:7424) | [Account](https://zackary-chapple-34665-turbo-account-zephyr-exampl-ce8c3e8ea-ze.zephyrcloud.app/)  |
-| `turbo_design`     | Design systems     | Versioned buttons, cards and color tokens        | [7425](http://localhost:7425) | [Design](https://zackary-chapple-34652-turbo-design-zephyr-example-1e46470df-ze.zephyrcloud.app/)   |
+| `turbo_store_host` | Storefront         | Navigation, layout, footer and shared state      | [7420](http://localhost:7420) | [Host](https://zackary-chapple-35116-turbo-store-host-zephyr-exa-baeb154a9-ze.zephyrcloud.app/)     |
+| `turbo_catalog`    | Merchandising      | Hero, search, filters, product grid and campaign | [7421](http://localhost:7421) | [Catalog](https://zackary-chapple-35111-turbo-catalog-zephyr-exampl-fa86543fd-ze.zephyrcloud.app/)  |
+| `turbo_product`    | Product experience | Recommendations, product photos and options      | [7422](http://localhost:7422) | [Product](https://zackary-chapple-35112-turbo-product-zephyr-exampl-05456b664-ze.zephyrcloud.app/)  |
+| `turbo_checkout`   | Commerce           | Cart, discounts and demo orders                  | [7423](http://localhost:7423) | [Checkout](https://zackary-chapple-35114-turbo-checkout-zephyr-examp-323f9348a-ze.zephyrcloud.app/) |
+| `turbo_account`    | Identity           | Profile and release channels                     | [7424](http://localhost:7424) | [Account](https://zackary-chapple-35115-turbo-account-zephyr-exampl-6f3f76b84-ze.zephyrcloud.app/)  |
+| `turbo_design`     | Design systems     | Versioned buttons, cards and color tokens        | [7425](http://localhost:7425) | [Design](https://zackary-chapple-35113-turbo-design-zephyr-example-0faf301ae-ze.zephyrcloud.app/)   |
 
 ## Run the store
 
@@ -50,6 +50,16 @@ The design remote supplies both versions. If it fails, the host uses its built-i
 Channel changes affect only this page. Checkout does not collect payment.
 Open any remote directly to test it in isolation.
 
+## Check package boundaries
+
+Run `pnpm boundaries` to check imports. Both `pnpm lint` and CI run this check.
+Turborepo checks the tags in each package with `turbo boundaries`.
+
+The host and remotes can import shared packages. Shared packages cannot import apps.
+The host loads `remote_catalog/Hero` through Module Federation.
+Do not import `turbo_catalog` or its source files from another app.
+Build order does not grant access to app code.
+
 ## Build and deploy
 
 The `turbo_store_host#build` task in `turbo.json` depends on all five remote builds.
@@ -57,7 +67,7 @@ Run `pnpm turbo run build --dry` to inspect the task graph.
 React Router 8 stores the selected product in the URL. Reload the page to reopen its details.
 
 Run `pnpm build` for the first deployment. The build runs up to two tasks at a time.
-Each app uses `rspack.shared.ts` and declares its modules and port in its own `rspack.config.ts`.
+Each app uses `packages/rspack/index.ts` and declares its modules and port in its own `rspack.config.ts`.
 Zephyr uses `zephyr:dependencies` in `apps/host/package.json` to resolve the deployed remotes.
 
 To change the filters, edit `apps/catalog/src/Catalog.tsx`. Deploy only the catalog.

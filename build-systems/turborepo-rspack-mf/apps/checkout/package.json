@@ -8,6 +8,11 @@
     "dev": "rspack dev"
   },
   "dependencies": {
-    "@repo/ui": "workspace:*"
+    "@repo/ui": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@repo/rspack": "workspace:*"
   }
 }

@@ -9,13 +9,13 @@ import { useSearchParams } from 'react-router';
 import { Config } from './Config';
 import { InspectProject, Remote, Tag } from './Remote';
 
-const Hero = lazy(() => import('turbo_catalog/Hero'));
-const Catalog = lazy(() => import('turbo_catalog/Catalog'));
-const Campaign = lazy(() => import('turbo_catalog/Campaign'));
-const ProductDetail = lazy(() => import('turbo_product/ProductDetail'));
-const Recommendations = lazy(() => import('turbo_product/Recommendations'));
-const Checkout = lazy(() => import('turbo_checkout/Checkout'));
-const Account = lazy(() => import('turbo_account/Account'));
+const Hero = lazy(() => import('remote_catalog/Hero'));
+const Catalog = lazy(() => import('remote_catalog/Catalog'));
+const Campaign = lazy(() => import('remote_catalog/Campaign'));
+const ProductDetail = lazy(() => import('remote_product/ProductDetail'));
+const Recommendations = lazy(() => import('remote_product/Recommendations'));
+const Checkout = lazy(() => import('remote_checkout/Checkout'));
+const Account = lazy(() => import('remote_account/Account'));
 
 const modes = { v1: 'v1.4', split: 'Split', v2: 'v2.0' };
 const recommended = [products[1], products[3], products[4], products[5]];
@@ -49,7 +49,7 @@ export default function App() {
   const { channels, release } = useChannels();
 
   useEffect(() => {
-    Promise.all([import('turbo_design/v1'), import('turbo_design/v2')])
+    Promise.all([import('remote_design/v1'), import('remote_design/v2')])
       .then(([v1, v2]) => setKits({ v1: v1.default, v2: v2.default }))
       .catch(() => setKits(null));
   }, []);

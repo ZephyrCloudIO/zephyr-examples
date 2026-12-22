@@ -1,4 +1,4 @@
-import { configure } from '../../rspack.shared.ts';
+import { configure } from '@store/rspack';
 
 export default configure(7405, {
   name: 'nx_design',

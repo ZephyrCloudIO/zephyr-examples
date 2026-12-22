@@ -4,11 +4,11 @@
   "private": true,
   "type": "module",
   "zephyr:dependencies": {
-    "nx_catalog": "workspace:*",
-    "nx_product": "workspace:*",
-    "nx_checkout": "workspace:*",
-    "nx_account": "workspace:*",
-    "nx_design": "workspace:*"
+    "remote_catalog": "nx_catalog@*",
+    "remote_product": "nx_product@*",
+    "remote_checkout": "nx_checkout@*",
+    "remote_account": "nx_account@*",
+    "remote_design": "nx_design@*"
   },
   "dependencies": {
     "@store/ui": "workspace:*"
@@ -25,6 +25,12 @@
       "nx_checkout",
       "nx_account",
       "nx_design"
+    ],
+    "tags": [
+      "host"
     ]
+  },
+  "devDependencies": {
+    "@store/rspack": "workspace:*"
   }
 }

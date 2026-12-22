@@ -8,13 +8,19 @@
     "dev": "rspack dev"
   },
   "zephyr:dependencies": {
-    "turbo_catalog": "workspace:*",
-    "turbo_product": "workspace:*",
-    "turbo_checkout": "workspace:*",
-    "turbo_account": "workspace:*",
-    "turbo_design": "workspace:*"
+    "remote_catalog": "turbo_catalog@*",
+    "remote_product": "turbo_product@*",
+    "remote_checkout": "turbo_checkout@*",
+    "remote_account": "turbo_account@*",
+    "remote_design": "turbo_design@*"
   },
   "dependencies": {
-    "@repo/ui": "workspace:*"
+    "@repo/ui": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-router": "^8.5.5"
+  },
+  "devDependencies": {
+    "@repo/rspack": "workspace:*"
   }
 }
