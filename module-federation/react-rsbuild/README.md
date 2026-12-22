@@ -10,18 +10,22 @@ complexity: intermediate
 
 # NEVER LOCALHOST · React and Rsbuild
 
-The [Zephyr Store host](https://zackary-chapple-34442-nl-rsbuild-host-zephyr-exam-350bdd39c-ze.zephyrcloud.app/) loads six independent remotes with Rsbuild 2 and Module Federation 2.
+The Zephyr Store host loads six independent remotes with Rsbuild 2 and Module Federation 2.
 Two providers expose the same design system interface. The host selects the provider for each shopping region at runtime.
 
-| Directory and demo | Port | Federation name | Responsibility |
+For live links, use the Zephyr URLs that `pnpm build` prints for each app.
+
+| Directory | Port | Federation name | Responsibility |
 | --- | --- | --- | --- |
-| [`consumer`](https://zackary-chapple-34442-nl-rsbuild-host-zephyr-exam-350bdd39c-ze.zephyrcloud.app/) | 7200 | `rsbuild_store` | Navigation, layout, inspector, cart state and release channels |
-| [`provider`](https://zackary-chapple-34438-nl-rsbuild-emerald-zephyr-e-de9371e10-ze.zephyrcloud.app/) | 7201 | `rsbuild_emerald` | Obsidian Emerald v1.4 buttons, cards and theme |
-| [`provider-v2`](https://zackary-chapple-34440-nl-rsbuild-aurora-zephyr-ex-6259c2a62-ze.zephyrcloud.app/) | 7202 | `rsbuild_aurora` | Aurora Precision v2.0 buttons, cards and theme |
-| [`catalog`](https://zackary-chapple-34419-nl-rsbuild-catalog-zephyr-e-4da1d23c3-ze.zephyrcloud.app/) | 7203 | `rsbuild_catalog` | Hero, product grid, search, filters, sorting and campaign |
-| [`product`](https://zackary-chapple-34436-nl-rsbuild-product-zephyr-e-87bd62c4e-ze.zephyrcloud.app/) | 7204 | `rsbuild_product` | Recommendations, product details and options |
-| [`checkout`](https://zackary-chapple-34427-nl-rsbuild-checkout-zephyr--65ae386d5-ze.zephyrcloud.app/) | 7205 | `rsbuild_checkout` | Cart quantities, discount and demo checkout |
-| [`account`](https://zackary-chapple-34418-nl-rsbuild-account-zephyr-e-b1deb733e-ze.zephyrcloud.app/) | 7206 | `rsbuild_account` | Profile and release controls |
+| `consumer` | 7200 | `rsbuild_store` | Navigation, layout, inspector, cart state and release channels |
+| `provider` | 7201 | `rsbuild_emerald` | Obsidian Emerald v1.4 buttons, cards and theme |
+| `provider-v2` | 7202 | `rsbuild_aurora` | Aurora Precision v2.0 buttons, cards and theme |
+| `catalog` | 7203 | `rsbuild_catalog` | Hero, product grid, search, filters, sorting and campaign |
+| `product` | 7204 | `rsbuild_product` | Recommendations, product details and options |
+| `checkout` | 7205 | `rsbuild_checkout` | Cart quantities, discount and demo checkout |
+| `account` | 7206 | `rsbuild_account` | Profile and release controls |
+
+The channel controls simulate design changes in this tab. They do not change Zephyr tags, environments or deployments.
 
 ## Storefront walkthrough
 
@@ -31,7 +35,7 @@ Two providers expose the same design system interface. The host selects the prov
 | --- | --- |
 | [![Storefront with the Edge Hoodie, product grid and cart](docs/boundaries-off.png)](docs/boundaries-off.png) | [![Colored outlines identify the host, catalog, product, checkout and account](docs/boundaries-on.png)](docs/boundaries-on.png) |
 
-The **DS** switch lets teams preview a design system upgrade one region at a time. Select **v1.4** for Obsidian Emerald or **v2.0** for Aurora Precision across the store. **Split** follows each region’s release channel.
+The **DS** switch lets teams preview a design system upgrade one region at a time. Select **v1.4** for Obsidian Emerald or **v2.0** for Aurora Precision across the store. **Split** uses a local channel setting for each region.
 
 | v2.0 everywhere | Split · two versions on one page |
 | --- | --- |

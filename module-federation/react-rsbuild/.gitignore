@@ -10,3 +10,4 @@ playwright-report/
 .vscode/*
 !.vscode/extensions.json
 .idea/
+.impeccable/

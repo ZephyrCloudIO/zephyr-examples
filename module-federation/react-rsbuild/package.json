@@ -31,6 +31,6 @@
     "@module-federation/rsbuild-plugin": "^2.9.7",
     "@rsbuild/core": "^2.3.10",
     "@rsbuild/plugin-react": "^2.1.1",
-    "zephyr-rsbuild-plugin": "1.11.1"
+    "zephyr-rsbuild-plugin": "latest"
   }
 }
