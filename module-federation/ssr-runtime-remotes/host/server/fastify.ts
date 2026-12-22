@@ -52,7 +52,7 @@ app.get('/*', async (request, reply) => {
 
 // 0.0.0.0, not Fastify's default localhost, or nothing outside the container
 // can reach the server.
-await app.listen({ host: '0.0.0.0', port: Number(process.env.PORT ?? 8080) });
+await app.listen({ host: '0.0.0.0', port: Number(process.env.PORT ?? 7250) });
 
 // ECS stops tasks with SIGTERM; finish in-flight requests before exiting.
 process.on('SIGTERM', () => {

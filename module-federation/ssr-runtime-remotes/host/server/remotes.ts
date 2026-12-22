@@ -6,18 +6,13 @@
  * src/entry-client.tsx), so the markup it hydrates always matches the server's.
  */
 import { randomInt } from 'node:crypto';
-import { createInstance } from '@module-federation/runtime';
-import stable from '../../remote/zephyr-stable.json';
-import candidate from '../../remote/zephyr-candidate.json';
+import host from './zephyr-deployment.json';
+import { fixedNames, type FixedName, type Origins } from '../../shared/remotes';
 import { cohortFor, rolloutPercent, type Cohort } from '../src/rollout';
-import {
-  HOST_NAME,
-  sharedReact,
-  type ProductCardComponent,
-  type ProductCardModule,
-} from '../src/federation';
+import { createStoreRuntime, loadContainer, type Modules } from '../src/federation';
 import { StaleCache } from './stale-cache';
 
+const { product: stable, candidate } = host.builds;
 export const DEFAULT_ZEPHYR_API = 'https://api.zephyr-cloud.io';
 const DEFAULT_ALLOWED_HOSTS = 'zephyrcloud.app';
 const RESOLVE_TTL_MS = 15_000;
@@ -43,7 +38,7 @@ export interface RemoteRelease {
   label: string;
   /** Immutable Zephyr origin of the build. */
   origin: string;
-  ProductCard: ProductCardComponent;
+  product: Modules['product'];
 }
 
 /**
@@ -86,9 +81,7 @@ export async function getRelease(cohort: Cohort, config: RolloutConfig): Promise
 }
 
 const pinned = { stable, candidate };
-const releases = new StaleCache<{ origin: string; ProductCard: ProductCardComponent }>(
-  RESOLVE_TTL_MS
-);
+const releases = new StaleCache<{ origin: string; product: Modules['product'] }>(RESOLVE_TTL_MS);
 
 async function loadRelease(
   cohort: Cohort,
@@ -98,18 +91,18 @@ async function loadRelease(
   if (!selector) {
     // Lockstep: the remote build this host was built and tested with.
     const pinnedOrigin = new URL(pinned[cohort].url).origin;
-    const ProductCard = await loadBuild(pinnedOrigin, config);
-    return { cohort, label: 'pinned build', origin: pinnedOrigin, ProductCard };
+    const product = await loadBuild(pinnedOrigin, config);
+    return { cohort, label: 'pinned build', origin: pinnedOrigin, product };
   }
 
   // Re-resolved every 15 seconds, so a release or rollback in Zephyr reaches this
   // server without a deploy. If Zephyr is unreachable, or the build it now points
   // to fails to load, the last build that worked keeps serving.
-  const { origin, ProductCard } = await releases.get(selector, async () => {
+  const { origin, product } = await releases.get(selector, async () => {
     const origin = await resolveSelector(selector, config.ZEPHYR_API || DEFAULT_ZEPHYR_API);
-    return { origin, ProductCard: await loadBuild(origin, config) };
+    return { origin, product: await loadBuild(origin, config) };
   });
-  return { cohort, label: selector, origin, ProductCard };
+  return { cohort, label: selector, origin, product };
 }
 
 /**
@@ -139,20 +132,48 @@ async function resolveSelector(selector: string, apiBase: string): Promise<strin
 }
 
 // One federation runtime for the whole server, with the host's React shared.
-const federation = createInstance({ name: HOST_NAME, remotes: [], shared: sharedReact });
-const builds = new Map<string, Promise<ProductCardComponent>>();
+const federation = createStoreRuntime();
+const fixed = new Map<FixedName, Promise<Modules[FixedName]>>();
+export const origins = Object.fromEntries(
+  fixedNames.map(key => [key, host.builds[key].url])
+) as Origins;
+
+// One promise per fixed deployment. Failed loads are retried on the next request.
+export async function loadFixed(config: RolloutConfig) {
+  const entries = await Promise.all(
+    fixedNames.map(async key => {
+      try {
+        const origin = origins[key];
+        assertAllowedOrigin(origin, config.ALLOWED_REMOTE_HOSTS || DEFAULT_ALLOWED_HOSTS);
+        let pending = fixed.get(key);
+        if (!pending) {
+          pending = loadContainer(federation, key, origin, true);
+          fixed.set(key, pending);
+          pending.catch(() => fixed.delete(key));
+        }
+        return [key, await withTimeout(pending, LOAD_TIMEOUT_MS)];
+      } catch (error) {
+        console.warn(`Cannot load ${key}:`, error);
+        return [key, undefined];
+      }
+    })
+  );
+  return Object.fromEntries(entries) as Partial<Omit<Modules, 'product'>>;
+}
+
+const builds = new Map<string, Promise<Modules['product']>>();
 let previousLoad: Promise<unknown> = Promise.resolve();
 
 /**
- * Loads `product/ProductCard` from one build's Node container. A build never
+ * Loads the product modules from one build's Node container. A build never
  * changes, so each one loads once and every request after that reuses it.
  */
-function loadBuild(origin: string, config: RolloutConfig): Promise<ProductCardComponent> {
+function loadBuild(origin: string, config: RolloutConfig): Promise<Modules['product']> {
   let build = builds.get(origin);
   if (!build) {
     assertAllowedOrigin(origin, config.ALLOWED_REMOTE_HOSTS || DEFAULT_ALLOWED_HOSTS);
-    // The runtime tracks a remote by name, so builds of `product` load one at a time.
-    const load = previousLoad.then(() => importProductCard(origin));
+    // The runtime tracks a remote by name, so builds of `ssr_product` load one at a time.
+    const load = previousLoad.then(() => loadContainer(federation, 'product', origin, true));
     previousLoad = load.catch(() => undefined);
     // Never cache a failure: the next request should retry.
     load.catch(() => {
@@ -168,24 +189,13 @@ function loadBuild(origin: string, config: RolloutConfig): Promise<ProductCardCo
   return withTimeout(build, LOAD_TIMEOUT_MS);
 }
 
-async function importProductCard(origin: string): Promise<ProductCardComponent> {
-  // Point `product` at this build. `force` replaces the build loaded before it;
-  // components already loaded from that build keep rendering.
-  federation.registerRemotes([{ name: 'product', entry: `${origin}/server/mf-manifest.json` }], {
-    force: true,
-  });
-  const module = await federation.loadRemote<ProductCardModule>('product/ProductCard');
-  if (!module) throw new Error(`product/ProductCard is missing from ${origin}`);
-  return module.default;
-}
-
 /** The server runs whatever code it loads, so only load it from hosts you trust. */
 function assertAllowedOrigin(origin: string, allowedHosts: string) {
   const { protocol, hostname } = new URL(origin);
-  const allowed = allowedHosts.split(',').map((host) => host.trim());
+  const allowed = allowedHosts.split(',').map(host => host.trim());
   if (
     protocol !== 'https:' ||
-    !allowed.some((host) => host && (hostname === host || hostname.endsWith(`.${host}`)))
+    !allowed.some(host => host && (hostname === host || hostname.endsWith(`.${host}`)))
   ) {
     throw new Error(`Refusing to load remote code from ${origin}: not in ALLOWED_REMOTE_HOSTS`);
   }

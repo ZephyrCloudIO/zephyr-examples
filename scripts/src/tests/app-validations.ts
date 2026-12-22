@@ -223,11 +223,32 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
   "ssr-runtime-remotes-host": {
     uniqueText: [
       "Browser only",
+      "See How Remotes Compose",
+      "Inspect Config",
+      "Frequently Federated Together",
+      "Release channels",
+      "Proceed to Checkout",
       "Product card release",
       "Preview candidate",
       "Edge Hoodie",
       "Snapshot Ceramic Mug",
     ],
+    required: true,
+  },
+  "ssr-runtime-remotes-catalog": {
+    uniqueText: ["Catalog · Rsbuild", "Edge Hoodie", "Federation Field Jacket"],
+    required: true,
+  },
+  "ssr-runtime-remotes-account": {
+    uniqueText: ["Account · Rsbuild", "Ada Park", "Release channels"],
+    required: true,
+  },
+  "ssr-runtime-remotes-checkout": {
+    uniqueText: ["Checkout · Rsbuild", "Your Cart", "Proceed to Checkout"],
+    required: true,
+  },
+  "ssr-runtime-remotes-design-system": {
+    uniqueText: ["Design system · Rsbuild", "Obsidian Emerald", "Aurora Precision"],
     required: true,
   },
   "ssr-runtime-remotes-product": {

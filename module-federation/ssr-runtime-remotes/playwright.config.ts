@@ -1,5 +1,5 @@
 import { defineConfig } from '@playwright/test';
-import stable from './remote/zephyr-stable.json';
+import host from './host/server/zephyr-deployment.json';
 
 function server(port: number, percent: number, preview: boolean, allowed = 'zephyrcloud.app') {
   return {
@@ -18,12 +18,20 @@ function server(port: number, percent: number, preview: boolean, allowed = 'zeph
 
 export default defineConfig({
   testDir: './tests',
-  timeout: 60_000,
-  expect: { timeout: 15_000 },
+  timeout: 120_000,
+  expect: { timeout: 30_000 },
   use: { browserName: 'chromium' },
   webServer: [
-    server(6222, 25, true),
-    server(6223, 0, false),
-    server(6224, 100, false, new URL(stable.url).hostname),
+    server(7246, 25, true),
+    server(7247, 0, false),
+    server(
+      7248,
+      100,
+      false,
+      Object.entries(host.builds)
+        .filter(([name]) => name !== 'candidate')
+        .map(([, pin]) => new URL(pin.url).hostname)
+        .join(',')
+    ),
   ],
 });

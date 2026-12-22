@@ -1,5 +1,9 @@
 packages:
-  - remote
+  - catalog
+  - product
+  - checkout
+  - account
+  - design-system
   - host
 
 # Fails if trusted package stops being trusted

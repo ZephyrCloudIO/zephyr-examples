@@ -5,11 +5,12 @@
   "private": true,
   "scripts": {
     "build": "pnpm build-remote && pnpm build-host",
-    "build-remote": "pnpm --filter ssr-runtime-remotes-product typecheck && pnpm --filter ssr-runtime-remotes-product build",
+    "build-remote": "pnpm typecheck && pnpm -r --workspace-concurrency=2 --filter \"./{catalog,product,checkout,account,design-system}\" run build",
     "build-host": "pnpm --filter=ssr-runtime-remotes-host build",
     "dev": "pnpm -r --parallel run dev",
     "start": "pnpm --filter=ssr-runtime-remotes-host start",
-    "test": "playwright test"
+    "test": "playwright test",
+    "typecheck": "tsc --noEmit"
   },
   "keywords": [
     "ssr",
@@ -26,8 +27,15 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@module-federation/node": "^2.7.57",
+    "@module-federation/rsbuild-plugin": "^2.9.7",
     "@playwright/test": "^1.65.0",
+    "@rsbuild/core": "^2.3.0",
+    "@rsbuild/plugin-react": "^2.1.1",
+    "@types/node": "^24.10.0",
     "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0"
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^5.9.3",
+    "zephyr-rsbuild-plugin": "^1.9.0"
   }
 }

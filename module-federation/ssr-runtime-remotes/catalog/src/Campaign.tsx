@@ -1,7 +1,6 @@
-import { products, campaign as group } from './products';
+import type { CampaignProps } from '../../shared/contracts';
 
-export default function Campaign() {
-  const portrait = products[2].looks[0];
+export default function Campaign({ group, portrait }: CampaignProps) {
   return (
     <>
       <img loading="lazy" src={group.src} alt={group.alt} />

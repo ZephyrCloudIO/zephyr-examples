@@ -1,3 +1,4 @@
+import type { Origins, RemoteName } from '../../shared/remotes';
 import type { Cohort } from './rollout';
 
 /** Id of the `<script type="application/json">` that hands server props to the browser. */
@@ -11,6 +12,11 @@ export const RENDER_INFO_ID = '__render_info__';
 export interface RenderInfo {
   /** Where the HTML was produced, e.g. "Fastify on Node.js v24.11.0". */
   runtime: string;
+  hostOrigin: string;
+  origins: Origins;
+  unavailable: RemoteName[];
+  /** A remote failed between server render and browser startup. */
+  clientFallback?: boolean;
   /** Null when the server could not load either build. */
   cohort: Cohort | null;
   /** How that build was chosen: "pinned build" or a Zephyr selector. */

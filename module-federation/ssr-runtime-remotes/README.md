@@ -10,9 +10,18 @@ complexity: advanced
 
 # Server-Rendered Federated Remotes with Canary Releases
 
-Fastify renders the NEVER LOCALHOST store with one of two product card builds from Zephyr.
-The browser loads the same build to hydrate the page.
-The direct Zephyr URL runs a separate browser demo.
+The NEVER LOCALHOST store loads five independent Module Federation remotes from Zephyr.
+Fastify chooses a product release for each visitor and renders the store on the server.
+React hydrates the page with the same five builds. The direct Zephyr URL runs the full store in the browser.
+
+| Workspace | Bundler | Dev port | Responsibility |
+| --- | --- | --- | --- |
+| host | Vite | 7240 | Navigation, layout, footer, shared state, inspector and Fastify server |
+| catalog | Rsbuild | 7241 | Hero, search, filters, grid and campaign |
+| product | Rsbuild | 7242 | Product cards, details and recommendations |
+| checkout | Rsbuild | 7243 | Quantities, discounts and demo checkout |
+| account | Rsbuild | 7244 | Profile and release channels |
+| design-system | Rsbuild | 7245 | v1.4 and v2.0 buttons, cards and design tokens |
 
 ## Quick Start
 
@@ -21,16 +30,30 @@ Use Node.js 24 and pnpm 10.33.0. Sign in to Zephyr before you deploy.
 ```bash
 npx degit ZephyrCloudIO/zephyr-examples/module-federation/ssr-runtime-remotes my-app
 cd my-app
-pnpm install
+pnpm install --frozen-lockfile
 pnpm build
 ```
 
-The build deploys stable cards, candidate cards, and the Vite host in that order.
-It then bundles Fastify for your own Node.js server.
-Each deployment has its own URL. Both remote URLs also open standalone stores.
+The build deploys the five remotes, including stable and candidate releases of the product remote.
+It then deploys the host and bundles Fastify for your Node.js server.
+Each remote URL opens its standalone page.
 
-For local UI development, run `pnpm dev`. Open `http://localhost:6220`.
-Vite loads the stable card from Rsbuild on port 6221. This mode omits SSR and the release controls.
+For local development, run `pnpm dev` and open `http://localhost:7240` when all five remotes are ready.
+This mode loads the stable product from the local development server. The Zephyr plugins remain active.
+To rebuild one remote, run a command such as `pnpm --filter ssr-runtime-remotes-catalog build`.
+Run `pnpm build-host` to pin the new deployment.
+
+## Inspect the storefront
+
+1. Select **See How Remotes Compose**. The **Boundaries** switch turns on and the selector changes to **Split**.
+2. Compare the tags and outlines. Each tag shows the region, bundler and design system version.
+3. Open **Inspect Config**. Check the actual container names, exposed modules and manifest URLs.
+4. Select **Manage channels** under Account. Change the catalog to Canary.
+5. Switch between **v1.4**, **Split** and **v2.0**. The cart retains its contents.
+
+The default is v1.4. In Split, Production uses v1.4 for the catalog and checkout.
+Canary uses v2.0 for product details and recommendations. Preview uses v2.0 for Account.
+The channel controls change the design system on this page. The product rollout below selects a different deployed build.
 
 ## Try the browser demo on Zephyr
 
@@ -38,12 +61,12 @@ Open the **host** URL from the build log. Check for **Browser only**.
 Zephyr serves the static files. The controls change only the current URL and have no effect on Fastify traffic.
 
 1. Select **Shop the Drop**. Open the Edge Hoodie, select a size, and add it to the cart.
-2. Select **Inspect Release** and then **Preview candidate**. The candidate adds model photos and **Quick add**.
+2. In **Product card release**, select **Preview candidate**. The candidate adds model photos and **Quick add**.
 3. Set **Canary %** to 25 and **Bucket** to 24. Select **Apply rollout**. The candidate stays active.
 4. Change **Bucket** to 25. Apply the rollout again. The stable cards return.
 5. Select **Roll back** to clear the preview and set the percentage to zero.
 
-Each navigation loads one pinned remote in a new page. The cart persists in session storage for that tab.
+Each navigation loads the selected product build in a new page. The cart persists in session storage for that tab.
 Checkout simulates an order and takes no payment.
 
 ## Try server rendering
@@ -51,40 +74,41 @@ Checkout simulates an order and takes no payment.
 Start Fastify after the build. The selectors in [host/.env.example](host/.env.example) are optional.
 
 ```bash
-PORT=6222 CANDIDATE_PERCENT=25 ALLOW_PREVIEW=true pnpm start
+PORT=7250 CANDIDATE_PERCENT=25 ALLOW_PREVIEW=true pnpm start
 ```
 
-Open `http://localhost:6222`. The header shows **Fastify SSR**.
+Open `http://localhost:7250`. Select **Inspect Config** to see **Fastify SSR**.
 The release panel changes from **Server HTML** to **Hydrated** when React takes control.
 Fastify ignores the browser demo's query parameters.
 
 Run these requests in a second terminal. Expect stable, candidate, and candidate, respectively.
 
 ```bash
-curl -si -H 'Cookie: ze_bucket=25' http://localhost:6222/
-curl -si -H 'Cookie: ze_bucket=24' http://localhost:6222/
-curl -si -H 'Cookie: ze_bucket=25' -H 'x-zephyr-preview: candidate' http://localhost:6222/
+curl -si -H 'Cookie: ze_bucket=25' http://localhost:7250/
+curl -si -H 'Cookie: ze_bucket=24' http://localhost:7250/
+curl -si -H 'Cookie: ze_bucket=25' -H 'x-zephyr-preview: candidate' http://localhost:7250/
 ```
 
 Compare `x-zephyr-cohort` and `x-zephyr-remote-origin` with the card markup and the serialized `remoteOrigin`.
 Fastify also logs these values and sends `cache-control: private, no-store` to prevent shared caching.
 
-Stop the server. Run `PORT=6222 CANDIDATE_PERCENT=0 ALLOW_PREVIEW=false pnpm start` to return all traffic to stable.
+Stop the server. Run `PORT=7250 CANDIDATE_PERCENT=0 ALLOW_PREVIEW=false pnpm start` to return all traffic to stable.
 Changing these settings requires a restart. It does not require a build.
 
 ## How the builds work
 
-- [Rsbuild](remote/rsbuild.config.ts) compiles [ProductCard](remote/src/ProductCard.tsx) twice with different release constants.
-  Each release includes a browser container and a Node.js container under `/server/`.
-  The Zephyr plugin uploads the pair as one static snapshot.
-  Its deployment hook writes `remote/zephyr-stable.json` or `remote/zephyr-candidate.json`.
-- [Vite](host/vite.config.ts) pins both remote URLs and records its own Zephyr URL in `host/server/zephyr-deployment.json`.
-  The server bundle includes all three records. Git ignores the generated files.
-- [Fastify](host/server/render.tsx) uses the pinned host HTML as its shell.
-  It loads the selected remote's `server/mf-manifest.json` and renders the cards with React 19.
-- [The browser](host/src/entry-client.tsx) reads the server's chosen origin from the HTML.
-  It loads `/mf-manifest.json` from that origin before it calls `hydrateRoot`.
-  The direct Zephyr page has no server props. It uses `createRoot` and the two pinned URLs instead.
+- [Rsbuild](rsbuild.remote.ts) builds a browser container and a Node.js container for each remote.
+  [The registry](shared/remotes.ts) defines their ports, names and exposed modules.
+  Zephyr uploads each pair as one static snapshot. The Node.js files use the `/server/` path.
+  Rsbuild compiles [ProductCard](product/src/ProductCard.tsx) twice. The candidate adds model photos and a direct cart action.
+- [Vite](host/vite.config.ts) reads each remote's `zephyr-stable.json` and `product/zephyr-candidate.json`.
+  The deployment hook records those builds and the host URL in `host/server/zephyr-deployment.json`.
+  Git ignores the generated files.
+- [Fastify](host/server/render.tsx) loads the host HTML shell and the remote Node.js manifests in parallel.
+  It serializes the selected product origin, the four fixed origins and any missing regions into the HTML.
+- [The browser](host/src/entry-client.tsx) loads each matching browser manifest before it calls `hydrateRoot`.
+  If another remote fails during startup, React renders the available regions again. The release panel shows **Client fallback**.
+  The direct Zephyr page uses `createRoot` with the build records from Vite.
 
 ### Select a release
 
@@ -106,15 +130,15 @@ GET https://api.zephyr-cloud.io/v2/builder-public-api/resolve
 After 15 seconds, the next request starts a background refresh.
 Move a tag or environment to another version to release or roll back without a restart.
 [The cache](host/server/stale-cache.ts) keeps the last working build if a refresh fails.
-If the candidate fails on first load, Fastify tries stable. If neither loads, the store shows a message in the catalog.
+If the candidate fails on first load, Fastify tries stable. If both fail, the catalog uses basic cards and the product region shows an error.
 
 ### Load remote code safely
 
 The server executes remote code. Restrict `ALLOWED_REMOTE_HOSTS` to trusted HTTPS hosts.
 The default allows `zephyrcloud.app` and its subdomains.
 
-The Module Federation runtime shares React as a singleton and registers each build under `product`.
-It loads builds in sequence with `registerRemotes(..., { force: true })` and caches each component by origin.
+The Module Federation runtime shares React as a singleton and registers each product build under `ssr_product`.
+It loads product builds in sequence with `registerRemotes(..., { force: true })` and caches each component by origin.
 The runtime warns when it replaces a registration. Loaded components can still render concurrently.
 Keep lazy imports out of server-rendered cards. A later import could use the next build's registration.
 
@@ -127,8 +151,9 @@ pnpm exec playwright install chromium
 pnpm test
 ```
 
-Playwright visits the recorded Zephyr URLs and starts Fastify on ports 6222 through 6224.
-It checks desktop and mobile layouts, shopping, preview, rollout, rollback, fallback, and hydration.
+Playwright visits the recorded Zephyr URLs and starts Fastify on ports 7246 through 7248.
+It checks the inspector, channel changes, desktop and mobile shopping, release selection, rollback and same-build hydration.
+It also blocks each remote entry separately to check that the other regions still work.
 
 ## Deploy
 

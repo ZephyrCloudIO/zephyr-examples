@@ -1,7 +1,15 @@
 import { renderToString } from 'react-dom/server';
 import { App } from '../src/App';
 import { RENDER_INFO_ID, type RenderInfo } from '../src/render-info';
-import { chooseCohort, getRelease, type RemoteRelease, type RolloutConfig } from './remotes';
+import { names } from '../../shared/remotes';
+import {
+  chooseCohort,
+  loadFixed,
+  origins,
+  getRelease,
+  type RemoteRelease,
+  type RolloutConfig,
+} from './remotes';
 import host from './zephyr-deployment.json';
 import { getShell, renderIntoShell } from './zephyr-shell';
 
@@ -30,8 +38,9 @@ export async function renderPage(request: Request, config: RenderConfig): Promis
     // The page differs per cohort, so a shared cache must never serve it to others.
     headers.set('cache-control', 'private, no-store');
 
-    const [shell, release] = await Promise.all([
+    const [shell, fixed, release] = await Promise.all([
       getShell(hostOrigin),
+      loadFixed(config),
       // Without the remote the page still renders, just without the product card.
       getRelease(cohort, config).catch((error: unknown): RemoteRelease | null => {
         console.error('Product card unavailable:', error);
@@ -42,7 +51,11 @@ export async function renderPage(request: Request, config: RenderConfig): Promis
     headers.set('x-zephyr-cohort', release?.cohort ?? 'none');
     if (release) headers.set('x-zephyr-remote-origin', release.origin);
 
+    const modules = { ...fixed, product: release?.product };
     const info: RenderInfo = {
+      hostOrigin,
+      origins,
+      unavailable: names.filter(key => !modules[key]),
       runtime: config.RUNTIME,
       cohort: release?.cohort ?? null,
       release: release?.label ?? 'unavailable',
@@ -52,7 +65,7 @@ export async function renderPage(request: Request, config: RenderConfig): Promis
       preview,
     };
 
-    const appHtml = renderToString(<App info={info} ProductCard={release?.ProductCard ?? null} />);
+    const appHtml = renderToString(<App info={info} modules={modules} />);
     headers.set('content-type', 'text/html; charset=utf-8');
     return new Response(renderIntoShell(shell, appHtml, RENDER_INFO_ID, info), { headers });
   } catch (error) {

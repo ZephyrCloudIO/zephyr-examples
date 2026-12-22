@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import type { CardProps } from './contracts';
+import type { DetailProps } from '../../shared/contracts';
 
-export default function ProductDetail({ product, add }: Omit<CardProps, 'open'>) {
+export default function ProductDetail({ product, add, ui }: DetailProps) {
   const photos = [...product.looks, product.image];
   const [view, setView] = useState(0);
   const [option, setOption] = useState(product.options.includes('M') ? 'M' : product.options[0]);
@@ -25,15 +25,15 @@ export default function ProductDetail({ product, add }: Omit<CardProps, 'open'>)
       )}
       <p>{product.description}</p>
       <div className="choices" role="group" aria-label="Choose an option">
-        {product.options.map((value) => (
+        {product.options.map(value => (
           <button key={value} aria-pressed={value === option} onClick={() => setOption(value)}>
             {value}
           </button>
         ))}
       </div>
-      <button className="btn main" onClick={() => add(product, option)}>
+      <ui.Button className="main" onClick={() => add(product, option)}>
         Add to cart · ${product.price}
-      </button>
+      </ui.Button>
     </div>
   );
 }

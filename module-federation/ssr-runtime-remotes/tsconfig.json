@@ -1,16 +1,15 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "lib": ["DOM", "DOM.Iterable", "ES2022"],
     "module": "ESNext",
     "jsx": "react-jsx",
     "strict": true,
     "noEmit": true,
     "skipLibCheck": true,
     "isolatedModules": true,
-    "resolveJsonModule": true,
     "moduleResolution": "bundler",
     "types": ["node"]
   },
-  "include": ["src", "rsbuild.config.ts"]
+  "include": ["shared", "rsbuild.remote.ts", "catalog", "product", "checkout", "account", "design-system"],
+  "exclude": ["**/dist", "**/node_modules"]
 }
