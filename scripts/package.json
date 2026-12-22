@@ -21,7 +21,7 @@
     "test:report": "playwright show-report"
   },
   "dependencies": {
-    "js-yaml": "^4.1.0",
+    "js-yaml": "^4.3.3",
     "p-limit": "^7.1.0",
     "zephyr-agent": "latest",
     "@types/node": "^24.0.0",

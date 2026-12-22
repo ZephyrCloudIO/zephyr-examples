@@ -14,8 +14,8 @@ An Angular application built with Vite bundler, showcasing fast development expe
 
 ## Technology Stack
 
-- **Framework**: Angular 19
-- **Bundler**: Vite 5
+- **Framework**: Angular 21
+- **Bundler**: Vite 8
 - **Language**: TypeScript
 - **Development**: Hot Module Replacement (HMR)
 - **Build Plugin**: @analogjs/vite-plugin-angular
@@ -23,7 +23,7 @@ An Angular application built with Vite bundler, showcasing fast development expe
 
 ## Prerequisites
 
-- Node.js (version 16 or higher)
+- Node.js 24
 - pnpm (recommended) or npm
 
 ## Getting Started
