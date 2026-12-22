@@ -4,7 +4,10 @@
   "private": true,
   "zephyr:dependencies": {
     "nx_catalog": "workspace:*",
-    "nx_checkout": "workspace:*"
+    "nx_product": "workspace:*",
+    "nx_checkout": "workspace:*",
+    "nx_account": "workspace:*",
+    "nx_design": "workspace:*"
   },
   "dependencies": {
     "@store/ui": "workspace:*"

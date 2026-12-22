@@ -249,11 +249,23 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
     uniqueText: ["Solid", "Starter", "Zephyr Cloud"],
   },
   "nx-store-host": {
-    uniqueText: ["Nx projects", "Edge Hoodie", "Your Cart", "Release channels"],
+    uniqueText: ["Zephyr Store", "Inspect Config", "Frequently Federated Together", "Your Cart", "Release channels"],
     required: true,
   },
   "nx-catalog": {
     uniqueText: ["Catalog · Nx", "Edge Hoodie", "BYOC Travel Pack"],
+    required: true,
+  },
+  "nx-product": {
+    uniqueText: ["Product · Nx", "Edge Hoodie", "Add to cart"],
+    required: true,
+  },
+  "nx-account": {
+    uniqueText: ["Account · Nx", "Release channels", "Manage channels"],
+    required: true,
+  },
+  "nx-design": {
+    uniqueText: ["Design system · Nx", "Obsidian Emerald", "Aurora Precision"],
     required: true,
   },
   "nx-checkout": {
@@ -261,11 +273,23 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
     required: true,
   },
   "turbo-store-host": {
-    uniqueText: ["Turborepo projects", "Edge Hoodie", "Your Cart", "Release channels"],
+    uniqueText: ["Zephyr Store", "Inspect Config", "Frequently Federated Together", "Your Cart", "Release channels"],
     required: true,
   },
   "turbo-catalog": {
     uniqueText: ["Catalog · Turborepo", "Edge Hoodie", "BYOC Travel Pack"],
+    required: true,
+  },
+  "turbo-product": {
+    uniqueText: ["Product · Turborepo", "Edge Hoodie", "Add to cart"],
+    required: true,
+  },
+  "turbo-account": {
+    uniqueText: ["Account · Turborepo", "Release channels", "Manage channels"],
+    required: true,
+  },
+  "turbo-design": {
+    uniqueText: ["Design system · Turborepo", "Obsidian Emerald", "Aurora Precision"],
     required: true,
   },
   "turbo-checkout": {

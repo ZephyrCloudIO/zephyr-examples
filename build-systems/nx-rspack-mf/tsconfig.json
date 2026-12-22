@@ -9,7 +9,16 @@
       "path": "./apps/catalog"
     },
     {
+      "path": "./apps/product"
+    },
+    {
       "path": "./apps/checkout"
+    },
+    {
+      "path": "./apps/account"
+    },
+    {
+      "path": "./apps/design"
     }
   ]
 }

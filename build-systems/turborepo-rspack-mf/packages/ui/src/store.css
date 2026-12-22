@@ -11,47 +11,16 @@
 [data-region="catalog"] {
   --c: #10b981;
 }
-
+[data-region="product"] {
+  --c: #60a5fa;
+}
 [data-region="checkout"] {
   --c: #f59e0b;
 }
+[data-region="account"] {
+  --c: #f472b6;
+}
 
-/* Preview styles apply only inside the selected project. */
-[data-ds] {
-  --bg: #09090b;
-  --deep: #010101;
-  --surface: #111114;
-  --raised: #18181b;
-  --line: #27272a;
-  --hair: #ffffff14;
-  --text: #fafafa;
-  --soft: #a1a1aa;
-  --accent: #10b981;
-  --accent-text: #34d399;
-  --action: #10b981;
-  --on-action: #04130d;
-  --tint: #10b9811a;
-  --card-r: 14px;
-  --btn-r: 8px;
-  --field-r: 8px;
-}
-[data-ds="v2"] {
-  --bg: #0b0e14;
-  --deep: #0b1120;
-  --surface: #0f172a;
-  --raised: #17213a;
-  --line: #38bdf84d;
-  --hair: #38bdf840;
-  --soft: #a3b1c6;
-  --accent: #38bdf8;
-  --accent-text: #38bdf8;
-  --action: linear-gradient(120deg, #22d3ee, #818cf8);
-  --on-action: #071022;
-  --tint: #38bdf81a;
-  --card-r: 4px;
-  --btn-r: 999px;
-  --field-r: 4px;
-}
 * {
   box-sizing: border-box;
   margin: 0;
@@ -243,21 +212,39 @@ dialog p,
 .switch:where([aria-pressed="true"]) i::after {
   translate: 12px;
 }
-.inspectbar button,
-.tag {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.ds {
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  gap: 2px;
+  padding: 4px 5px 4px 12px;
+  color: var(--soft);
 }
-.inspectbar button {
-  padding: 4px;
+.ds button {
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font:
+    500 11px "JetBrains Mono",
+    ui-monospace,
+    Menlo,
+    monospace;
+}
+.ds button[aria-pressed="true"] {
+  background: var(--tint);
+  color: var(--accent-text);
+  font-weight: 700;
+}
+.ds button[data-set="split"][aria-pressed="true"],
+.ds button[data-set="v2"][aria-pressed="true"] {
+  background: linear-gradient(120deg, #22d3ee, #818cf8);
+  color: #071022;
 }
 .inspectbar {
   display: none;
-  flex-wrap: wrap;
   align-items: center;
   gap: 20px;
   min-height: 44px;
-  padding: 14px 32px;
+  padding: 8px 32px;
   background: #8b5cf61f;
   font:
     400 12px "JetBrains Mono",
@@ -268,9 +255,9 @@ dialog p,
 }
 .inspectbar b {
   color: #fafafa;
-  margin-right: auto;
+  margin: 0 auto 0 172px;
 }
-.inspectbar button::before {
+.inspectbar span::before {
   content: "";
   display: inline-block;
   width: 8px;
@@ -702,8 +689,6 @@ main.main,
   color: var(--soft);
 }
 .chan {
-  width: 100%;
-  color: inherit;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -714,6 +699,9 @@ main.main,
   border-radius: var(--field-r);
   background: var(--deep);
   font-size: 12px;
+}
+[data-ds="v2"] .chan {
+  background: var(--surface);
 }
 .chan code {
   font:
@@ -735,7 +723,12 @@ main.main,
   color: var(--soft);
   white-space: nowrap;
 }
-
+.chan .canary {
+  color: #fbbf24;
+}
+.chan .preview {
+  color: #7db0ff;
+}
 .panel p {
   margin: 14px 0;
 }
@@ -835,6 +828,10 @@ footer {
   top: 10px;
 }
 
+[data-inspect] header.flush > .tag {
+  left: 32px;
+  top: 84px;
+}
 [data-inspect] footer.flush > .tag {
   left: auto;
   right: 14px;
@@ -857,6 +854,9 @@ footer {
     padding-block: 14px;
   }
 
+  [data-inspect] header.flush > .tag {
+    display: none;
+  }
   .inspectbar b {
     margin-left: 0;
   }
@@ -1001,6 +1001,15 @@ footer {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+.aurora-card {
+  min-width: 0;
+}
+.aurora-card .card {
+  height: 100%;
+}
+.btn span {
+  margin-left: 6px;
+}
 .close {
   font-size: 26px;
   line-height: 1;
@@ -1080,6 +1089,15 @@ footer {
     font-size: 12px;
   }
 
+  .ds button {
+    padding-inline: 6px;
+    flex: 1;
+  }
+  .ds {
+    order: 2;
+    flex-basis: 100%;
+    justify-content: space-evenly;
+  }
   .switch {
     order: 3;
   }
@@ -1101,8 +1119,11 @@ footer {
   }
 }
 .project {
+  border-top: 1px solid var(--line);
+  padding-block: 16px;
   display: grid;
-  gap: 14px;
+  gap: 6px;
+  overflow-wrap: anywhere;
 }
 .project code {
   color: var(--accent-text);
@@ -1115,13 +1136,10 @@ footer {
 .project p {
   margin: 0;
 }
-.chan[aria-pressed="true"] span {
-  color: #7dd3fc;
-}
-.chan:hover {
-  outline: 1px solid var(--accent);
-}
 @media (max-width: 480px) {
+  dialog {
+    padding: 14px;
+  }
   .standalone {
     padding: 16px;
   }

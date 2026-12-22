@@ -35,7 +35,7 @@
       "executor": "@nx/rspack:module-federation-dev-server",
       "options": {
         "buildTarget": "nx_catalog:build:development",
-        "port": 6651
+        "port": 7401
       },
       "configurations": {
         "development": {},
@@ -53,7 +53,7 @@
       "options": {
         "buildTarget": "nx_catalog:build",
         "watch": false,
-        "port": 6651
+        "port": 7401
       },
       "configurations": {
         "development": {

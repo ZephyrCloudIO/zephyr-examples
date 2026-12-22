@@ -1,6 +1,6 @@
 import { defineConfig } from '@playwright/test';
 
-const baseURL = process.env.STORE_URL || 'http://localhost:6650';
+const baseURL = process.env.STORE_URL || 'http://localhost:7400';
 export default defineConfig({
   testDir: './tests',
   use: { baseURL, browserName: 'chromium' },
@@ -11,8 +11,8 @@ export default defineConfig({
       use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
     },
   ],
-  timeout: 60000,
-  expect: { timeout: 15000 },
+  timeout: 120000,
+  expect: { timeout: 30000 },
   webServer: process.env.STORE_URL
     ? undefined
     : {

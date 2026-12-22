@@ -1,8 +1,7 @@
-import { Button } from '@repo/ui/components';
 import type { DetailProps } from '@repo/ui/contracts';
 import { useState } from 'react';
 
-export default function ProductDetail({ product, add }: DetailProps) {
+export default function ProductDetail({ product, add, ui }: DetailProps) {
   const photos = [...product.looks, product.image];
   const [view, setView] = useState(0);
   const [option, setOption] = useState(product.options.includes('M') ? 'M' : product.options[0]);
@@ -42,9 +41,9 @@ export default function ProductDetail({ product, add }: DetailProps) {
           </button>
         ))}
       </fieldset>
-      <Button className="main" onClick={() => add(product, option)}>
+      <ui.Button className="main" onClick={() => add(product, option)}>
         Add to cart · ${product.price}
-      </Button>
+      </ui.Button>
     </div>
   );
 }

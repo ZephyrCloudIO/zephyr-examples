@@ -8,7 +8,13 @@
       "passThroughEnv": ["ZE_*", "GITHUB_*", "CI"]
     },
     "turbo_store_host#build": {
-      "dependsOn": ["turbo_catalog#build", "turbo_checkout#build"],
+      "dependsOn": [
+        "turbo_catalog#build",
+        "turbo_product#build",
+        "turbo_checkout#build",
+        "turbo_account#build",
+        "turbo_design#build"
+      ],
       "cache": false,
       "outputs": ["dist/**"],
       "passThroughEnv": ["ZE_*", "GITHUB_*", "CI"]

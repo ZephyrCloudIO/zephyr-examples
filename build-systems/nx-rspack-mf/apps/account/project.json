@@ -1,0 +1,68 @@
+{
+  "name": "nx_account",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/account/src",
+  "projectType": "application",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/rspack:rspack",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "defaultConfiguration": "production",
+      "options": {
+        "target": "web",
+        "outputPath": "dist/apps/account",
+        "main": "apps/account/src/main.ts",
+        "tsConfig": "apps/account/tsconfig.app.json",
+        "rspackConfig": "apps/account/rspack.config.ts",
+        "index": "apps/account/src/index.html"
+      },
+      "configurations": {
+        "development": {
+          "mode": "development"
+        },
+        "production": {
+          "mode": "production",
+          "optimization": true,
+          "sourceMap": false,
+          "rspackConfig": "apps/account/rspack.config.prod.ts"
+        }
+      }
+    },
+    "serve": {
+      "executor": "@nx/rspack:module-federation-dev-server",
+      "options": {
+        "buildTarget": "nx_account:build:development",
+        "port": 7404
+      },
+      "configurations": {
+        "development": {},
+        "production": {
+          "buildTarget": "nx_account:build:production"
+        }
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    },
+    "serve-static": {
+      "executor": "@nx/web:file-server",
+      "defaultConfiguration": "production",
+      "options": {
+        "buildTarget": "nx_account:build",
+        "watch": false,
+        "port": 7404
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "nx_account:build:development"
+        },
+        "production": {
+          "buildTarget": "nx_account:build:production"
+        }
+      }
+    }
+  }
+}

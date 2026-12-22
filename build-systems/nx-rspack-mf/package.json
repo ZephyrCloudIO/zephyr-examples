@@ -6,7 +6,7 @@
     "build": "nx build nx_store_host",
     "reset": "nx reset",
     "test": "playwright test",
-    "dev": "nx serve nx_store_host --devRemotes=nx_catalog,nx_checkout",
+    "dev": "nx serve nx_store_host --devRemotes=nx_catalog,nx_product,nx_checkout,nx_account,nx_design",
     "typecheck": "nx run-many -t typecheck",
     "lint": "nx run-many -t lint"
   },

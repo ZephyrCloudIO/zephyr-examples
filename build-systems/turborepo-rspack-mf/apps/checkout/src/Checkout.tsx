@@ -1,10 +1,10 @@
-import { Button, Dialog } from '@repo/ui/components';
+import { Dialog } from '@repo/ui/components';
 import type { CheckoutProps } from '@repo/ui/contracts';
 import { useState } from 'react';
 
 const money = (amount: number) => `$${amount.toFixed(2)}`;
 
-export default function Checkout({ lines, change, complete }: CheckoutProps) {
+export default function Checkout({ lines, change, complete, ui }: CheckoutProps) {
   const [step, setStep] = useState<'cart' | 'review' | 'confirmed'>('cart');
   const count = lines.reduce((n, item) => n + item.quantity, 0);
   const subtotal = lines.reduce((n, item) => n + item.product.price * item.quantity, 0);
@@ -77,9 +77,9 @@ export default function Checkout({ lines, change, complete }: CheckoutProps) {
               <b>{total}</b>
             </div>
           </div>
-          <Button className="main" onClick={() => setStep('review')}>
+          <ui.Button className="main" onClick={() => setStep('review')}>
             Proceed to Checkout
-          </Button>
+          </ui.Button>
           <div className="sync">Cart state syncs across remotes</div>
         </>
       )}
@@ -101,7 +101,7 @@ export default function Checkout({ lines, change, complete }: CheckoutProps) {
                 </div>
               ))}
               <p>Demo checkout includes free shipping and 20% off. No payment is required.</p>
-              <Button
+              <ui.Button
                 className="main"
                 onClick={() => {
                   complete();
@@ -109,7 +109,7 @@ export default function Checkout({ lines, change, complete }: CheckoutProps) {
                 }}
               >
                 Place demo order · {total}
-              </Button>
+              </ui.Button>
             </>
           )}
         </Dialog>

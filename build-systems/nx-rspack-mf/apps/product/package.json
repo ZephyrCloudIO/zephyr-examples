@@ -1,0 +1,8 @@
+{
+  "name": "nx_product",
+  "version": "0.0.1",
+  "private": true,
+  "dependencies": {
+    "@store/ui": "workspace:*"
+  }
+}

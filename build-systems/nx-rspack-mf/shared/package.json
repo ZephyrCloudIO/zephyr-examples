@@ -8,6 +8,9 @@
     "./contracts": "./contracts.ts",
     "./products": "./products.ts",
     "./store.css": "./store.css",
-    "./zephyr.svg": "./zephyr.svg"
+    "./zephyr.svg": "./zephyr.svg",
+    "./channels": "./channels.ts",
+    "./standalone": "./standalone.tsx",
+    "./tokens": "./tokens.ts"
   }
 }

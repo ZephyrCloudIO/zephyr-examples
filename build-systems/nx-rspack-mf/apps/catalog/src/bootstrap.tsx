@@ -1,35 +1,30 @@
-import { useState } from 'react';
-import { createRoot } from 'react-dom/client';
 import { Dialog } from '@store/ui/components';
 import type { Product } from '@store/ui/contracts';
+import { useState } from 'react';
 import { products } from '@store/ui/products';
-import '@store/ui/store.css';
+import { renderRemote, ui } from '@store/ui/standalone';
 import Catalog from './Catalog';
-import ProductDetail from './ProductDetail';
 
-function Preview() {
+function App() {
   const [category, setCategory] = useState('');
   const [selected, select] = useState<Product>();
-  const [message, setMessage] = useState('');
   return (
-    <main className="standalone remote" data-ds="v1">
-      <h1>Catalog · Nx</h1>
-      <p role="status">{message}</p>
-      <Catalog products={products} category={category} setCategory={setCategory} open={select} />
+    <>
+      <Catalog
+        products={products}
+        ui={ui}
+        category={category}
+        setCategory={setCategory}
+        open={select}
+      />
       {selected && (
         <Dialog title={selected.name} close={() => select(undefined)}>
-          <ProductDetail
-            product={selected}
-            add={(product, option) => {
-              setMessage(`Preview · ${product.name} · ${option}. Open the host to check out.`);
-              select(undefined);
-            }}
-          />
+          <img src={selected.image.src} alt={selected.image.alt} />
+          <p>{selected.description}</p>
+          <p>Open the host to choose an option and add this product to your cart.</p>
         </Dialog>
       )}
-    </main>
+    </>
   );
 }
-const root = document.getElementById('root');
-if (!root) throw new Error('Missing root element');
-createRoot(root).render(<Preview />);
+renderRemote('Catalog · Nx', <App />);

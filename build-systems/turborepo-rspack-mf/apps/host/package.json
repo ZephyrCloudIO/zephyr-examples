@@ -11,7 +11,10 @@
   },
   "zephyr:dependencies": {
     "turbo_catalog": "workspace:*",
-    "turbo_checkout": "workspace:*"
+    "turbo_product": "workspace:*",
+    "turbo_checkout": "workspace:*",
+    "turbo_account": "workspace:*",
+    "turbo_design": "workspace:*"
   },
   "dependencies": {
     "@repo/ui": "workspace:*"

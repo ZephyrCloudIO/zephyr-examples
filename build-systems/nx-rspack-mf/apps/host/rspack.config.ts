@@ -6,6 +6,6 @@ import config from './module-federation.config';
 export default composePlugins(
   withNx(),
   withReact({ svgr: false }),
-  withModuleFederation(config, { dts: false }),
+  withModuleFederation(config, { dts: false, shareStrategy: 'loaded-first' }),
   withZephyr()
 );

@@ -7,7 +7,10 @@
     "./*": "./src/*",
     "./products": "./src/products.ts",
     "./cart": "./src/cart.ts",
-    "./contracts": "./src/contracts.ts"
+    "./contracts": "./src/contracts.ts",
+    "./channels": "./src/channels.ts",
+    "./standalone": "./src/standalone.tsx",
+    "./tokens": "./src/tokens.ts"
   },
   "scripts": {
     "check-types": "tsc --noEmit"

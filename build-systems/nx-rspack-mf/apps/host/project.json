@@ -6,7 +6,10 @@
   "tags": [],
   "implicitDependencies": [
     "nx_catalog",
-    "nx_checkout"
+    "nx_product",
+    "nx_checkout",
+    "nx_account",
+    "nx_design"
   ],
   "targets": {
     "build": {
@@ -39,7 +42,7 @@
       "executor": "@nx/rspack:module-federation-dev-server",
       "options": {
         "buildTarget": "nx_store_host:build:development",
-        "port": 6650
+        "port": 7400
       },
       "configurations": {
         "development": {},
@@ -57,7 +60,7 @@
       "options": {
         "buildTarget": "nx_store_host:build",
         "watch": false,
-        "port": 6650
+        "port": 7400
       },
       "configurations": {
         "development": {

@@ -70,6 +70,12 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
 
+  apps/account:
+    dependencies:
+      '@repo/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+
   apps/catalog:
     dependencies:
       '@repo/ui':
@@ -82,7 +88,19 @@ importers:
         specifier: workspace:*
         version: link:../../packages/ui
 
+  apps/design:
+    dependencies:
+      '@repo/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+
   apps/host:
+    dependencies:
+      '@repo/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+
+  apps/product:
     dependencies:
       '@repo/ui':
         specifier: workspace:*

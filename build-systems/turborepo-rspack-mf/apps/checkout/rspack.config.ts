@@ -1,4 +1,4 @@
 import { configure } from '../../rspack.shared';
 import { mfConfig } from './module-federation.config';
 
-export default configure(__dirname, 6657, mfConfig);
+export default configure(__dirname, 7423, mfConfig);

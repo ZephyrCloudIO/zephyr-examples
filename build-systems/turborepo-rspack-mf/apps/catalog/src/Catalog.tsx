@@ -1,8 +1,8 @@
-import { Card, SearchIcon } from '@repo/ui/components';
+import { SearchIcon } from '@repo/ui/components';
 import type { CatalogProps } from '@repo/ui/contracts';
 import { useState } from 'react';
 
-export default function Catalog({ products, open, category, setCategory }: CatalogProps) {
+export default function Catalog({ products, open, ui, category, setCategory }: CatalogProps) {
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState(0);
   const visible = products.filter(
@@ -49,7 +49,7 @@ export default function Catalog({ products, open, category, setCategory }: Catal
       {visible.length ? (
         <div className="grid">
           {visible.map((product) => (
-            <Card key={product.sku} product={product} photo={product.image} open={open} />
+            <ui.Card key={product.sku} product={product} photo={product.image} open={open} />
           ))}
         </div>
       ) : (
