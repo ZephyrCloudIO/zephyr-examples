@@ -16,4 +16,4 @@ dist/
 @mf-types
 
 # Written by the Zephyr build hook
-zephyr-deployment.json
+zephyr-*.json

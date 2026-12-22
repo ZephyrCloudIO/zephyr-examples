@@ -1,45 +1,77 @@
 import { useEffect, useState } from 'react';
+import { Store } from '../../shared/Store';
 import type { ProductCardComponent } from './federation';
 import type { RenderInfo } from './render-info';
 
 export function App({
   info,
   ProductCard,
+  browserDemo = false,
 }: {
   info: RenderInfo;
   ProductCard: ProductCardComponent | null;
+  browserDemo?: boolean;
 }) {
   const [hydrated, setHydrated] = useState(false);
+  useEffect(() => {
+    setHydrated(true);
+    // The direct URL has an empty root until the remote loads.
+    if (browserDemo && location.hash === '#release') {
+      document.getElementById('release')?.scrollIntoView();
+    }
+  }, [browserDemo]);
 
-  // Effects never run on the server, so this flips only once React owns the page.
-  useEffect(() => setHydrated(true), []);
-
+  const mode = browserDemo ? 'Browser only' : 'Fastify SSR';
+  const status = ProductCard ? info.cohort : 'unavailable';
   return (
-    <main>
-      <h1>Zephyr SSR Runtime Remotes</h1>
-      <p>
-        The product card is a federated remote. This server loaded it from Zephyr,
-        rendered it, and told your browser which build to hydrate.
-      </p>
-
-      <dl>
-        <dt>Rendered by</dt>
-        <dd>{info.runtime}</dd>
-        <dt>Cohort</dt>
-        <dd>{info.cohort ?? 'n/a'}</dd>
-        <dt>Release</dt>
-        <dd>{info.release}</dd>
-        <dt>Product card build</dt>
-        <dd>{info.remoteOrigin ?? 'unavailable'}</dd>
-        <dt>Hydrated</dt>
-        <dd>{hydrated ? 'yes' : 'not yet'}</dd>
-      </dl>
-
-      {ProductCard ? (
-        <ProductCard name="Trail running shoe" price="$129" />
-      ) : (
-        <p>The product card is unavailable right now.</p>
+    <Store Card={ProductCard} status={`${mode} · ${status}`}>
+      <div>
+        <h2>
+          Product card release · <span className="good">{status}</span>
+        </h2>
+        <p>
+          {browserDemo
+            ? 'Browser only · No Fastify server'
+            : `${info.runtime} · ${hydrated ? 'Hydrated' : 'Server HTML'}`}
+          {' · '}
+          {info.preview ? 'Preview' : `${info.percent}% canary`} · Bucket {info.bucket}
+        </p>
+        {browserDemo && !import.meta.env.DEV && (
+          <p>Buckets below the canary percentage get Quick add.</p>
+        )}
+        {info.remoteOrigin && <a href={info.remoteOrigin}>Open {info.release} ↗</a>}
+      </div>
+      {browserDemo && !import.meta.env.DEV && (
+        <form action="#release" method="get" aria-label="Test a canary release">
+          <label>
+            Canary %
+            <input
+              type="number"
+              name="percent"
+              min="0"
+              max="100"
+              defaultValue={info.percent}
+              required
+            />
+          </label>
+          <label>
+            Bucket
+            <input
+              type="number"
+              name="bucket"
+              min="0"
+              max="99"
+              defaultValue={info.bucket}
+              required
+            />
+          </label>
+          <button className="btn main">Apply rollout</button>
+          <button className="btn" name="preview" value="candidate">
+            Preview candidate
+          </button>
+          <a href={`?percent=0&bucket=${info.bucket}#release`}>Roll back</a>
+        </form>
       )}
-    </main>
+    </Store>
   );
 }

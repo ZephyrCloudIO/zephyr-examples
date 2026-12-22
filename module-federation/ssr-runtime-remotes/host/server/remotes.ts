@@ -7,7 +7,9 @@
  */
 import { randomInt } from 'node:crypto';
 import { createInstance } from '@module-federation/runtime';
-import product from '../../remote/zephyr-deployment.json';
+import stable from '../../remote/zephyr-stable.json';
+import candidate from '../../remote/zephyr-candidate.json';
+import { cohortFor, rolloutPercent, type Cohort } from '../src/rollout';
 import {
   HOST_NAME,
   sharedReact,
@@ -22,12 +24,10 @@ const RESOLVE_TTL_MS = 15_000;
 const LOAD_TIMEOUT_MS = 10_000;
 const MAX_LOADED_BUILDS = 4;
 
-export type Cohort = 'stable' | 'candidate';
-
 export interface RolloutConfig {
   /** Zephyr environment, tag, or semver range most visitors get. Unset = the pinned build. */
   REMOTE_SELECTOR?: string;
-  /** A second selector for a canary, shown to CANDIDATE_PERCENT of visitors. */
+  /** Optional override for the pinned candidate. */
   CANDIDATE_SELECTOR?: string;
   CANDIDATE_PERCENT?: string;
   /** Let `x-zephyr-preview: candidate` force the candidate cohort. */
@@ -53,7 +53,7 @@ export interface RemoteRelease {
 export function chooseCohort(
   headers: Headers,
   config: RolloutConfig
-): { cohort: Cohort; setCookie?: string } {
+): { cohort: Cohort; bucket: number; percent: number; preview: boolean; setCookie?: string } {
   const saved = headers.get('cookie')?.match(/(?:^|;\s*)ze_bucket=(\d{1,2})(?:;|$)/)?.[1];
   const bucket = saved === undefined ? randomInt(100) : Number(saved);
   const setCookie =
@@ -61,11 +61,10 @@ export function chooseCohort(
       ? `ze_bucket=${bucket}; Path=/; Max-Age=31536000; SameSite=Lax; HttpOnly`
       : undefined;
 
-  if (!config.CANDIDATE_SELECTOR) return { cohort: 'stable', setCookie };
   const preview =
     config.ALLOW_PREVIEW === 'true' && headers.get('x-zephyr-preview') === 'candidate';
-  const inCanary = bucket < Number(config.CANDIDATE_PERCENT || 0);
-  return { cohort: preview || inCanary ? 'candidate' : 'stable', setCookie };
+  const percent = rolloutPercent(config.CANDIDATE_PERCENT);
+  return { cohort: cohortFor(bucket, percent, preview), bucket, percent, preview, setCookie };
 }
 
 /**
@@ -73,17 +72,20 @@ export function chooseCohort(
  * loaded falls back to stable, so a broken release never takes the page down.
  */
 export async function getRelease(cohort: Cohort, config: RolloutConfig): Promise<RemoteRelease> {
-  if (cohort === 'candidate' && config.CANDIDATE_SELECTOR) {
+  if (cohort === 'candidate') {
     try {
       return await loadRelease('candidate', config.CANDIDATE_SELECTOR, config);
     } catch (error) {
-      console.warn(`Candidate "${config.CANDIDATE_SELECTOR}" unavailable, serving stable:`, error);
+      console.warn(
+        `Candidate "${config.CANDIDATE_SELECTOR || 'pinned'}" unavailable, serving stable:`,
+        error
+      );
     }
   }
   return loadRelease('stable', config.REMOTE_SELECTOR, config);
 }
 
-const pinnedOrigin = new URL(product.url).origin;
+const pinned = { stable, candidate };
 const releases = new StaleCache<{ origin: string; ProductCard: ProductCardComponent }>(
   RESOLVE_TTL_MS
 );
@@ -95,6 +97,7 @@ async function loadRelease(
 ): Promise<RemoteRelease> {
   if (!selector) {
     // Lockstep: the remote build this host was built and tested with.
+    const pinnedOrigin = new URL(pinned[cohort].url).origin;
     const ProductCard = await loadBuild(pinnedOrigin, config);
     return { cohort, label: 'pinned build', origin: pinnedOrigin, ProductCard };
   }
@@ -116,19 +119,21 @@ async function loadRelease(
  */
 async function resolveSelector(selector: string, apiBase: string): Promise<string> {
   const url = new URL('/v2/builder-public-api/resolve', apiBase);
-  url.searchParams.set('name', product.applicationUid);
+  url.searchParams.set('name', stable.applicationUid);
   url.searchParams.set('version', selector);
   url.searchParams.set('url_mode', 'version');
 
   // A hanging connection should count as a failure, not hold a refresh open.
   const response = await fetch(url, { signal: AbortSignal.timeout(5_000) });
   if (!response.ok) {
-    throw new Error(`Zephyr could not resolve ${product.applicationUid}@${selector}: ${response.status}`);
+    throw new Error(
+      `Zephyr could not resolve ${stable.applicationUid}@${selector}: ${response.status}`
+    );
   }
 
   const { value } = (await response.json()) as { value: { default_url: string | null } | null };
   if (!value?.default_url) {
-    throw new Error(`Zephyr returned no URL for ${product.applicationUid}@${selector}`);
+    throw new Error(`Zephyr returned no URL for ${stable.applicationUid}@${selector}`);
   }
   return new URL(value.default_url).origin;
 }

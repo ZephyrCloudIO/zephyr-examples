@@ -1,10 +1,11 @@
 import type { UserOptions } from '@module-federation/runtime/types';
+import type { CardProps } from '../../shared/contracts';
 import type { ComponentType } from 'react';
 import React from 'react';
 import ReactDOM from 'react-dom';
 
 /** What this host expects `product/ProductCard` to be. The remote owns the implementation. */
-export type ProductCardComponent = ComponentType<{ name: string; price: string }>;
+export type ProductCardComponent = ComponentType<CardProps>;
 
 export type ProductCardModule = { default: ProductCardComponent };
 

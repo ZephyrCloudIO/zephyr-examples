@@ -1,3 +1,5 @@
+import type { Cohort } from './rollout';
+
 /** Id of the `<script type="application/json">` that hands server props to the browser. */
 export const RENDER_INFO_ID = '__render_info__';
 
@@ -9,8 +11,8 @@ export const RENDER_INFO_ID = '__render_info__';
 export interface RenderInfo {
   /** Where the HTML was produced, e.g. "Fastify on Node.js v24.11.0". */
   runtime: string;
-  /** Rollout cohort that picked the product card build, or null without a server. */
-  cohort: 'stable' | 'candidate' | null;
+  /** Null when the server could not load either build. */
+  cohort: Cohort | null;
   /** How that build was chosen: "pinned build" or a Zephyr selector. */
   release: string;
   /**
@@ -19,7 +21,7 @@ export interface RenderInfo {
    * when the server could not load the remote.
    */
   remoteOrigin: string | null;
-  /** ISO timestamp of the render. */
-  renderedAt: string;
-  path: string;
+  bucket: number;
+  percent: number;
+  preview: boolean;
 }

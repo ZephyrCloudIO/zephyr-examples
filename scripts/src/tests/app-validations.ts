@@ -221,11 +221,17 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
     required: true,
   },
   "ssr-runtime-remotes-host": {
-    uniqueText: ["Zephyr SSR Runtime Remotes", "Trail running shoe"],
+    uniqueText: [
+      "Browser only",
+      "Product card release",
+      "Preview candidate",
+      "Edge Hoodie",
+      "Snapshot Ceramic Mug",
+    ],
     required: true,
   },
   "ssr-runtime-remotes-product": {
-    uniqueText: ["Product card remote", "Trail running shoe"],
+    uniqueText: ["Product card remote", "Edge Hoodie", "Snapshot Ceramic Mug"],
     required: true,
   },
   // TODO: pending checks for deployment

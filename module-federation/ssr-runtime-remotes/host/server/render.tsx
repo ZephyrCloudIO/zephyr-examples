@@ -25,7 +25,7 @@ export async function renderPage(request: Request, config: RenderConfig): Promis
       return new Response(null, { status: 302, headers });
     }
 
-    const { cohort, setCookie } = chooseCohort(request.headers, config);
+    const { cohort, bucket, percent, preview, setCookie } = chooseCohort(request.headers, config);
     if (setCookie) headers.append('set-cookie', setCookie);
     // The page differs per cohort, so a shared cache must never serve it to others.
     headers.set('cache-control', 'private, no-store');
@@ -47,8 +47,9 @@ export async function renderPage(request: Request, config: RenderConfig): Promis
       cohort: release?.cohort ?? null,
       release: release?.label ?? 'unavailable',
       remoteOrigin: release?.origin ?? null,
-      renderedAt: new Date().toISOString(),
-      path: url.pathname,
+      bucket,
+      percent,
+      preview,
     };
 
     const appHtml = renderToString(<App info={info} ProductCard={release?.ProductCard ?? null} />);

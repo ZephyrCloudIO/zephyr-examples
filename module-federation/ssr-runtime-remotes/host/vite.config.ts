@@ -4,10 +4,10 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { withZephyr } from 'vite-plugin-zephyr';
 
-const remoteDeployment = new URL('../remote/zephyr-deployment.json', import.meta.url);
-
 // Client build: uploaded to Zephyr. Its deployment is recorded for the server build.
 export default defineConfig(({ command }) => ({
+  publicDir: '../shared/public',
+  server: { port: 6220 },
   plugins: [
     react(),
     withZephyr({
@@ -18,6 +18,7 @@ export default defineConfig(({ command }) => ({
         // The server build bundles this file, so every server deploy renders into
         // the exact client build it was built with.
         async onDeployComplete({ url, snapshotId, snapshot }) {
+          if (command !== 'build') return;
           const deployment = { url, snapshotId, applicationUid: snapshot.application_uid };
           await writeFile(
             new URL('./server/zephyr-deployment.json', import.meta.url),
@@ -28,11 +29,8 @@ export default defineConfig(({ command }) => ({
     }),
   ],
   define: {
-    // Opened straight from its Zephyr URL, with no server to pick a build, the page
-    // loads the product card build this host was built with. `pnpm dev` uses the
-    // remote's dev server instead.
-    __PRODUCT_REMOTE_URL__: JSON.stringify(
-      command === 'build' ? readRemoteUrl() : 'http://localhost:3001'
+    __PRODUCT_BUILDS__: JSON.stringify(
+      command === 'build' ? readBuilds() : { stable: 'http://localhost:6221' }
     ),
     // Leaves the federation runtime's Node.js code out of the browser bundle.
     ENV_TARGET: JSON.stringify('web'),
@@ -46,7 +44,15 @@ export default defineConfig(({ command }) => ({
   },
 }));
 
-function readRemoteUrl(): string {
+function readBuilds() {
+  const stable = readRemoteUrl('stable');
+  const candidate = readRemoteUrl('candidate');
+  if (stable === candidate) throw new Error('The two product card builds need distinct URLs.');
+  return { stable, candidate };
+}
+
+function readRemoteUrl(build: string): string {
+  const remoteDeployment = new URL(`../remote/zephyr-${build}.json`, import.meta.url);
   if (!existsSync(remoteDeployment)) {
     throw new Error('Deploy the remote first: run `pnpm build` from the example root.');
   }

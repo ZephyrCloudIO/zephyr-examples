@@ -4,10 +4,10 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import { App } from './App';
 import { HOST_NAME, sharedReact, type ProductCardModule } from './federation';
 import { RENDER_INFO_ID, type RenderInfo } from './render-info';
-// Styles are imported here, not in App.tsx, so server code never imports CSS.
-import './index.css';
+import { cohortFor, rolloutPercent } from './rollout';
+import '../../shared/store.css';
 
-declare const __PRODUCT_REMOTE_URL__: string;
+declare const __PRODUCT_BUILDS__: { stable: string; candidate?: string };
 
 const root = document.getElementById('root')!;
 const serialized = document.getElementById(RENDER_INFO_ID)?.textContent;
@@ -37,20 +37,31 @@ async function start() {
       </StrictMode>
     );
   } else {
-    // Opened straight from the Zephyr URL: render in the browser, with the product
-    // card build this host was built with.
+    // Each navigation creates a fresh federation runtime. Only the two pins are trusted.
+    const query = new URLSearchParams(location.search);
+    const builds = __PRODUCT_BUILDS__;
+    const requested = query.get('bucket');
+    const bucket = requested && /^\d{1,2}$/.test(requested) ? Number(requested) : 12;
+    const percent = builds.candidate ? rolloutPercent(query.get('percent')) : 0;
+    const preview = !!builds.candidate && query.get('preview') === 'candidate';
+    const cohort = cohortFor(bucket, percent, preview);
+    const remoteOrigin = builds[cohort]!;
     const info: RenderInfo = {
-      runtime: 'Browser only (no server render)',
-      cohort: null,
-      release: 'build-time version',
-      remoteOrigin: __PRODUCT_REMOTE_URL__,
-      renderedAt: new Date().toISOString(),
-      path: location.pathname,
+      runtime: 'Browser only',
+      cohort,
+      release: import.meta.env.DEV ? 'development build' : `${cohort} build`,
+      remoteOrigin,
+      bucket,
+      percent,
+      preview,
     };
-    const ProductCard = await loadProductCard(__PRODUCT_REMOTE_URL__);
+    const ProductCard = await loadProductCard(remoteOrigin).catch((error) => {
+      console.error('Could not load product cards:', error);
+      return null;
+    });
     createRoot(root).render(
       <StrictMode>
-        <App info={info} ProductCard={ProductCard} />
+        <App info={info} ProductCard={ProductCard} browserDemo />
       </StrictMode>
     );
   }
