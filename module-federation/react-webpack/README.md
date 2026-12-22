@@ -13,14 +13,18 @@ complexity: intermediate
 This React 19 example uses Webpack 5 Module Federation for the host and five independent remotes.
 Each app has its own federation configuration, package name and Zephyr deployment.
 
-| Zephyr deployment | Local URL | Responsibility |
+For live links, use the Zephyr URLs that `pnpm build` prints for each app.
+
+| App | Local URL | Responsibility |
 | --- | --- | --- |
-| [Host](https://zackary-chapple-34415-webpack-store-host-zephyr-e-d9483c324-ze.zephyrcloud.app/) | [7320](http://localhost:7320) | Navigation, layout, footer, inspector and shared state |
-| [Catalog](https://zackary-chapple-34376-webpack-store-catalog-zephy-fe2f9c018-ze.zephyrcloud.app/) | [7321](http://localhost:7321) | Hero, product grid, search, filters, sorting and campaign |
-| [Product](https://zackary-chapple-34395-webpack-store-product-zephy-8d69796c6-ze.zephyrcloud.app/) | [7322](http://localhost:7322) | Recommendations, product details and size selection |
-| [Checkout](https://zackary-chapple-34388-webpack-store-checkout-zeph-a9a37bd0f-ze.zephyrcloud.app/) | [7323](http://localhost:7323) | Cart quantities, discount and demo checkout |
-| [Account](https://zackary-chapple-34377-webpack-store-account-zephy-fdf657fd7-ze.zephyrcloud.app/) | [7324](http://localhost:7324) | Profile and release channels |
-| [Design system](https://zackary-chapple-34389-webpack-store-design-zephyr-2ee798626-ze.zephyrcloud.app/) | [7325](http://localhost:7325) | Versioned buttons, cards and design tokens |
+| Host | [7320](http://localhost:7320) | Navigation, layout, footer, inspector and shared state |
+| Catalog | [7321](http://localhost:7321) | Hero, product grid, search, filters, sorting and campaign |
+| Product | [7322](http://localhost:7322) | Recommendations, product details and size selection |
+| Checkout | [7323](http://localhost:7323) | Cart quantities, discount and demo checkout |
+| Account | [7324](http://localhost:7324) | Profile and release channels |
+| Design system | [7325](http://localhost:7325) | Versioned buttons, cards and design tokens |
+
+The channel controls simulate design changes in this tab. They do not change Zephyr tags, environments or deployments.
 
 ## Run the storefront
 

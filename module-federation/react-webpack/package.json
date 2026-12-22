@@ -14,7 +14,7 @@
     "webpack": "^5.114.2",
     "webpack-cli": "^7.3.3",
     "webpack-dev-server": "^6.4.1",
-    "zephyr-webpack-plugin": "1.11.1"
+    "zephyr-webpack-plugin": "latest"
   },
   "private": true,
   "packageManager": "pnpm@10.33.0",
