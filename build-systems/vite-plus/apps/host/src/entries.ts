@@ -24,7 +24,7 @@ export async function resolveEntries(): Promise<Entries> {
     }
   }
 
-  // Vite registers lazy imports individually. Resolve later registrations too.
+  // Zephyr 1.11.1 resolves the first lazy remote. Apply the same manifest to later registrations.
   registerPlugins([
     {
       name: "vite-plus-zephyr-entries",

@@ -2,9 +2,6 @@ packages:
   - apps/*
   - packages/*
 
-overrides:
-  vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
-
 trustPolicy: no-downgrade
 trustPolicyIgnoreAfter: 10080
 minimumReleaseAge: 1440

@@ -1,8 +1,12 @@
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import "@store/gear/store.css";
+import App from "./App";
 import { resolveEntries } from "./entries";
 
-async function start() {
-  const entries = await resolveEntries();
-  const { render } = await import("./bootstrap");
-  render(entries);
-}
-void start();
+const entries = await resolveEntries();
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <App entries={entries} />
+  </StrictMode>,
+);

@@ -1,5 +1,5 @@
 import { lazy, useEffect, useState } from "react";
-import { Button, Card, Dialog, SearchIcon } from "@store/gear/components";
+import { defaultKit, Dialog, SearchIcon } from "@store/gear/components";
 import { useCart } from "@store/gear/cart";
 import { useChannels } from "@store/gear/channels";
 import type { Kit, Product, Region, Version } from "@store/gear/contracts";
@@ -18,7 +18,6 @@ const Checkout = lazy(() => import("vite_plus_checkout/Checkout"));
 const Account = lazy(() => import("vite_plus_account/Account"));
 
 const modes = { v1: "v1.4", split: "Split", v2: "v2.0" };
-const fallback: Kit = { version: "v1", Button, Card };
 const recommended = [products[1], products[3], products[4], products[5]];
 
 function Logo() {
@@ -50,7 +49,7 @@ export default function App({ entries }: { entries: Entries }) {
   function kit(region?: Region) {
     const version =
       mode === "split" ? (region && channels[region] !== "Production" ? "v2" : "v1") : mode;
-    return kits?.[version] ?? fallback;
+    return kits?.[version] ?? defaultKit;
   }
   const host = kit().version;
   const catalog = kit("catalog"),

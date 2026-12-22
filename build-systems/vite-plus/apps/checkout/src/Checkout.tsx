@@ -4,9 +4,8 @@ import { Dialog } from "@store/gear/components";
 
 const money = (amount: number) => "$" + amount.toFixed(2);
 
-export default function Checkout({ lines, change, complete, ui }: CheckoutProps) {
+export default function Checkout({ lines, count, change, complete, ui }: CheckoutProps) {
   const [step, setStep] = useState<"cart" | "review" | "confirmed">("cart");
-  const count = lines.reduce((n, item) => n + item.quantity, 0);
   const subtotal = lines.reduce((n, item) => n + item.product.price * item.quantity, 0);
   const discount = subtotal * 0.2;
   const total = money(subtotal - discount);

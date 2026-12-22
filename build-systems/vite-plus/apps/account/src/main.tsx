@@ -2,7 +2,7 @@ import { renderRemote, ui } from "@store/gear/standalone";
 import { useChannels } from "@store/gear/channels";
 import Account from "./Account";
 
-export default function App() {
+function App() {
   const channels = useChannels();
   return (
     <section className="panel">

@@ -70,12 +70,19 @@ pnpm build
 
 The first command shows the task order without deploying.
 The [host build task](apps/host/vite.config.ts) depends on the five remote builds.
-Vite+ runs the independent builds concurrently and waits for all five before building the host.
+Vite+ runs up to two remote builds at a time. It waits for all five before building the host.
 The tasks run without caching so the Zephyr Vite plugin deploys each app.
 To deploy one remote independently, run a task such as `pnpm exec vp run vite_plus_product#build`.
 
 The host declares the five apps in `zephyr:dependencies`. Zephyr supplies their URLs in `zephyr-manifest.json`.
 During development, the host sets local entries for the current tab.
+
+## Dependency choices
+
+- Vite+ 1.11.1 supplies Vite through `@voidzero-dev/vite-plus-core@8.4.4001`. The direct `vite` alias lets the adapters share this engine. Without the alias, pnpm also installed Vite 8.4.5.
+- Zephyr 1.11.1 requires Rollup 4. pnpm installs its peer dependency automatically.
+- The host uses Module Federation runtime 2.9.7 to match the Vite adapter. Without the [registration hook](apps/host/src/entries.ts), only the first lazy remote used its Zephyr URL.
+- TypeScript 7.1.2 checks the workspace with Node.js 24 declarations. The lockfile uses React plugin 6.3.1 because 6.4.0 was under the 24-hour release threshold.
 
 ## Check the storefront
 
