@@ -84,12 +84,6 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
   shell: {
     uniqueText: ["Hello there", "Welcome shell"],
   },
-  remote1: {
-    uniqueText: ["Remote 1", "Module Federation"],
-  },
-  remote2: {
-    uniqueText: ["Remote 2", "Module Federation"],
-  },
   "angular-vite-host": {
     uniqueText: [
       "Angular + Vite",
@@ -192,9 +186,6 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
   "-react-vite-nx-source": {
     uniqueText: ["Welcome react-vite-nx", "Hello there"],
   },
-  "-mf-nx-rspack-host": {
-    uniqueText: ["Welcome host", "Remote1", "Remote2"],
-  },
   astro: {
     uniqueText: ["Astro", "Starter", "Zephyr Cloud"],
   },
@@ -257,14 +248,29 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
   "vite-solid": {
     uniqueText: ["Solid", "Starter", "Zephyr Cloud"],
   },
-  "turbo-host": {
-    uniqueText: ["Zephyr Cloud Starter", "Footer", "Documentation"],
+  "nx-store-host": {
+    uniqueText: ["Nx projects", "Edge Hoodie", "Your Cart", "Release channels"],
+    required: true,
   },
-  "turbo-home": {
-    uniqueText: ["Zephyr Cloud Starter", "Footer", "Documentation"],
+  "nx-catalog": {
+    uniqueText: ["Catalog · Nx", "Edge Hoodie", "BYOC Travel Pack"],
+    required: true,
   },
-  "turbo-settings": {
-    uniqueText: ["Zephyr Cloud Starter", "Footer", "Documentation"],
+  "nx-checkout": {
+    uniqueText: ["Checkout · Nx", "Your Cart", "ZEPHYR20"],
+    required: true,
+  },
+  "turbo-store-host": {
+    uniqueText: ["Turborepo projects", "Edge Hoodie", "Your Cart", "Release channels"],
+    required: true,
+  },
+  "turbo-catalog": {
+    uniqueText: ["Catalog · Turborepo", "Edge Hoodie", "BYOC Travel Pack"],
+    required: true,
+  },
+  "turbo-checkout": {
+    uniqueText: ["Checkout · Turborepo", "Your Cart", "ZEPHYR20"],
+    required: true,
   },
   "tsdown-react-components": {
     uniqueText: ["tsdown", "Starter", "Zephyr Cloud"],

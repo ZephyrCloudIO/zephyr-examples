@@ -1,51 +1,26 @@
 {
   "$schema": "https://turbo.build/schema.json",
-  "ui": "tui",
+  "ui": "stream",
   "tasks": {
     "build": {
-      "dependsOn": [],
-      "inputs": [
-        "$TURBO_DEFAULT$",
-        ".env*"
-      ],
-      "outputs": [
-        "dist/**"
-      ],
-      "env": [
-        "ZE_API",
-        "ZE_API_GATE",
-        "DEBUG",
-        "ZE_CI_TOKEN"
-      ]
+      "cache": false,
+      "outputs": ["dist/**"],
+      "passThroughEnv": ["ZE_*", "GITHUB_*", "CI"]
     },
-    "deploy": {
-      "dependsOn": [
-        "build"
-      ],
-      "inputs": [
-        "$TURBO_DEFAULT$",
-        ".env*"
-      ],
-      "env": [
-        "ZE_API",
-        "ZE_API_GATE",
-        "DEBUG",
-        "ZE_CI_TOKEN"
-      ]
-    },
-    "lint": {
-      "dependsOn": [
-        "^lint"
-      ]
+    "turbo_store_host#build": {
+      "dependsOn": ["turbo_catalog#build", "turbo_checkout#build"],
+      "cache": false,
+      "outputs": ["dist/**"],
+      "passThroughEnv": ["ZE_*", "GITHUB_*", "CI"]
     },
     "check-types": {
-      "dependsOn": [
-        "^check-types"
-      ]
+      "dependsOn": ["^check-types"]
     },
     "dev": {
       "cache": false,
-      "persistent": true
+      "persistent": true,
+      "passThroughEnv": ["ZE_*"]
     }
-  }
+  },
+  "globalPassThroughEnv": ["STORE_URL"]
 }

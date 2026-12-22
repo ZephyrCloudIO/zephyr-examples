@@ -2,26 +2,23 @@
   "name": "ze-starter-turbo",
   "private": true,
   "scripts": {
-    "build": "pnpm --filter turbo_host run build && pnpm --filter turbo_home run build && pnpm --filter turbo_settings run build && pnpm --filter turbo_host run build",
-    "check": "biome check --write",
+    "build": "turbo run build",
+    "check": "biome check",
     "dev": "turbo dev",
     "format": "biome format --write",
-    "lint": "turbo lint"
+    "lint": "biome lint",
+    "test": "playwright test",
+    "typecheck": "turbo run check-types"
   },
   "packageManager": "pnpm@10.33.0",
   "dependencies": {
-    "@repo/tailwind-config": "workspace:^",
     "@repo/typescript-config": "workspace:^",
-    "@repo/ui": "workspace:^",
-    "autoprefixer": "^10.4.21",
-    "lucide-react": "^0.552.0",
-    "postcss-loader": "^8.2.0",
-    "postcss": "^8.5.6",
     "react-dom": "^19.2.0",
-    "react-router": "^7.9.5",
+    "react-router": "^7.18.2",
     "react": "^19.2.0",
-    "tailwindcss": "^3.4.17",
-    "zephyr-rspack-plugin": "latest"
+    "zephyr-rspack-plugin": "1.11.0",
+    "@fontsource-variable/inter": "^5.2.0",
+    "@fontsource/roboto-condensed": "^5.2.0"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.3.3",
@@ -33,7 +30,9 @@
     "cross-env": "^10.1.0",
     "react-refresh": "^0.18.0",
     "ts-node": "^10.9.2",
-    "turbo": "^2.6.0",
-    "typescript": "^5.9.3"
+    "turbo": "2.11.17",
+    "typescript": "^5.9.3",
+    "@playwright/test": "1.61.1",
+    "@types/node": "^24.0.0"
   }
 }

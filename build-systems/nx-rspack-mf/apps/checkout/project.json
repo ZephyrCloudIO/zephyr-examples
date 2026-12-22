@@ -1,0 +1,68 @@
+{
+  "name": "nx_checkout",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/checkout/src",
+  "projectType": "application",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/rspack:rspack",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "defaultConfiguration": "production",
+      "options": {
+        "target": "web",
+        "outputPath": "dist/apps/checkout",
+        "main": "apps/checkout/src/main.ts",
+        "tsConfig": "apps/checkout/tsconfig.app.json",
+        "rspackConfig": "apps/checkout/rspack.config.ts",
+        "index": "apps/checkout/src/index.html"
+      },
+      "configurations": {
+        "development": {
+          "mode": "development"
+        },
+        "production": {
+          "mode": "production",
+          "optimization": true,
+          "sourceMap": false,
+          "rspackConfig": "apps/checkout/rspack.config.prod.ts"
+        }
+      }
+    },
+    "serve": {
+      "executor": "@nx/rspack:module-federation-dev-server",
+      "options": {
+        "buildTarget": "nx_checkout:build:development",
+        "port": 6652
+      },
+      "configurations": {
+        "development": {},
+        "production": {
+          "buildTarget": "nx_checkout:build:production"
+        }
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    },
+    "serve-static": {
+      "executor": "@nx/web:file-server",
+      "defaultConfiguration": "production",
+      "options": {
+        "buildTarget": "nx_checkout:build",
+        "watch": false,
+        "port": 6652
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "nx_checkout:build:development"
+        },
+        "production": {
+          "buildTarget": "nx_checkout:build:production"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@store/ui",
+  "version": "1.0.0",
+  "private": true,
+  "exports": {
+    "./components": "./components.tsx",
+    "./cart": "./cart.ts",
+    "./contracts": "./contracts.ts",
+    "./products": "./products.ts",
+    "./store.css": "./store.css",
+    "./zephyr.svg": "./zephyr.svg"
+  }
+}

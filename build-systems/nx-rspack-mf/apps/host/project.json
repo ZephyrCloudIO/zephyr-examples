@@ -1,14 +1,19 @@
 {
-  "name": "host",
+  "name": "nx_store_host",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "apps/host/src",
   "projectType": "application",
   "tags": [],
-  "implicitDependencies": ["remote1", "remote2"],
+  "implicitDependencies": [
+    "nx_catalog",
+    "nx_checkout"
+  ],
   "targets": {
     "build": {
       "executor": "@nx/rspack:rspack",
-      "outputs": ["{options.outputPath}"],
+      "outputs": [
+        "{options.outputPath}"
+      ],
       "defaultConfiguration": "production",
       "options": {
         "target": "web",
@@ -16,7 +21,7 @@
         "main": "apps/host/src/main.ts",
         "tsConfig": "apps/host/tsconfig.app.json",
         "rspackConfig": "apps/host/rspack.config.ts",
-        "assets": ["apps/host/src/favicon.ico", "apps/host/src/assets"]
+        "index": "apps/host/src/index.html"
       },
       "configurations": {
         "development": {
@@ -33,13 +38,13 @@
     "serve": {
       "executor": "@nx/rspack:module-federation-dev-server",
       "options": {
-        "buildTarget": "host:build:development",
-        "port": 4200
+        "buildTarget": "nx_store_host:build:development",
+        "port": 6650
       },
       "configurations": {
         "development": {},
         "production": {
-          "buildTarget": "host:build:production"
+          "buildTarget": "nx_store_host:build:production"
         }
       }
     },
@@ -50,16 +55,16 @@
       "executor": "@nx/web:file-server",
       "defaultConfiguration": "production",
       "options": {
-        "buildTarget": "host:build",
+        "buildTarget": "nx_store_host:build",
         "watch": false,
-        "port": 4200
+        "port": 6650
       },
       "configurations": {
         "development": {
-          "buildTarget": "host:build:development"
+          "buildTarget": "nx_store_host:build:development"
         },
         "production": {
-          "buildTarget": "host:build:production"
+          "buildTarget": "nx_store_host:build:production"
         }
       }
     }

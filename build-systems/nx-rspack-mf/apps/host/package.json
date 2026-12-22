@@ -1,9 +1,12 @@
 {
-  "name": "@mf-nx-rspack/host",
+  "name": "nx_store_host",
   "version": "0.0.1",
   "private": true,
   "zephyr:dependencies": {
-    "remote1": "workspace:*",
-    "remote2": "workspace:*"
+    "nx_catalog": "workspace:*",
+    "nx_checkout": "workspace:*"
+  },
+  "dependencies": {
+    "@store/ui": "workspace:*"
   }
 }

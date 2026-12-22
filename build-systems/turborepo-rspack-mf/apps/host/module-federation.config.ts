@@ -1,30 +1,20 @@
-import type { ModuleFederationPluginOptions } from "@rspack/core";
+import type { ModuleFederationPluginOptions } from '@rspack/core';
 
 export const mfConfig: ModuleFederationPluginOptions = {
-  name: "turbo_host",
-  filename: "remoteEntry.js",
+  name: 'turbo_store_host',
   remotes: {
-    turbo_home: "turbo_home@http://localhost:3001/remoteEntry.js",
-    turbo_settings: "turbo_settings@http://localhost:3002/remoteEntry.js"
+    turbo_catalog: 'turbo_catalog@http://localhost:6656/remoteEntry.js',
+    turbo_checkout: 'turbo_checkout@http://localhost:6657/remoteEntry.js',
   },
-  exposes: {
-    "./RemoteEntry": "./src/App.tsx"
-  },
+  filename: 'remoteEntry.js',
   shared: {
     react: {
       singleton: true,
-      eager: true,
-      requiredVersion: "^19.2.0"
+      requiredVersion: '^19.2.0',
     },
-    "react-dom": {
+    'react-dom': {
       singleton: true,
-      eager: true,
-      requiredVersion: "^19.2.0"
+      requiredVersion: '^19.2.0',
     },
-    "react-router": {
-      singleton: true,
-      eager: true,
-      requiredVersion: "^7.9.5"
-    }
-  }
+  },
 };
