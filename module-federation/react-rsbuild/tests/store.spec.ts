@@ -162,8 +162,13 @@ test('keeps built-in cards and loads v2.0 if the initial provider fails', async 
 
 for (const name of ['catalog', 'product', 'checkout', 'account'] as const) {
   test(name + ' failure leaves the other regions usable', async ({ page }) => {
-    await page.route(entries[`rsbuild_${name}`] + '*', route => route.abort());
-    await page.goto('/');
+    const entry = entries[`rsbuild_${name}`];
+    await page.route(entry + '*', route => route.abort());
+    // The deployment can still be loading its manifest when the host renders.
+    await Promise.all([
+      page.waitForEvent('requestfailed', request => request.url().startsWith(entry)),
+      page.goto('/'),
+    ]);
     await expect(page.getByRole('alert').first()).toContainText(name + ' remote is unavailable');
     if (name !== 'catalog') {
       await page.getByRole('button', { name: 'Accessories' }).click();

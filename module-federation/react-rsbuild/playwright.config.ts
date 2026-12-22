@@ -5,8 +5,8 @@ const baseURL = process.env.STORE_URL ?? 'http://localhost:7200';
 export default defineConfig({
   testDir: './tests',
   use: { baseURL, browserName: 'chromium' },
-  expect: { timeout: 12000 },
-  timeout: 60000,
+  expect: { timeout: process.env.STORE_URL ? 45000 : 12000 },
+  timeout: process.env.STORE_URL ? 120000 : 60000,
   webServer: process.env.STORE_URL
     ? undefined
     : {
