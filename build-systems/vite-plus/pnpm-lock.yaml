@@ -45,6 +45,18 @@ importers:
         specifier: 1.11.1
         version: 1.11.1(@types/node@24.19.5)(@vitest/ui@5.1.2(vitest@5.1.2))(jiti@2.7.0)(playwright@1.66.1)(typescript@6.0.3)
 
+  apps/account:
+    dependencies:
+      '@store/gear':
+        specifier: workspace:*
+        version: link:../../packages/gear
+      react:
+        specifier: ^19.2.0
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.2.0
+        version: 19.3.1(react@19.3.1)
+
   apps/catalog:
     dependencies:
       '@store/gear':
@@ -57,7 +69,46 @@ importers:
         specifier: ^19.2.0
         version: 19.3.1(react@19.3.1)
 
+  apps/checkout:
+    dependencies:
+      '@store/gear':
+        specifier: workspace:*
+        version: link:../../packages/gear
+      react:
+        specifier: ^19.2.0
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.2.0
+        version: 19.3.1(react@19.3.1)
+
+  apps/design:
+    dependencies:
+      '@store/gear':
+        specifier: workspace:*
+        version: link:../../packages/gear
+      react:
+        specifier: ^19.2.0
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.2.0
+        version: 19.3.1(react@19.3.1)
+
   apps/host:
+    dependencies:
+      '@module-federation/runtime':
+        specifier: 2.9.7
+        version: 2.9.7
+      '@store/gear':
+        specifier: workspace:*
+        version: link:../../packages/gear
+      react:
+        specifier: ^19.2.0
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.2.0
+        version: 19.3.1(react@19.3.1)
+
+  apps/product:
     dependencies:
       '@store/gear':
         specifier: workspace:*
@@ -80,6 +131,9 @@ importers:
       react:
         specifier: ^19.0.0
         version: 19.3.1
+      react-dom:
+        specifier: ^19.0.0
+        version: 19.3.1(react@19.3.1)
 
 packages:
 

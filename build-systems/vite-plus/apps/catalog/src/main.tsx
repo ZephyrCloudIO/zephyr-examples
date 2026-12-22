@@ -1,10 +1,18 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import "@store/gear/store.css";
-import App from "./App";
+import { useState } from "react";
+import { products } from "@store/gear/products";
+import { renderRemote, ui } from "@store/gear/standalone";
+import Catalog from "./Catalog";
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+function App() {
+  const [category, setCategory] = useState("");
+  return (
+    <Catalog
+      products={products}
+      ui={ui}
+      category={category}
+      setCategory={setCategory}
+      open={(product) => window.location.assign(product.image.src)}
+    />
+  );
+}
+renderRemote("Catalog · Vite+", <App />);

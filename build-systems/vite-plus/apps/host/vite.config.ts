@@ -1,14 +1,25 @@
 import { defineConfig } from "vite-plus";
-import { localEntry } from "./src/catalog-entry";
 import react from "@vitejs/plugin-react";
 import { withZephyr } from "vite-plugin-zephyr";
+import { host, localEntry, remotes, shared } from "../../federation";
+
+const entries = Object.entries(remotes).map(([region, { name, port }]) => [
+  name,
+  {
+    name,
+    type: "module",
+    // Zephyr supplies the production URL. Never fall back to a local server.
+    entry:
+      process.env.NODE_ENV === "production" ? "/" + region + "/remoteEntry.js" : localEntry(port),
+  },
+]);
 
 export default defineConfig({
   run: {
     tasks: {
       build: {
         command: "vp build",
-        dependsOn: ["vite_plus_catalog#build"],
+        dependsOn: Object.values(remotes).map(({ name }) => name + "#build"),
         cache: false,
       },
     },
@@ -17,21 +28,14 @@ export default defineConfig({
     react(),
     withZephyr({
       mfConfig: {
-        name: "vite-plus-host",
+        name: host.name,
         filename: "remoteEntry.js",
         dts: false,
         shareStrategy: "loaded-first",
-        remotes: {
-          vite_plus_catalog: {
-            name: "vite_plus_catalog",
-            type: "module",
-            // Zephyr resolves the entry at runtime. Never fall back to a dev server in production.
-            entry: process.env.NODE_ENV === "production" ? "/catalog/remoteEntry.js" : localEntry,
-          },
-        },
-        shared: { react: { singleton: true }, "react-dom": { singleton: true } },
+        remotes: Object.fromEntries(entries),
+        shared,
       },
     }),
   ],
-  server: { host: "127.0.0.1", port: 6771, strictPort: true },
+  server: { host: "127.0.0.1", port: host.port, strictPort: true },
 });

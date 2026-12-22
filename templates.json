@@ -391,7 +391,7 @@
   {
     "name": "Vite+ and Module Federation",
     "slug": "build-systems/vite-plus",
-    "description": "Build a React storefront with Vite+ and deploy its catalog before the host with Zephyr Cloud.",
+    "description": "Use Vite+ to build and deploy five independent React remotes before their storefront host with Zephyr Cloud.",
     "framework": "react",
     "bundler": "vite",
     "features": [

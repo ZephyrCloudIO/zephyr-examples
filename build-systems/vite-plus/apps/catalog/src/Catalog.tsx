@@ -1,43 +1,8 @@
 import { useState } from "react";
-import { Dialog, products, type CatalogProps, type Product } from "@store/gear";
-import ProductDetail from "./ProductDetail";
+import { SearchIcon } from "@store/gear/components";
+import type { CatalogProps } from "@store/gear/contracts";
 
-function SearchIcon() {
-  return (
-    <svg className="i" viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="11" cy="11" r="7" />
-      <path d="m20 20-4-4" />
-    </svg>
-  );
-}
-
-function Card({ product, open }: { product: Product; open: (product: Product) => void }) {
-  const photo = product.image;
-  return (
-    <article className="card">
-      <img src={photo.src} alt={photo.alt} style={{ objectPosition: photo.objectPosition }} />
-      <span className="sku">{product.sku}</span>
-      <div>
-        <h3>
-          <button onClick={() => open(product)}>{product.name}</button>
-        </h3>
-        <b>${product.price}</b>
-        <span>{product.category}</span>
-        <span
-          className={
-            product.badge === "Low Stock" ? "low" : product.badge === "Edge Exclusive" ? "hot" : ""
-          }
-        >
-          {product.badge}
-        </span>
-      </div>
-    </article>
-  );
-}
-
-export default function Catalog({ add }: CatalogProps) {
-  const [selected, setSelected] = useState<Product>();
-  const [category, setCategory] = useState("");
+export default function Catalog({ products, open, ui, category, setCategory }: CatalogProps) {
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState(0);
   const visible = products.filter(
@@ -79,7 +44,7 @@ export default function Catalog({ add }: CatalogProps) {
       {visible.length ? (
         <div className="grid">
           {visible.map((product) => (
-            <Card key={product.sku} product={product} open={setSelected} />
+            <ui.Card key={product.sku} product={product} photo={product.image} open={open} />
           ))}
         </div>
       ) : (
@@ -94,17 +59,6 @@ export default function Catalog({ add }: CatalogProps) {
             Reset Filters
           </button>
         </div>
-      )}
-      {selected && (
-        <Dialog title={selected.name} close={() => setSelected(undefined)}>
-          <ProductDetail
-            product={selected}
-            add={(item, option) => {
-              add(item, option);
-              setSelected(undefined);
-            }}
-          />
-        </Dialog>
       )}
     </>
   );

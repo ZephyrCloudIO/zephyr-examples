@@ -24,12 +24,7 @@ export function useCart() {
     lines,
     change,
     count: lines.reduce((total, line) => total + line.quantity, 0),
-    add(product: Product, option: string) {
-      change({ product, option, quantity: 1 }, 1);
-      requestAnimationFrame(() =>
-        document.getElementById("cart")?.scrollIntoView({ block: "nearest" }),
-      );
-    },
+    add: (product: Product, option: string) => change({ product, option, quantity: 1 }, 1),
     complete: () => setLines([]),
   };
 }

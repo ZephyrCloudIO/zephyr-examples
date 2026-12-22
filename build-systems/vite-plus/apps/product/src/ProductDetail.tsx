@@ -1,7 +1,7 @@
 import { useState } from "react";
-import type { CatalogProps, Product } from "@store/gear";
+import type { DetailProps } from "@store/gear/contracts";
 
-export default function ProductDetail({ product, add }: CatalogProps & { product: Product }) {
+export default function ProductDetail({ product, add, ui }: DetailProps) {
   const photos = [...product.looks, product.image];
   const [view, setView] = useState(0);
   const [option, setOption] = useState(product.options.includes("M") ? "M" : product.options[0]);
@@ -31,9 +31,9 @@ export default function ProductDetail({ product, add }: CatalogProps & { product
           </button>
         ))}
       </div>
-      <button className="btn main" onClick={() => add(product, option)}>
+      <ui.Button className="main" onClick={() => add(product, option)}>
         Add to cart · ${product.price}
-      </button>
+      </ui.Button>
     </div>
   );
 }

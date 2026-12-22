@@ -172,11 +172,27 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
 
   // Vite+ workspace
   "vite-plus-host": {
-    uniqueText: ["Zephyr Store", "Explore Vite+", "Sub-ms Mechanical Keyboard", "Your Cart"],
+    uniqueText: ["Zephyr Store", "Sub-ms Mechanical Keyboard", "Frequently Federated Together", "Your Cart", "Release channels"],
     required: true,
   },
   "vite-plus-catalog": {
-    uniqueText: ["Catalog · Vite+", "Federation Field Jacket", "Your Cart"],
+    uniqueText: ["Catalog · Vite+", "Federation Field Jacket"],
+    required: true,
+  },
+  "vite-plus-product": {
+    uniqueText: ["Product · Vite+", "Edge Hoodie", "Add to cart"],
+    required: true,
+  },
+  "vite-plus-checkout": {
+    uniqueText: ["Checkout · Vite+", "Your Cart", "ZEPHYR20"],
+    required: true,
+  },
+  "vite-plus-account": {
+    uniqueText: ["Account · Vite+", "Ada Park", "Release channels"],
+    required: true,
+  },
+  "vite-plus-design": {
+    uniqueText: ["Design system · Vite+", "Obsidian Emerald", "Aurora Precision"],
     required: true,
   },
 

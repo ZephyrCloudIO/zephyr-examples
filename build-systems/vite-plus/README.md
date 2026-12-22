@@ -1,22 +1,16 @@
 ---
 name: Vite+ and Module Federation
 slug: build-systems/vite-plus
-description: Build a React storefront with Vite+ and deploy its catalog before the host with Zephyr Cloud.
+description: Use Vite+ to build and deploy five independent React remotes before their storefront host with Zephyr Cloud.
 framework: react
 bundler: vite
 features: [module-federation, monorepo, typescript]
 complexity: advanced
 ---
 
-# Vite+ and Module Federation
+# NEVER LOCALHOST · Vite+ and Module Federation
 
-> Build a React storefront with Vite+ and deploy its catalog before the host with Zephyr Cloud.
-
-## Tech Stack
-
-- Vite+ runs workspace tasks and builds both React apps with Vite.
-- pnpm links the shared TypeScript package.
-- The Zephyr Vite plugin configures Module Federation and deploys each app.
+> Use Vite+ to build and deploy five independent React remotes before their storefront host with Zephyr Cloud.
 
 ## Quick Start
 
@@ -29,23 +23,45 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open the [store](http://127.0.0.1:6771) or the [standalone catalog](http://127.0.0.1:6772).
-Select **Explore Vite+** in the store. Select **Show boundaries** to see which package supplies each section.
+Sign in to Zephyr if the plugin prompts you. Wait for all six Vite servers to start.
+Open [Zephyr Store](http://127.0.0.1:7440).
 
 ## What's Inside
 
-| Workspace path  | Responsibility                                                                                      |
-| --------------- | --------------------------------------------------------------------------------------------------- |
-| `apps/host`     | Loads the catalog at runtime and keeps the cart state.                                              |
-| `apps/catalog`  | Exposes `./Catalog` with search, filters and product details. Its standalone page has its own cart. |
-| `packages/gear` | Supplies the product data, photos, styles and checkout that both apps import at build time.         |
+Vite+ runs the apps in parallel during development. Each app has its own Vite configuration, package name and Zephyr deployment.
 
-Choose a product and an option. Add it to the cart and change the quantity.
-Checkout applies the demo discount and clears the cart when you confirm. It takes no payment.
+| App             | Local port | Responsibility                                                |
+| --------------- | ---------- | ------------------------------------------------------------- |
+| `apps/host`     | 7440       | Navigation, layout, inspector, cart state and release choices |
+| `apps/catalog`  | 7441       | Hero, product grid, search, filters, sorting and campaign     |
+| `apps/product`  | 7442       | Product details, images, options and recommendations          |
+| `apps/checkout` | 7443       | Quantities, discount, totals and demo checkout                |
+| `apps/account`  | 7444       | Profile and release channels                                  |
+| `apps/design`   | 7445       | Versioned buttons, cards and the v2.0 design tokens           |
 
-## Deploy
+The apps import TypeScript contracts, photos, product data and fallback styles from the local `@store/gear` package at build time.
+The host loads the five remotes at runtime. Each remote also has a standalone page.
+The [federation definitions](federation.ts) supply the module names and ports to the build, inspector and tests.
 
-Use a Git repository with a remote and a commit. Sign in to Zephyr when the plugin prompts you.
+## Try the inspector
+
+1. Select **See How Remotes Compose**. The inspector shows the region, bundler and design system version.
+2. Select **Inspect Config** to see the host URL, module names and remote entries.
+3. Select **Manage channels** under Account. Change the catalog from Production to Canary.
+4. Switch between **v1.4**, **Split** and **v2.0**. The host keeps the cart and release choices.
+5. Open **Edge Hoodie**. Choose a size and add it to the cart.
+6. Change the quantity and complete checkout. The demo applies a 20% discount and clears the cart without taking payment.
+
+The store starts on v1.4. In Split mode, Production uses v1.4. Canary and Preview use v2.0.
+Catalog and checkout start on Production. Product starts on Canary. Account starts on Preview.
+These choices affect only the current page. Both versions come from one design system remote.
+
+To check isolation, stop one remote and reload the host. The other regions stay available.
+If the design system fails, the host uses the built-in v1.4 components.
+
+## Build and deploy
+
+Use a Git repository with a remote and a commit. Run the following commands from the workspace root.
 
 ```sh
 pnpm exec vp run --dry-run vite-plus-host#build
@@ -53,27 +69,31 @@ pnpm build
 ```
 
 The first command shows the task order without deploying.
-The [host configuration](apps/host/vite.config.ts) makes the host build depend on `vite_plus_catalog#build`.
-Both build tasks run without caching so each build deploys both apps.
-The host declares the catalog in `zephyr:dependencies`. Zephyr supplies its URL in `zephyr-manifest.json`.
-During development, the host uses a tab-specific override to load the local catalog.
+The [host build task](apps/host/vite.config.ts) depends on the five remote builds.
+Vite+ runs the independent builds concurrently and waits for all five before building the host.
+The tasks run without caching so the Zephyr Vite plugin deploys each app.
+To deploy one remote independently, run a task such as `pnpm exec vp run vite_plus_product#build`.
 
-## Check the store
+The host declares the five apps in `zephyr:dependencies`. Zephyr supplies their URLs in `zephyr-manifest.json`.
+During development, the host sets local entries for the current tab.
+
+## Check the storefront
 
 ```sh
+pnpm exec vp check
 pnpm typecheck
-pnpm exec playwright install chromium
+pnpm exec playwright install chromium --only-shell
 pnpm test
 ```
 
-Playwright starts the local apps if necessary. To test a deployment, supply both URLs from the build output.
+Playwright starts the local apps if necessary. To check a deployment, supply the host URL from the build output.
 
 ```sh
-STORE_URL="<host URL>" CATALOG_URL="<catalog URL>" pnpm test
+STORE_URL="<host URL>" pnpm test
 ```
 
-The tests check desktop and mobile shopping flows, image loading, page width and the catalog entry URL.
-They also check for requests to local servers on deployed pages.
+Chromium checks the host, all five standalone pages, version changes, checkout, responsive layout and remote failures.
+Deployment tests read the remote URLs from the host manifest and check for requests to local servers.
 
 ## Learn More
 

@@ -1,38 +1,25 @@
-import { Component, lazy, Suspense, useState, type ReactNode } from "react";
-import { campaign, Checkout, Dialog, products, useCart } from "@store/gear";
+import { lazy, useEffect, useState } from "react";
+import { Button, Card, Dialog, SearchIcon } from "@store/gear/components";
+import { useCart } from "@store/gear/cart";
+import { useChannels } from "@store/gear/channels";
+import type { Kit, Product, Region, Version } from "@store/gear/contracts";
+import { products, campaign } from "@store/gear/products";
 import logo from "@store/gear/zephyr.svg";
-import Hero from "./Hero";
-import { localEntry } from "./catalog-entry";
+import { Config } from "./Config";
+import type { Entries } from "./entries";
+import { Remote, Tag } from "./Remote";
 
-const Catalog = lazy(async () => {
-  // Keep the dev server on this workspace's catalog after the first deployment.
-  if (import.meta.env.DEV) {
-    const response = await fetch("/zephyr-manifest.json");
-    if (response.ok) {
-      const manifest = await response.json();
-      const uid = manifest.dependencies?.vite_plus_catalog?.application_uid;
-      if (uid) sessionStorage.setItem(uid, localEntry);
-    }
-  }
-  return import("vite_plus_catalog/Catalog");
-});
+const Hero = lazy(() => import("vite_plus_catalog/Hero"));
+const Catalog = lazy(() => import("vite_plus_catalog/Catalog"));
+const Campaign = lazy(() => import("vite_plus_catalog/Campaign"));
+const ProductDetail = lazy(() => import("vite_plus_product/ProductDetail"));
+const Recommendations = lazy(() => import("vite_plus_product/Recommendations"));
+const Checkout = lazy(() => import("vite_plus_checkout/Checkout"));
+const Account = lazy(() => import("vite_plus_account/Account"));
 
-class CatalogBoundary extends Component<{ children: ReactNode }> {
-  state = { failed: false };
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-  render() {
-    if (this.state.failed) {
-      return (
-        <div className="none" role="alert">
-          The catalog is unavailable. <button onClick={() => location.reload()}>Reload page</button>
-        </div>
-      );
-    }
-    return this.props.children;
-  }
-}
+const modes = { v1: "v1.4", split: "Split", v2: "v2.0" };
+const fallback: Kit = { version: "v1", Button, Card };
+const recommended = [products[1], products[3], products[4], products[5]];
 
 function Logo() {
   return (
@@ -45,85 +32,192 @@ function Logo() {
   );
 }
 
-export default function App() {
-  const cart = useCart();
+export default function App({ entries }: { entries: Entries }) {
   const [inspect, setInspect] = useState(false);
-  const [explore, setExplore] = useState(false);
-  const portrait = products[2].looks[0];
+  const [config, setConfig] = useState(false);
+  const [mode, setMode] = useState<keyof typeof modes>("v1");
+  const [selected, setSelected] = useState<Product>();
+  const [category, setCategory] = useState("");
+  const [kits, setKits] = useState<Record<Version, Kit> | null>();
+  const cart = useCart();
+  const { channels, release } = useChannels();
+
+  useEffect(() => {
+    Promise.all([import("vite_plus_design/v1"), import("vite_plus_design/v2")])
+      .then(([v1, v2]) => setKits({ v1: v1.default, v2: v2.default }))
+      .catch(() => setKits(null));
+  }, []);
+  function kit(region?: Region) {
+    const version =
+      mode === "split" ? (region && channels[region] !== "Production" ? "v2" : "v1") : mode;
+    return kits?.[version] ?? fallback;
+  }
+  const host = kit().version;
+  const catalog = kit("catalog"),
+    product = kit("product"),
+    checkout = kit("checkout"),
+    account = kit("account");
+  function compose() {
+    setInspect(true);
+    setMode("split");
+  }
   return (
-    <div className="page" id="top" data-inspect={inspect || undefined}>
-      <header className="top">
-        <Logo />
-        <nav aria-label="Main">
-          <a href="#products">Shop</a>
-          <a href="#campaign">Lookbook</a>
-          <button className="switch" aria-pressed={inspect} onClick={() => setInspect(!inspect)}>
+    <div className="page" id="top" data-inspect={inspect ? "" : undefined} data-ds={host}>
+      <header className="remote flush" data-region="host">
+        <Tag name="host" version={host} />
+        <div className="top">
+          <Logo />
+          <nav aria-label="Main">
+            <a href="#products">Shop</a>
+            <a href="#campaign">Lookbook</a>
+            <a href="#account">Account</a>
+          </nav>
+          <button
+            className="pill find"
+            onClick={() => document.querySelector<HTMLInputElement>("#products input")?.focus()}
+          >
+            <SearchIcon />
+            Search gear
+          </button>
+          <a className="pill" href="#cart">
+            <svg className="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            Cart <span className="count">{cart.count}</span>
+          </a>
+          <button
+            className="pill switch"
+            aria-pressed={inspect}
+            onClick={() => setInspect(!inspect)}
+          >
             Boundaries <i />
           </button>
-        </nav>
-        <a className="pill" href="#cart">
-          <svg className="i" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0" />
-          </svg>
-          Cart <span className="count">{cart.count}</span>
-        </a>
+          <div className="pill ds" role="group" aria-label="Design system version">
+            DS
+            {(Object.keys(modes) as (keyof typeof modes)[]).map((value) => (
+              <button
+                key={value}
+                disabled={!kits}
+                data-set={value}
+                aria-pressed={mode === value}
+                onClick={() => setMode(value)}
+              >
+                {modes[value]}
+              </button>
+            ))}
+          </div>
+          <button className="pill" onClick={() => setConfig(true)}>
+            Inspect Config
+          </button>
+        </div>
+        <div className="inspectbar">
+          <b>Boundary Inspector on</b>
+          {["host", ...Object.keys(channels)].map((name) => (
+            <span key={name} data-region={name}>
+              {name}
+            </span>
+          ))}
+        </div>
+        {kits === null && (
+          <p className="none" role="alert">
+            Design system unavailable. Using built-in v1.4 styles.
+          </p>
+        )}
       </header>
-      <section className="hero" data-owner="apps/host">
-        <Hero inspect={() => setExplore(true)} />
-      </section>
+
+      <Remote name="catalog" className="hero flush" version={catalog.version}>
+        <Hero product={products[0]} compose={compose} ui={catalog} />
+      </Remote>
       <div className="body">
-        <main id="products" data-owner="apps/catalog · remote">
-          <CatalogBoundary>
-            <Suspense fallback={<p role="status">Loading catalog…</p>}>
-              <Catalog add={cart.add} />
-            </Suspense>
-          </CatalogBoundary>
+        <main className="main">
+          <Remote name="catalog" id="products" version={catalog.version}>
+            <Catalog
+              products={products}
+              open={setSelected}
+              category={category}
+              setCategory={setCategory}
+              ui={catalog}
+            />
+          </Remote>
+          <Remote name="product" className="recs" version={product.version}>
+            <Recommendations products={recommended} open={setSelected} ui={product} />
+          </Remote>
         </main>
-        <aside className="panel" id="cart" data-owner="packages/gear · shared">
-          <Checkout {...cart} />
+        <aside className="rail">
+          <Remote name="checkout" id="cart" className="panel" version={checkout.version}>
+            <Checkout {...cart} ui={checkout} />
+          </Remote>
+          <Remote name="account" id="account" className="panel" version={account.version}>
+            <Account
+              channels={channels}
+              ui={account}
+              release={(name, channel) => {
+                release(name, channel);
+                setMode("split");
+              }}
+            />
+          </Remote>
         </aside>
       </div>
-      <section id="campaign" className="campaign" data-owner="apps/host">
-        <img loading="lazy" src={campaign.src} alt={campaign.alt} />
-        <div>
-          <figure>
-            <img loading="lazy" src={portrait.src} alt={portrait.alt} />
-          </figure>
-          <h2 className="display">
-            Push to prod.
-            <br />
-            Pull up at six.
-          </h2>
-          <p>The court is cracked. The lights still work. Meet us there after the last deploy.</p>
+      <Remote name="catalog" id="campaign" className="campaign" version={catalog.version}>
+        <Campaign group={campaign} portrait={products[2].looks[0]} />
+      </Remote>
+      <footer className="remote flush" data-region="host">
+        <Tag name="host" version={host} />
+        <div className="cols">
+          <div>
+            <Logo />
+            <p>NEVER LOCALHOST · Drop 04</p>
+          </div>
+          <div>
+            <h3>Shop</h3>
+            {["Apparel", "Desk Hardware", "Accessories"].map((item) => (
+              <a href="#products" key={item} onClick={() => setCategory(item)}>
+                {item}
+              </a>
+            ))}
+          </div>
+          <div>
+            <h3>Collection</h3>
+            <a href="#campaign">Lookbook</a>
+            <a href="#cart">Your cart</a>
+            <a href="#account">Account</a>
+          </div>
+          <div>
+            <h3>Federation</h3>
+            <a href="#top" onClick={compose}>
+              Boundary inspector
+            </a>
+            <a href="#account">Release channels</a>
+            <a href="https://github.com/ZephyrCloudIO/zephyr-examples/tree/main/build-systems/vite-plus">
+              View source
+            </a>
+          </div>
         </div>
-      </section>
-      <footer>
-        <Logo />
-        <p>NEVER LOCALHOST · Drop 04</p>
-        <a href="#top">Back to top ↑</a>
       </footer>
-      {explore && (
-        <Dialog title="Vite+ workspace" close={() => setExplore(false)}>
+
+      {config && (
+        <Dialog title="Federation config" close={() => setConfig(false)}>
+          <Config entries={entries} />
           <p>
-            <b>apps/catalog</b> provides the product grid and detail view. Vite+ builds this remote
-            first.
+            Split uses v1.4 for Production and v2.0 for Canary and Preview. Manage these demo
+            channels under Account.
           </p>
-          <p>
-            <b>apps/host</b> loads the catalog from Zephyr and keeps the cart state.
-          </p>
-          <p>
-            Both apps import product data, styles and checkout from <b>packages/gear</b> at build
-            time.
-          </p>
-          <button
-            className="btn main"
-            onClick={() => {
-              setInspect(true);
-              setExplore(false);
-            }}
-          >
-            Show boundaries
-          </button>
+        </Dialog>
+      )}
+      {selected && (
+        <Dialog title={selected.name} close={() => setSelected(undefined)}>
+          <Remote name="product" version={product.version}>
+            <ProductDetail
+              product={selected}
+              ui={product}
+              add={(item, option) => {
+                cart.add(item, option);
+                setSelected(undefined);
+                document.getElementById("cart")?.scrollIntoView({ block: "nearest" });
+              }}
+            />
+          </Remote>
         </Dialog>
       )}
     </div>

@@ -6,18 +6,14 @@
       {
         "rule": "overused-font",
         "value": "inter",
-        "files": [
-          "packages/gear/src/store.css"
-        ],
+        "files": ["packages/gear/src/store.css"],
         "createdAt": "2026-12-22T15:02:52.049Z",
         "reason": "Agent review confirmed the Vite+ store uses the Inter body typography required by the NEVER LOCALHOST brief and PR #227."
       },
       {
         "rule": "overused-font",
         "value": "roboto",
-        "files": [
-          "packages/gear/src/store.css"
-        ],
+        "files": ["packages/gear/src/store.css"],
         "createdAt": "2026-12-22T15:02:52.066Z",
         "reason": "Agent review confirmed the Vite+ store uses the Roboto Condensed italic headings required by the NEVER LOCALHOST brief and PR #227."
       }

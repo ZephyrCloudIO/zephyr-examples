@@ -1,10 +1,10 @@
 import { useState } from "react";
-import type { useCart } from "./cart";
-import { Dialog } from "./Dialog";
+import type { CheckoutProps } from "@store/gear/contracts";
+import { Dialog } from "@store/gear/components";
 
 const money = (amount: number) => "$" + amount.toFixed(2);
 
-export default function Checkout({ lines, change, complete }: ReturnType<typeof useCart>) {
+export default function Checkout({ lines, change, complete, ui }: CheckoutProps) {
   const [step, setStep] = useState<"cart" | "review" | "confirmed">("cart");
   const count = lines.reduce((n, item) => n + item.quantity, 0);
   const subtotal = lines.reduce((n, item) => n + item.product.price * item.quantity, 0);
@@ -75,9 +75,10 @@ export default function Checkout({ lines, change, complete }: ReturnType<typeof 
               <b>{total}</b>
             </div>
           </div>
-          <button className="btn main" onClick={() => setStep("review")}>
+          <ui.Button className="main" onClick={() => setStep("review")}>
             Proceed to Checkout
-          </button>
+          </ui.Button>
+          <div className="sync">Cart state syncs across remotes</div>
         </>
       )}
       {step !== "cart" && (
@@ -98,15 +99,15 @@ export default function Checkout({ lines, change, complete }: ReturnType<typeof 
                 </div>
               ))}
               <p>Demo checkout includes free shipping and 20% off. No payment is required.</p>
-              <button
-                className="btn main"
+              <ui.Button
+                className="main"
                 onClick={() => {
                   complete();
                   setStep("confirmed");
                 }}
               >
                 Place demo order · {total}
-              </button>
+              </ui.Button>
             </>
           )}
         </Dialog>
