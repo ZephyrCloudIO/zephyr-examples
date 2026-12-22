@@ -17,7 +17,7 @@
     "@vitejs/plugin-react": "^6.3.1",
     "typescript": "^7.1.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001",
-    "vite-plugin-zephyr": "1.11.1",
+    "vite-plugin-zephyr": "latest",
     "vite-plus": "1.11.1"
   },
   "packageManager": "pnpm@10.33.0"

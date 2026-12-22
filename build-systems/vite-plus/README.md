@@ -12,9 +12,9 @@ complexity: advanced
 
 > Use Vite+ to build and deploy five independent React remotes before their storefront host with Zephyr Cloud.
 
-Open the [deployed storefront](https://zackary-chapple-34313-vite-plus-host-zephyr-examp-11f17ab35-ze.zephyrcloud.app/) or try a standalone remote.
+The channel controls simulate design changes in this tab. They do not change Zephyr tags, environments or deployments.
 
-[Catalog](https://zackary-chapple-34300-vite-plus-catalog-zephyr-ex-996156b09-ze.zephyrcloud.app/) · [Product](https://zackary-chapple-34301-vite-plus-product-zephyr-ex-9a9b43100-ze.zephyrcloud.app/) · [Checkout](https://zackary-chapple-34309-vite-plus-checkout-zephyr-e-e16b0644c-ze.zephyrcloud.app/) · [Account](https://zackary-chapple-34273-vite-plus-account-zephyr-ex-1386b1fce-ze.zephyrcloud.app/) · [Design system](https://zackary-chapple-34272-vite-plus-design-zephyr-exa-780c3deff-ze.zephyrcloud.app/)
+For a deployed store, use the host URL from `pnpm build`.
 
 ## Quick Start
 
