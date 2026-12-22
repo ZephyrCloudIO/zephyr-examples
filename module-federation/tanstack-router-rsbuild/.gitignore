@@ -17,3 +17,4 @@ dist/
 
 test-results/
 playwright-report/
+.impeccable/
