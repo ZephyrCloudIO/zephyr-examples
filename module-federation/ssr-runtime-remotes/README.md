@@ -14,16 +14,16 @@ The NEVER LOCALHOST store loads five independent Module Federation remotes from 
 Fastify chooses a product release for each visitor and renders the store on the server.
 React hydrates the page with the same five builds. The direct Zephyr URL runs the full store in the browser.
 
-[Open the store](https://zackary-chapple-34429-ssr-runtime-remotes-host-ze-d68816968-ze.zephyrcloud.app/) · [Preview the candidate](https://zackary-chapple-34429-ssr-runtime-remotes-host-ze-d68816968-ze.zephyrcloud.app/?preview=candidate#release)
-
 | Workspace | Bundler | Dev port | Responsibility |
 | --- | --- | --- | --- |
 | host | Vite | 7240 | Navigation, layout, footer, shared state, inspector and Fastify server |
-| [catalog](https://zackary-chapple-34312-ssr-runtime-remotes-catalog-045f2fa58-ze.zephyrcloud.app/) | Rsbuild | 7241 | Hero, search, filters, grid and campaign |
-| product ([stable](https://zackary-chapple-34338-ssr-runtime-remotes-product-2ed63fa0b-ze.zephyrcloud.app/), [candidate](https://zackary-chapple-34343-ssr-runtime-remotes-product-9fed75085-ze.zephyrcloud.app/)) | Rsbuild | 7242 | Product cards, details and recommendations |
-| [checkout](https://zackary-chapple-34322-ssr-runtime-remotes-checkou-7d2a530fb-ze.zephyrcloud.app/) | Rsbuild | 7243 | Quantities, discounts and demo checkout |
-| [account](https://zackary-chapple-34277-ssr-runtime-remotes-account-c07df6f86-ze.zephyrcloud.app/) | Rsbuild | 7244 | Profile and release channels |
-| [design-system](https://zackary-chapple-34330-ssr-runtime-remotes-design--6e932784b-ze.zephyrcloud.app/) | Rsbuild | 7245 | v1.4 and v2.0 buttons, cards and design tokens |
+| catalog | Rsbuild | 7241 | Hero, search, filters, grid and campaign |
+| product (stable, candidate) | Rsbuild | 7242 | Product cards, details and recommendations |
+| checkout | Rsbuild | 7243 | Quantities, discounts and demo checkout |
+| account | Rsbuild | 7244 | Profile and release channels |
+| design-system | Rsbuild | 7245 | v1.4 and v2.0 buttons, cards and design tokens |
+
+The channel controls simulate design changes in this tab. They do not change Zephyr tags, environments or deployments.
 
 ## Quick Start
 
@@ -36,7 +36,7 @@ pnpm install --frozen-lockfile
 pnpm build
 ```
 
-The build deploys the five remotes, including stable and candidate releases of the product remote.
+The build deploys the five remotes. It builds the same product source twice with different settings for stable and candidate.
 It then deploys the host and bundles Fastify for your Node.js server.
 
 For local development, run `pnpm dev` and open `http://localhost:7240` when all five remotes are ready.
@@ -147,7 +147,7 @@ Keep lazy imports out of server-rendered cards. A later import could use the nex
 ## Tests
 
 Run `pnpm typecheck` to check the host, remotes and tests without deploying.
-After `pnpm build`, run the browser tests.
+Run `pnpm build` first. The tests import `host/server/zephyr-deployment.json`, which the deployment hook generates.
 
 ```bash
 pnpm exec playwright install chromium
