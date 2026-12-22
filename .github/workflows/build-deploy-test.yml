@@ -125,6 +125,7 @@ jobs:
           standalone=(
             build-systems/nx-rspack-mf
             build-systems/turborepo-rspack-mf
+            build-systems/vite-plus
             module-federation/airbnb-clone
             module-federation/react-vite-rspack-webpack
             module-federation/ssr-runtime-remotes

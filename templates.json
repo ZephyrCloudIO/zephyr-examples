@@ -387,5 +387,19 @@
     ],
     "complexity": "advanced",
     "path": "build-systems/turborepo-rspack-mf"
+  },
+  {
+    "name": "Vite+ and Module Federation",
+    "slug": "build-systems/vite-plus",
+    "description": "Build a React storefront with Vite+ and deploy its catalog before the host with Zephyr Cloud.",
+    "framework": "react",
+    "bundler": "vite",
+    "features": [
+      "module-federation",
+      "monorepo",
+      "typescript"
+    ],
+    "complexity": "advanced",
+    "path": "build-systems/vite-plus"
   }
 ]

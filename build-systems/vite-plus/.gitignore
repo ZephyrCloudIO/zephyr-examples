@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env*
+.vite/
+.vite-plus/
+.__mf__temp/
+test-results/
+playwright-report/

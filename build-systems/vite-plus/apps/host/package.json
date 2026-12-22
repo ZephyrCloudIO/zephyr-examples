@@ -1,0 +1,17 @@
+{
+  "name": "vite-plus-host",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev"
+  },
+  "dependencies": {
+    "@store/gear": "workspace:*",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "zephyr:dependencies": {
+    "vite_plus_catalog": "workspace:*"
+  }
+}

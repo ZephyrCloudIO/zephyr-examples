@@ -1,0 +1,17 @@
+{
+  "name": "@store/gear",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./store.css": "./src/store.css",
+    "./zephyr.svg": "./src/zephyr.svg"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.0",
+    "@fontsource/roboto-condensed": "^5.2.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  }
+}

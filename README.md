@@ -71,6 +71,7 @@ Monorepo build system integrations.
 |---------|-----------|---------|------------|
 | [Nx + Rspack Module Federation](build-systems/nx-rspack-mf) | react | rspack | advanced |
 | [Turborepo + Rspack Module Federation](build-systems/turborepo-rspack-mf) | react | rspack | advanced |
+| [Vite+ and Module Federation](build-systems/vite-plus) | react | vite | advanced |
 
 ## Learn More
 
