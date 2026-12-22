@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "module-federation/tanstack-router-rsbuild/shared/store.css"
+        ],
+        "createdAt": "2026-12-22T15:02:34.994Z",
+        "reason": "Rollout brief: Match the Inter body text in the NEVER LOCALHOST reference from PR #227."
+      },
+      {
+        "rule": "overused-font",
+        "value": "roboto",
+        "files": [
+          "module-federation/tanstack-router-rsbuild/shared/store.css"
+        ],
+        "createdAt": "2026-12-22T15:02:35.016Z",
+        "reason": "Rollout brief: Match the Roboto Condensed display type in the NEVER LOCALHOST reference from PR #227."
+      }
+    ]
+  }
+}
