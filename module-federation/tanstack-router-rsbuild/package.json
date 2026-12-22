@@ -4,12 +4,34 @@
   "description": "TanStack Router + Module Federation example with Rsbuild and Zephyr",
   "private": true,
   "scripts": {
-    "build": "pnpm build-catalog && pnpm build-host",
-    "build-catalog": "pnpm --filter=tanstack-router-rsbuild-catalog build",
-    "build-host": "pnpm --filter=tanstack-router-rsbuild-host build",
-    "dev": "pnpm --filter=tanstack-router-rsbuild-catalog dev & pnpm --filter=tanstack-router-rsbuild-host dev"
+    "build": "pnpm typecheck && pnpm build-catalog && pnpm build-checkout && pnpm build-host",
+    "build-catalog": "pnpm --filter tanstack-router-rsbuild-catalog build",
+    "build-checkout": "pnpm --filter tanstack-router-rsbuild-checkout build",
+    "build-host": "pnpm --filter tanstack-router-rsbuild-host build",
+    "dev": "pnpm -r --parallel run dev",
+    "typecheck": "pnpm -r run typecheck && tsc -p tsconfig.tests.json",
+    "test": "playwright test"
   },
-  "keywords": ["tanstack-router", "rsbuild", "module-federation", "zephyr"],
+  "keywords": [
+    "tanstack-router",
+    "rsbuild",
+    "module-federation",
+    "zephyr"
+  ],
   "author": "",
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "@tanstack/react-router": "^1.170.41",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@fontsource-variable/inter": "^5.2.0",
+    "@fontsource/roboto-condensed": "^5.2.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "typescript": "^5.9.3"
+  }
 }

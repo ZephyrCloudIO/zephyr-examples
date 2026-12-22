@@ -9,7 +9,7 @@ export default defineConfig({
     assetPrefix: 'auto',
   },
   html: {
-    title: 'Catalog remote',
+    title: 'Catalog · Zephyr Store',
   },
   plugins: [
     pluginReact(),
@@ -30,7 +30,10 @@ export default defineConfig({
     }),
     withZephyr(),
   ],
+  dev: { lazyCompilation: false },
   server: {
-    port: 3001,
+    port: 6331,
+    strictPort: true,
+    cors: { origin: 'http://localhost:6330' },
   },
 });

@@ -5,15 +5,17 @@ import { withZephyr } from 'zephyr-rsbuild-plugin';
 
 export default defineConfig({
   html: {
-    title: 'TanStack Router + Rsbuild',
+    title: 'NEVER LOCALHOST · Zephyr Store',
   },
   plugins: [
     pluginReact(),
     pluginModuleFederation({
       name: 'tanstack_router_host',
+      shareStrategy: 'loaded-first',
       remotes: {
-        // Zephyr rewrites this to the deployed catalog version at build time
-        catalog: 'catalog@http://localhost:3001/mf-manifest.json',
+        // Only load the requested route's remote. Zephyr resolves both URLs at build time.
+        catalog: 'catalog@http://localhost:6331/mf-manifest.json',
+        checkout: 'checkout@http://localhost:6332/mf-manifest.json',
       },
       shared: {
         react: { singleton: true },
@@ -24,7 +26,9 @@ export default defineConfig({
     }),
     withZephyr(),
   ],
+  dev: { lazyCompilation: false },
   server: {
-    port: 3000,
+    port: 6330,
+    strictPort: true,
   },
 });

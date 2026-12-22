@@ -213,11 +213,15 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
     required: true,
   },
   "tanstack-router-rsbuild-host": {
-    uniqueText: ["TanStack Router + Rsbuild", "Zephyr Shop"],
+    uniqueText: ["TanStack Router + Rsbuild", "Zephyr Store", "Shop the Drop", "Edge Hoodie"],
     required: true,
   },
   "tanstack-router-rsbuild-catalog": {
-    uniqueText: ["Catalog remote", "Edge Hoodie"],
+    uniqueText: ["Catalog preview", "Edge Hoodie", "Federation Field Jacket"],
+    required: true,
+  },
+  "tanstack-router-rsbuild-checkout": {
+    uniqueText: ["Checkout · Rsbuild", "Your Cart", "Add Edge Hoodie"],
     required: true,
   },
   "ssr-runtime-remotes-host": {

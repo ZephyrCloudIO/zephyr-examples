@@ -8,57 +8,56 @@ features: [module-federation, typescript]
 complexity: intermediate
 ---
 
-# TanStack Router + Rsbuild Module Federation
+# NEVER LOCALHOST with TanStack Router and Rsbuild
 
-> Type-safe TanStack Router host lazy-loading federated route components with Rsbuild, deployed with Zephyr Cloud.
+This Zephyr Store example loads each remote when you open its route. The host owns navigation and the cart.
 
-## Tech Stack
+## Quick start
 
-- React 19
-- TanStack Router (code-based routes)
-- Rsbuild 2 / Rspack 2
-- Module Federation through `@module-federation/rsbuild-plugin`
-- Zephyr Cloud through `zephyr-rsbuild-plugin`
-- TypeScript
-
-## Quick Start
+Use Node.js 24 and pnpm 10.33.0. Run these commands in this directory. This example has its own workspace and lockfile.
 
 ```bash
-npx degit ZephyrCloudIO/zephyr-examples/module-federation/tanstack-router-rsbuild my-app
-cd my-app
-pnpm install
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-## What's Inside
+Open [the host](http://localhost:6330). Select **Boundaries** to see the current route and the module that renders it.
 
-- `host/` owns the TanStack Router route tree and registers it for end-to-end type safety
-- `catalog/` is a remote that exposes `ProductList` and `ProductDetail` as `catalog/ProductList` and `catalog/ProductDetail`
-- The host mounts the remote components with `lazyRouteComponent`, so the remote is only fetched when `/products` is first visited (or preloaded on link hover)
-- `/products/$productId` reads the typed param in the host and passes it to the remote as a prop, keeping the route contract on the host side
-- `@tanstack/react-router` is shared as a singleton, so `<Link>` inside the remote resolves against the host's router context. Without the singleton, the remote would get its own copy of the router and fail with a missing `RouterProvider`
-- The catalog also runs standalone with its own router (hash history), mirroring the same paths so its links work in both places
-- The host declares `zephyr:dependencies`, so Zephyr resolves `catalog` to the deployed remote at build time
+| Path | Module | What to try |
+| --- | --- | --- |
+| `/` | Host | Switch between the front and back views of the Edge Hoodie. |
+| `/products` | `catalog/ProductList` | Search by name or SKU. Filter by category and sort by price. |
+| `/products/edge-hoodie` | `catalog/ProductDetail` | Select a size. Add the hoodie to your cart. |
+| `/checkout` | `checkout/Checkout` | Change quantities. Review and confirm a demo order. No payment occurs. |
 
-This example has its own `pnpm-workspace.yaml` and lockfile because it uses Rsbuild 2 while other examples in this repo are still on Rsbuild 1.
+Use Back and Forward to revisit the filtered list and product. Reload checkout to verify that the cart survives a refresh in the same tab.
 
-Development ports:
+## How the routes work
 
-- Host: `http://localhost:3000`
-- Catalog remote: `http://localhost:3001`
-- Remote manifest: `http://localhost:3001/mf-manifest.json`
+- `host/src/router.tsx` uses `lazyRouteComponent` for the list and React `lazy` for components with props. The home page needs neither remote.
+- `shared/router.tsx` registers the route tree with TanStack Router. It validates search parameters and passes the typed `productId` to the detail component.
+- The host and catalog share one instance of TanStack Router. The catalog uses the active router for links, search parameters and history.
+- `shared/cart.ts` stores SKUs, options and quantities in session storage. Checkout receives cart lines and callbacks through typed props.
+- Unknown products show a link to the catalog. If a remote fails, **Try again** reloads the current URL.
 
-## Deploy
+The [catalog preview](http://localhost:6331/#/products) uses hash history and local components. The [checkout preview](http://localhost:6332) has a button to add a sample item. Each preview runs without the host.
+
+## Deploy and test
+
+Sign in to Zephyr Cloud. Keep the Zephyr plugin active in all three apps.
 
 ```bash
-pnpm build    # Builds and deploys to Zephyr Cloud
+pnpm build
 ```
 
-`pnpm build` builds the catalog first, then the host, so the host can resolve the freshly deployed remote.
+The build checks TypeScript and deploys the catalog and checkout before the host. For production builds, `host/zephyr.config.ts` maps both remotes to their Zephyr apps. The host manifest lists the resolved entries.
 
-## Learn More
+Install Chromium once. Run the tests locally or set `STORE_URL` to the deployed host URL.
 
-- [TanStack Router Documentation](https://tanstack.com/router)
-- [Rsbuild Documentation](https://rsbuild.rs)
-- [Module Federation Documentation](https://module-federation.io)
-- [Zephyr Cloud Docs](https://docs.zephyr-cloud.io)
+```bash
+pnpm exec playwright install chromium
+pnpm test
+STORE_URL=https://your-host.zephyrcloud.app pnpm test
+```
+
+The tests check desktop and mobile layouts, remote loading, deep links, browser history, cart updates, checkout and recovery after a remote failure.

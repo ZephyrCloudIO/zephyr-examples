@@ -11,5 +11,5 @@
     "resolveJsonModule": true,
     "moduleResolution": "bundler"
   },
-  "include": ["src"]
+  "include": ["src", "rsbuild.config.ts", "zephyr.config.ts", "../shared/assets.d.ts"]
 }
