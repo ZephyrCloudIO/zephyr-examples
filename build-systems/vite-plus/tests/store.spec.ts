@@ -3,6 +3,7 @@ import { host, remotes, localEntry } from "../federation";
 
 const entries: Record<string, string> = {};
 const deployed = Boolean(process.env.STORE_URL);
+const localHost = /^(localhost$|127\.|0\.0\.0\.0$|\[::1\]$)/i;
 
 test.beforeAll(async ({ request }) => {
   const dependencies = deployed
@@ -19,9 +20,7 @@ test.beforeAll(async ({ request }) => {
 test.beforeEach(async ({ page }) => {
   if (deployed) {
     page.on("request", (request) => {
-      expect
-        .soft(new URL(request.url()).hostname)
-        .not.toMatch(/^(localhost|127\.|0\.0\.0\.0|\[::1\])/);
+      expect.soft(new URL(request.url()).hostname).not.toMatch(localHost);
     });
   }
 });
@@ -103,7 +102,13 @@ test("loads the five federation entries and switches scoped components", async (
     await expect(dialog).toContainText(entries[name]);
     for (const id of modules) await expect(dialog).toContainText("./" + id);
   }
-  if (deployed) await expect(dialog).not.toContainText(/localhost|127\.0\.0\.1/i);
+  if (deployed) {
+    const links = await dialog
+      .getByRole("link")
+      .evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).hostname));
+    expect(links).toHaveLength(6);
+    for (const hostname of links) expect(hostname).not.toMatch(localHost);
+  }
   expect(await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
   await expect(page.locator(".count")).toHaveText("4");
   await expect(page.locator("#cart .total")).toContainText("$230.40");
