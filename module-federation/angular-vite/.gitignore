@@ -3,3 +3,4 @@ dist
 .env
 .zephyr
 test-results
+.impeccable/

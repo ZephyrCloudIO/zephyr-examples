@@ -13,7 +13,11 @@ complexity: intermediate
 NEVER LOCALHOST uses a native Angular host and five independently deployed remotes.
 Each remote also runs as a standalone Angular app.
 
+The channel controls simulate design changes in this tab. They do not change Zephyr tags, environments or deployments.
+
 ## Run the store
+
+Use the local links in this guide or the Zephyr URLs from your own `pnpm build` output.
 
 Use Node.js 24 and pnpm 10.33.0.
 
@@ -24,14 +28,14 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-| Development app | Zephyr | Responsibilities or exposed modules |
-| --- | --- | --- |
-| [`angular_rsbuild_host`](http://localhost:7360) | [Open host](https://zackary-chapple-34443-angular-rsbuild-host-zephyr-3e9054514-ze.zephyrcloud.app/) | Navigation, layout, footer, cart state and release settings |
-| [`angular_rsbuild_catalog`](http://localhost:7361) | [Open catalog](https://zackary-chapple-34420-angular-rsbuild-catalog-zep-37477b605-ze.zephyrcloud.app/) | `Hero`, `Catalog` and `Campaign` |
-| [`angular_rsbuild_product`](http://localhost:7362) | [Open product](https://zackary-chapple-34441-angular-rsbuild-product-zep-63f59d683-ze.zephyrcloud.app/) | `ProductDetail` and `Recommendations` |
-| [`angular_rsbuild_checkout`](http://localhost:7363) | [Open checkout](https://zackary-chapple-34428-angular-rsbuild-checkout-ze-a076ed2fe-ze.zephyrcloud.app/) | `Checkout` with cart quantities, discounts and demo orders |
-| [`angular_rsbuild_account`](http://localhost:7364) | [Open account](https://zackary-chapple-34417-angular-rsbuild-account-zep-a91fcba79-ze.zephyrcloud.app/) | `Account` with profile and release controls |
-| [`angular_rsbuild_design`](http://localhost:7365) | [Open design](https://zackary-chapple-34439-angular-rsbuild-design-zeph-0283ac43e-ze.zephyrcloud.app/) | `v1` and `v2` with buttons, product cards and CSS tokens |
+| Development app | Responsibilities or exposed modules |
+| --- | --- |
+| [`angular_rsbuild_host`](http://localhost:7360) | Navigation, layout, footer, cart state and release settings |
+| [`angular_rsbuild_catalog`](http://localhost:7361) | `Hero`, `Catalog` and `Campaign` |
+| [`angular_rsbuild_product`](http://localhost:7362) | `ProductDetail` and `Recommendations` |
+| [`angular_rsbuild_checkout`](http://localhost:7363) | `Checkout` with cart quantities, discounts and demo orders |
+| [`angular_rsbuild_account`](http://localhost:7364) | `Account` with profile and release controls |
+| [`angular_rsbuild_design`](http://localhost:7365) | `v1` and `v2` with buttons, product cards and CSS tokens |
 
 ## Inspect the boundaries
 
@@ -40,7 +44,7 @@ Select **Boundaries** to show each region and its design system version.
 
 The store starts with **v1.4**. **See How Remotes Compose** turns on the inspector and selects **Split**.
 Production uses v1.4 for catalog and checkout. Canary uses v2.0 for product. Preview uses v2.0 for account.
-Use **Manage channels** under Account to change a release without resetting the cart.
+Use **Manage channels** under Account to preview a design without resetting the cart.
 Changes apply to the current page. Checkout takes no payment.
 
 ## How federation works
