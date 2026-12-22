@@ -5,22 +5,11 @@
   "type": "module",
   "scripts": {
     "build": "rsbuild build",
-    "dev": "rsbuild dev",
-    "preview": "rsbuild preview",
-    "typecheck": "tsc"
+    "dev": "rsbuild dev"
   },
   "dependencies": {
-    "@tanstack/react-router": "^1.170.41",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0"
-  },
-  "devDependencies": {
-    "@module-federation/rsbuild-plugin": "^2.9.2",
-    "@rsbuild/core": "^2.3.0",
-    "@rsbuild/plugin-react": "^2.1.0",
-    "@types/react": "^19.2.2",
-    "@types/react-dom": "^19.2.2",
-    "typescript": "^5.9.3",
-    "zephyr-rsbuild-plugin": "1.11.0"
+    "@tanstack/react-router": "^1.171.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   }
 }

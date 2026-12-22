@@ -4,15 +4,9 @@
   "description": "TanStack Router + Module Federation example with Rsbuild and Zephyr",
   "private": true,
   "scripts": {
-    "build": "pnpm typecheck && pnpm build-catalog && pnpm build-product && pnpm build-checkout && pnpm build-account && pnpm build-design-system && pnpm build-host",
-    "build-catalog": "pnpm --filter tanstack-store-rsbuild-catalog build",
-    "build-product": "pnpm --filter tanstack-store-rsbuild-product build",
-    "build-checkout": "pnpm --filter tanstack-store-rsbuild-checkout build",
-    "build-account": "pnpm --filter tanstack-store-rsbuild-account build",
-    "build-design-system": "pnpm --filter tanstack-store-rsbuild-design-system build",
-    "build-host": "pnpm --filter tanstack-store-rsbuild-host build",
     "dev": "pnpm -r --parallel run dev",
-    "typecheck": "pnpm -r run typecheck && tsc -p tsconfig.tests.json",
+    "build": "pnpm typecheck && pnpm -r --filter './*' --filter '!./host' --workspace-concurrency=1 run build && pnpm -C host build",
+    "typecheck": "tsc",
     "test": "playwright test"
   },
   "keywords": [
@@ -21,20 +15,24 @@
     "module-federation",
     "zephyr"
   ],
-  "author": "",
   "license": "MIT",
   "dependencies": {
-    "@tanstack/react-router": "^1.170.41",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "@fontsource-variable/inter": "^5.2.0",
-    "@fontsource/roboto-condensed": "^5.2.0"
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/roboto-condensed": "^5.3.1",
+    "@tanstack/react-router": "^1.171.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@playwright/test": "^1.61.1",
-    "@types/node": "^24.0.0",
-    "@types/react": "^19.2.2",
-    "@types/react-dom": "^19.2.2",
-    "typescript": "^5.9.3"
-  }
+    "@module-federation/rsbuild-plugin": "^2.9.7",
+    "@playwright/test": "^1.66.1",
+    "@rsbuild/core": "^2.3.10",
+    "@rsbuild/plugin-react": "^2.1.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.1.2",
+    "zephyr-rsbuild-plugin": "1.11.1"
+  },
+  "packageManager": "pnpm@10.33.0"
 }

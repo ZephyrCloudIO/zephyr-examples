@@ -28,6 +28,7 @@ export default defineConfig({
     }),
     withZephyr(),
   ],
+  // Lazy compilation replaces the host manifest's module names with UNKNOWN.
   dev: { lazyCompilation: false },
   server: {
     port: 7280,

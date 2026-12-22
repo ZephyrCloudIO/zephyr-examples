@@ -14,3 +14,6 @@ dist/
 
 # MF Types
 @mf-types
+
+test-results/
+playwright-report/

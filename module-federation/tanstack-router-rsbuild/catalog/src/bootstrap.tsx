@@ -1,6 +1,7 @@
 import { createHashHistory, Link, Outlet, useNavigate } from '@tanstack/react-router';
 import { mount } from '../../shared/mount';
-import { createStoreRouter, fallback as ui } from '../../shared/router';
+import { createStoreRouter } from '../../shared/router';
+import { v1 as ui } from '../../shared/components';
 import { products } from '../../shared/products';
 import Catalog from './Catalog';
 import ProductDetail from '../../product/src/ProductDetail';

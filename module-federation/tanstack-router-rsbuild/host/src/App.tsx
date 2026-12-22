@@ -1,7 +1,7 @@
 import { lazy, use, useEffect, useState } from 'react';
-import { Dialog, SearchIcon } from '../../shared/components';
+import { Dialog, SearchIcon, v1 } from '../../shared/components';
 import { Link, Outlet, useLocation, useNavigate } from '@tanstack/react-router';
-import { CartContext, KitContext, fallback } from '../../shared/router';
+import { CartContext, KitContext } from '../../shared/router';
 import { useChannels } from '../../shared/channels';
 import type { Kit, Product, Region, Version } from '../../shared/contracts';
 import { products, campaign } from '../../shared/products';
@@ -57,7 +57,7 @@ export default function App() {
   function kit(region?: Region) {
     const version =
       mode === 'split' ? (region && channels[region] !== 'Production' ? 'v2' : 'v1') : mode;
-    return kits?.[version] ?? fallback;
+    return kits?.[version] ?? v1;
   }
   const host = kit().version;
   const catalog = kit('catalog'),

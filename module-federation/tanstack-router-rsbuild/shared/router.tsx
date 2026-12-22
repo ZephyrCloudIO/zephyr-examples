@@ -12,13 +12,12 @@ import {
 import { createContext, use, type ComponentType } from 'react';
 import type { useCart } from './cart';
 import type { CatalogProps, CheckoutProps, DetailProps, Kit, Region } from './contracts';
-import { Button, Card, Dialog } from './components';
+import { Dialog, v1 } from './components';
 import { products } from './products';
 import { Remote } from './Remote';
 
 export const CartContext = createContext<ReturnType<typeof useCart> | null>(null);
-export const fallback: Kit = { version: 'v1', Button, Card };
-export const KitContext = createContext<(region: Region) => Kit>(() => fallback);
+export const KitContext = createContext<(region: Region) => Kit>(() => v1);
 
 type Routes = {
   Layout: RouteComponent;

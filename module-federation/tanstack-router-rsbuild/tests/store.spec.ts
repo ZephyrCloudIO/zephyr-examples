@@ -20,7 +20,10 @@ test.beforeAll(async ({ request, baseURL }) => {
   expect(new Set([...Object.values(origins), new URL(baseURL!).origin]).size).toBe(6);
   await Promise.all(
     Object.entries(origins).map(async ([alias, origin]) => {
-      if (baseURL?.startsWith('https:')) expect(origin).toMatch(/^https:/);
+      if (baseURL?.startsWith('https:')) {
+        expect(new URL(origin).protocol).toBe('https:');
+        expect(new URL(origin).hostname).not.toMatch(/(^|\.)localhost$|^127\.|^\[::1\]$/);
+      }
       await expect
         .poll(
           async () =>
@@ -36,7 +39,8 @@ test.beforeAll(async ({ request, baseURL }) => {
       const { name, exposes } = await remote.json();
       expect(name, origin).toBe(alias);
       const expected = modules.filter(m => m.alias === alias).map(m => m.moduleName);
-      expect(exposes.map((item: { name: string }) => item.name).sort(), alias).toEqual(expected.sort());
+      const actual = exposes.map((item: { name: string }) => item.name);
+      expect(actual.sort(), alias).toEqual(expected.sort());
     })
   );
 });

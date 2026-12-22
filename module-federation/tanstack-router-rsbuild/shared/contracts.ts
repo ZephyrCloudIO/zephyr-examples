@@ -35,7 +35,7 @@ export type DetailProps = {
   ui: Kit;
   add: (product: Product, option: string) => void;
 };
-export type RecommendationsProps = Pick<CatalogProps, 'products' | 'open' | 'ui'>;
+export type RecommendationsProps = CatalogProps;
 export type CheckoutProps = {
   lines: Line[];
   change: (line: Line, delta: number) => void;

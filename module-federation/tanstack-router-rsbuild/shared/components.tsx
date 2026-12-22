@@ -62,3 +62,5 @@ export const Card: Kit['Card'] = ({ product, photo, open }) => (
     </div>
   </article>
 );
+
+export const v1: Kit = { version: 'v1', Button, Card };
