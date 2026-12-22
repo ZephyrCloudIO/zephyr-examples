@@ -10,23 +10,23 @@ complexity: intermediate
 
 # NEVER LOCALHOST · React and Rsbuild
 
-The Zephyr Store host loads six independently deployed remotes through Module Federation.
+The [Zephyr Store host](https://zackary-chapple-34442-nl-rsbuild-host-zephyr-exam-350bdd39c-ze.zephyrcloud.app/) loads six independent remotes with Rsbuild 2 and Module Federation 2.
 Two providers expose the same design system interface. The host selects the provider for each shopping region at runtime.
 
-| Directory | Port | Federation name | Responsibility |
+| Directory and demo | Port | Federation name | Responsibility |
 | --- | --- | --- | --- |
-| `consumer` | 7200 | `rsbuild_store` | Navigation, layout, inspector, cart state and release channels |
-| `provider` | 7201 | `rsbuild_emerald` | Obsidian Emerald v1.4 buttons, cards and theme |
-| `provider-v2` | 7202 | `rsbuild_aurora` | Aurora Precision v2.0 buttons, cards and theme |
-| `catalog` | 7203 | `rsbuild_catalog` | Hero, product grid, search, filters, sorting and campaign |
-| `product` | 7204 | `rsbuild_product` | Recommendations, product details and options |
-| `checkout` | 7205 | `rsbuild_checkout` | Cart quantities, discount and demo checkout |
-| `account` | 7206 | `rsbuild_account` | Profile and release controls |
+| [`consumer`](https://zackary-chapple-34442-nl-rsbuild-host-zephyr-exam-350bdd39c-ze.zephyrcloud.app/) | 7200 | `rsbuild_store` | Navigation, layout, inspector, cart state and release channels |
+| [`provider`](https://zackary-chapple-34438-nl-rsbuild-emerald-zephyr-e-de9371e10-ze.zephyrcloud.app/) | 7201 | `rsbuild_emerald` | Obsidian Emerald v1.4 buttons, cards and theme |
+| [`provider-v2`](https://zackary-chapple-34440-nl-rsbuild-aurora-zephyr-ex-6259c2a62-ze.zephyrcloud.app/) | 7202 | `rsbuild_aurora` | Aurora Precision v2.0 buttons, cards and theme |
+| [`catalog`](https://zackary-chapple-34419-nl-rsbuild-catalog-zephyr-e-4da1d23c3-ze.zephyrcloud.app/) | 7203 | `rsbuild_catalog` | Hero, product grid, search, filters, sorting and campaign |
+| [`product`](https://zackary-chapple-34436-nl-rsbuild-product-zephyr-e-87bd62c4e-ze.zephyrcloud.app/) | 7204 | `rsbuild_product` | Recommendations, product details and options |
+| [`checkout`](https://zackary-chapple-34427-nl-rsbuild-checkout-zephyr--65ae386d5-ze.zephyrcloud.app/) | 7205 | `rsbuild_checkout` | Cart quantities, discount and demo checkout |
+| [`account`](https://zackary-chapple-34418-nl-rsbuild-account-zephyr-e-b1deb733e-ze.zephyrcloud.app/) | 7206 | `rsbuild_account` | Profile and release controls |
 
 ## Run the example
 
 Use Node.js 24 and pnpm 10.33.0. Run these commands in this directory.
-Sign in to Zephyr when prompted. Development servers can upload builds to Zephyr.
+Sign in to Zephyr when prompted. Each server compiles its entry points at startup and uploads a development build to Zephyr.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -34,7 +34,7 @@ pnpm dev
 ```
 
 Open [Zephyr Store](http://localhost:7200) after the seven servers start.
-The host sets local provider and shopping URLs for this browser tab through the Zephyr manifest.
+During development, the host uses the Zephyr manifest to set local remote URLs for this browser tab.
 Each remote also runs separately on its own port.
 
 ## Inspect the storefront
@@ -57,15 +57,23 @@ If a shopping remote fails, its regions show a reload action. Other remotes stay
 
 ## Build and deploy
 
-Run `pnpm build` in a Git repository with a remote. The command checks types, deploys all six remotes, then deploys the host.
+Run `pnpm build` in a Git repository with a remote.
+The command checks types and deploys the six remotes one at a time. It deploys the host last.
 In CI, supply `ZE_SERVER_TOKEN` through a secret manager.
 
 The host maps each federation name to a distinct Zephyr project in `consumer/package.json`.
 Zephyr resolves the deployments and writes their URLs to `zephyr-manifest.json`.
 The host and remotes share React and React DOM as singletons. See `shared/federation.ts` for the exposed modules and development ports.
 
-To change one provider, run `pnpm build-provider` or `pnpm build-provider-v2`.
-Run `pnpm build-consumer` to resolve new deployments.
+To deploy one provider, build its package. Then rebuild the host to resolve the new deployment.
+
+```sh
+pnpm --filter nl-rsbuild-aurora build
+pnpm --filter nl-rsbuild-host build
+```
+
+Use `nl-rsbuild-emerald` for v1.4. Both providers expose `./design`.
+The host uses `loaded-first` so an unavailable entry cannot block the other remotes at startup.
 
 ## Verify the storefront
 
