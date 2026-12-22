@@ -11,16 +11,16 @@ complexity: intermediate
 # NEVER LOCALHOST · Zephyr Store
 
 This React 19 example uses Webpack 5 Module Federation for the host and five independent remotes.
-Each app has its own Webpack configuration, package name and Zephyr deployment.
+Each app has its own federation configuration, package name and Zephyr deployment.
 
-| Directory | Local URL | Responsibility |
+| Zephyr deployment | Local URL | Responsibility |
 | --- | --- | --- |
-| host | [7320](http://localhost:7320) | Navigation, layout, footer, inspector and shared state |
-| catalog | [7321](http://localhost:7321) | Hero, product grid, search, filters, sorting and campaign |
-| product | [7322](http://localhost:7322) | Recommendations, product details and size selection |
-| checkout | [7323](http://localhost:7323) | Cart quantities, discount and demo checkout |
-| account | [7324](http://localhost:7324) | Profile and release channels |
-| design | [7325](http://localhost:7325) | Versioned buttons, cards and design tokens |
+| [Host](https://zackary-chapple-34415-webpack-store-host-zephyr-e-d9483c324-ze.zephyrcloud.app/) | [7320](http://localhost:7320) | Navigation, layout, footer, inspector and shared state |
+| [Catalog](https://zackary-chapple-34376-webpack-store-catalog-zephy-fe2f9c018-ze.zephyrcloud.app/) | [7321](http://localhost:7321) | Hero, product grid, search, filters, sorting and campaign |
+| [Product](https://zackary-chapple-34395-webpack-store-product-zephy-8d69796c6-ze.zephyrcloud.app/) | [7322](http://localhost:7322) | Recommendations, product details and size selection |
+| [Checkout](https://zackary-chapple-34388-webpack-store-checkout-zeph-a9a37bd0f-ze.zephyrcloud.app/) | [7323](http://localhost:7323) | Cart quantities, discount and demo checkout |
+| [Account](https://zackary-chapple-34377-webpack-store-account-zephy-fdf657fd7-ze.zephyrcloud.app/) | [7324](http://localhost:7324) | Profile and release channels |
+| [Design system](https://zackary-chapple-34389-webpack-store-design-zephyr-2ee798626-ze.zephyrcloud.app/) | [7325](http://localhost:7325) | Versioned buttons, cards and design tokens |
 
 ## Run the storefront
 
@@ -33,7 +33,8 @@ pnpm dev
 ```
 
 Open the [host](http://localhost:7320) after all six servers start.
-On localhost, the development host sets Zephyr remote overrides for the current tab.
+Zephyr also resolves deployed remotes during development.
+On localhost, the host sets overrides in the current tab so that you can test local changes.
 Use the other links to run each remote without the host.
 
 ## Inspect the boundaries
@@ -56,7 +57,9 @@ Select **Proceed to Checkout** and place a demo order. The demo clears the cart 
 
 [App.js](host/src/App.js) uses React lazy imports for the store components.
 Each remote lists its exposed modules in its own `module-federation.config.js`.
-[webpack.shared.js](webpack.shared.js) configures the Module Federation plugin and shares React and React DOM as singletons.
+[webpack.config.js](webpack.config.js) reads the federation configuration from the app that runs the build.
+The six apps share React and React DOM as singletons. The plugin starts each app asynchronously so that Webpack can initialize shared modules.
+Webpack handles CSS and assets. Only JSX needs a loader (`esbuild-loader`).
 
 To check failure recovery, stop the checkout remote and reload the host.
 The catalog and account remain available. Restart checkout and select **Reload page**.
@@ -75,5 +78,7 @@ Run `pnpm build` with Zephyr credentials to deploy the five remotes and then the
 The host declares each remote under `zephyr:dependencies`.
 Zephyr resolves the remote entries for the host. To deploy one remote independently, run its build, for example `pnpm --filter webpack_store_product build`.
 
-Set `STORE_URL` to the deployed host URL and run `pnpm test` again.
-The tests read the Zephyr manifest and check the entries, inspector, shopping flows, failure recovery and standalone apps.
+To test a deployment, run `STORE_URL=https://your-host.zephyrcloud.app pnpm test` with your host URL.
+The tests compare the Zephyr manifest with the scripts that Chromium loads.
+They check the inspector, shopping flows, failure recovery and standalone apps.
+They also reject localhost requests on the deployed site.

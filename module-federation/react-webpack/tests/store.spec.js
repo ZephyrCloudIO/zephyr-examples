@@ -3,6 +3,7 @@ const { host, remotes } = require('../federation');
 const { localEntry } = require('../dev');
 
 const entries = {};
+const moduleScripts = {};
 const deployed = Boolean(process.env.STORE_URL);
 
 test.beforeAll(async ({ request }) => {
@@ -24,6 +25,16 @@ test.beforeAll(async ({ request }) => {
           { timeout: 25000, message: entry },
         )
         .toBe(true);
+      const manifest = await (await request.get(new URL('mf-manifest.json', entry).href)).json();
+      expect(manifest.name).toBe(remote.name);
+      expect(manifest.exposes.map(item => item.path).sort()).toEqual(
+        Object.keys(remote.exposes).sort(),
+      );
+      for (const item of manifest.exposes) {
+        const files = item.assets.js.sync;
+        expect(files.length).toBeGreaterThan(0);
+        moduleScripts[item.id] = files.map(file => new URL(file, entry).href);
+      }
     }),
   );
   expect(new Set(Object.values(entries).map(url => new URL(url).origin)).size).toBe(5);
@@ -97,12 +108,7 @@ for (const width of [1440, 390]) {
     await dialog.getByText('L', { exact: true }).click();
     await dialog.getByText('Add to cart').click();
     await expect(page.locator('.count')).toHaveText('4');
-    for (const { name, exposes } of remotes) {
-      for (const key of Object.keys(exposes)) {
-        const file = '__federation_expose_' + key.slice(2) + '.js';
-        expect(scripts).toContain(new URL(file, entries[name]).href);
-      }
-    }
+    for (const url of Object.values(moduleScripts).flat()) expect(scripts).toContain(url);
     await page.getByText('Manage channels').click();
     for (const [name, channel] of Object.entries({
       catalog: 'Canary',
@@ -218,7 +224,8 @@ test('responsive layout keeps the complete catalog and inspector in bounds', asy
 });
 
 test('keeps checkout available if product details fail', async ({ page }) => {
-  await page.route('**/__federation_expose_ProductDetail.js*', route => route.abort());
+  const [detail] = moduleScripts['webpack_store_product:ProductDetail'];
+  await page.route(detail + '*', route => route.abort());
   await page.goto('/');
   await page.locator('#products').getByText('Edge Hoodie').click();
   await expect(page.getByRole('alert')).toContainText('product remote is unavailable');
