@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react';
+import type { Kit } from './contracts';
 
 export function Dialog({
   title,
@@ -36,3 +37,28 @@ export function SearchIcon() {
     </svg>
   );
 }
+
+export const Button: Kit['Button'] = ({ className = '', ...props }) => (
+  <button {...props} className={'btn ' + className} />
+);
+
+export const Card: Kit['Card'] = ({ product, photo, open }) => (
+  <article className="card">
+    <img src={photo.src} alt={photo.alt} style={{ objectPosition: photo.objectPosition }} />
+    <span className="sku">{product.sku}</span>
+    <div>
+      <h3>
+        <button onClick={() => open(product)}>{product.name}</button>
+      </h3>
+      <b>${product.price}</b>
+      <span>{product.category}</span>
+      <span
+        className={
+          product.badge === 'Low Stock' ? 'low' : product.badge === 'Edge Exclusive' ? 'hot' : ''
+        }
+      >
+        {product.badge}
+      </span>
+    </div>
+  </article>
+);

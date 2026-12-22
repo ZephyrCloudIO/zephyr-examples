@@ -1,6 +1,6 @@
 import { defineConfig } from '@playwright/test';
 
-const baseURL = process.env.STORE_URL ?? 'http://localhost:6140';
+const baseURL = process.env.STORE_URL ?? 'http://localhost:7200';
 
 export default defineConfig({
   testDir: './tests',

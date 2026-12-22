@@ -1,18 +1,23 @@
-import { useState } from 'react';
+import { lazy, useState } from 'react';
 import { Dialog, SearchIcon } from '../../shared/components';
-import type { Product, Version } from '../../shared/contracts';
+import { useCart } from '../../shared/cart';
+import { useChannels } from '../../shared/channels';
+import type { Product, Region } from '../../shared/contracts';
 import { products, campaign } from '../../shared/products';
 import logo from '../../shared/zephyr.svg';
-import '../../shared/store.css';
-import { useCart } from './cart';
-import { labels, useDesign } from './useDesign';
-import Hero from './Hero';
-import Catalog from './Catalog';
-import Campaign from './Campaign';
-import ProductDetail from './ProductDetail';
-import Recommendations from './Recommendations';
-import Checkout from './Checkout';
+import { Config } from './Config';
+import { useDesign } from './useDesign';
+import { Remote, Tag } from './Remote';
 
+const Hero = lazy(() => import('rsbuild_catalog/Hero'));
+const Catalog = lazy(() => import('rsbuild_catalog/Catalog'));
+const Campaign = lazy(() => import('rsbuild_catalog/Campaign'));
+const ProductDetail = lazy(() => import('rsbuild_product/ProductDetail'));
+const Recommendations = lazy(() => import('rsbuild_product/Recommendations'));
+const Checkout = lazy(() => import('rsbuild_checkout/Checkout'));
+const Account = lazy(() => import('rsbuild_account/Account'));
+
+const modes = { v1: 'v1.4', split: 'Split', v2: 'v2.0' };
 const recommended = [products[1], products[3], products[4], products[5]];
 
 function Logo() {
@@ -29,48 +34,38 @@ function Logo() {
 export default function App() {
   const [inspect, setInspect] = useState(false);
   const [config, setConfig] = useState(false);
+  const [mode, setMode] = useState<keyof typeof modes>('v1');
   const [selected, setSelected] = useState<Product>();
   const [category, setCategory] = useState('');
   const cart = useCart();
-  const { ui, select, status } = useDesign();
-  const versions = (
-    <div className="pill ds" role="group" aria-label="Design system version">
-      Design system
-      {(Object.keys(labels) as Version[]).map(version => (
-        <button
-          key={version}
-          data-set={version}
-          aria-pressed={ui?.version === version}
-          onClick={() => select(version)}
-        >
-          {labels[version]}
-        </button>
-      ))}
-    </div>
-  );
-  if (!ui) {
-    return (
-      <main className="loading">
-        <Logo />
-        <p role="status">{status}</p>
-        {versions}
-      </main>
-    );
+  const { channels, release } = useChannels();
+
+  const { kits, error } = useDesign(mode);
+
+  function kit(region?: Region) {
+    const version =
+      mode === 'split' ? (region && channels[region] !== 'Production' ? 'v2' : 'v1') : mode;
+    return kits[version];
   }
-  const release = ui.name + ' ' + labels[ui.version];
+  const host = kit().version;
+  const catalog = kit('catalog'),
+    product = kit('product'),
+    checkout = kit('checkout'),
+    account = kit('account');
   function compose() {
     setInspect(true);
-    document.getElementById('top')?.scrollIntoView();
+    setMode('split');
   }
   return (
-    <div className="page" id="top" data-inspect={inspect ? '' : undefined} data-ds={ui.version}>
-      <header className="region">
+    <div className="page" id="top" data-inspect={inspect ? '' : undefined} data-ds={host}>
+      <header className="remote flush" data-region="host">
+        <Tag name="host" version={host} />
         <div className="top">
           <Logo />
           <nav aria-label="Main">
             <a href="#products">Shop</a>
             <a href="#campaign">Lookbook</a>
-            <a href="#design">Provider</a>
+            <a href="#account">Account</a>
           </nav>
           <button
             className="pill find"
@@ -92,58 +87,80 @@ export default function App() {
           >
             Boundaries <i />
           </button>
-          {versions}
+          <div className="pill ds" role="group" aria-label="Design system version">
+            DS
+            {(Object.keys(modes) as (keyof typeof modes)[]).map(value => (
+              <button
+                key={value}
+                data-set={value}
+                aria-pressed={mode === value}
+                onClick={() => setMode(value)}
+              >
+                {modes[value]}
+              </button>
+            ))}
+          </div>
+          <span className="vh" aria-live="polite">
+            {mode === 'split' ? `Split · ${kits.v1.name} · ${kits.v2.name}` : kits[mode].name}
+          </span>
           <button className="pill" onClick={() => setConfig(true)}>
             Inspect Config
           </button>
         </div>
         <div className="inspectbar">
           <b>Boundary Inspector on</b>
-          <span>Consumer · Rsbuild</span>
-          <span>Provider · {release}</span>
+          {['host', ...Object.keys(channels)].map(name => (
+            <span key={name} data-region={name}>
+              {name}
+            </span>
+          ))}
         </div>
-        {status && (
-          <p className="status" role="status">
-            {status}
+        {error && (
+          <p className="none" role="alert">
+            {error}
           </p>
         )}
       </header>
 
-      <section className="region hero">
-        <Hero product={products[0]} compose={compose} ui={ui} />
-      </section>
+      <Remote name="catalog" className="hero flush" version={catalog.version}>
+        <Hero product={products[0]} compose={compose} ui={catalog} />
+      </Remote>
       <div className="body">
         <main className="main">
-          <section className="region" id="products">
+          <Remote name="catalog" id="products" version={catalog.version}>
             <Catalog
               products={products}
               open={setSelected}
               category={category}
               setCategory={setCategory}
-              ui={ui}
+              ui={catalog}
             />
-          </section>
-          <section className="region recs">
-            <Recommendations products={recommended} open={setSelected} ui={ui} />
-          </section>
+          </Remote>
+          <Remote name="product" className="recs" version={product.version}>
+            <Recommendations products={recommended} open={setSelected} ui={product} />
+          </Remote>
         </main>
         <aside className="rail">
-          <section className="region panel" id="cart">
-            <Checkout {...cart} ui={ui} />
-          </section>
-          <section className="region panel deployment" id="design">
-            <h2>Design system</h2>
-            <p aria-live="polite">{release}</p>
-            <a href={new URL(ui.entry).origin} target="_blank" rel="noreferrer">
-              Open provider ↗
-            </a>
-          </section>
+          <Remote name="checkout" id="cart" className="panel" version={checkout.version}>
+            <Checkout {...cart} ui={checkout} />
+          </Remote>
+          <Remote name="account" id="account" className="panel" version={account.version}>
+            <Account
+              channels={channels}
+              ui={account}
+              release={(name, channel) => {
+                release(name, channel);
+                setMode('split');
+              }}
+            />
+          </Remote>
         </aside>
       </div>
-      <section className="region campaign" id="campaign">
+      <Remote name="catalog" id="campaign" className="campaign" version={catalog.version}>
         <Campaign group={campaign} portrait={products[2].looks[0]} />
-      </section>
-      <footer className="region">
+      </Remote>
+      <footer className="remote flush" data-region="host">
+        <Tag name="host" version={host} />
         <div className="cols">
           <div>
             <Logo />
@@ -161,14 +178,14 @@ export default function App() {
             <h3>Collection</h3>
             <a href="#campaign">Lookbook</a>
             <a href="#cart">Your cart</a>
-            <a href="#design">Design system</a>
+            <a href="#account">Account</a>
           </div>
           <div>
             <h3>Federation</h3>
             <a href="#top" onClick={compose}>
               Boundary inspector
             </a>
-            <a href="#design">Active provider</a>
+            <a href="#account">Release channels</a>
             <a href="https://github.com/ZephyrCloudIO/zephyr-examples/tree/main/module-federation/react-rsbuild">
               View source
             </a>
@@ -178,29 +195,26 @@ export default function App() {
 
       {config && (
         <Dialog title="Federation config" close={() => setConfig(false)}>
-          <p>Consumer · Rsbuild</p>
-          <code>{location.origin}</code>
-          <p>Provider · {release}</p>
-          <a className="entry" href={ui.entry} target="_blank" rel="noreferrer">
-            {ui.entry}
-          </a>
+          <Config />
           <p>
-            The provider exposes Button and Card through ./design. Both apps share React and React
-            DOM as singletons.
+            Split uses v1.4 for Production and v2.0 for Canary and Preview. Manage these demo
+            channels under Account.
           </p>
         </Dialog>
       )}
       {selected && (
         <Dialog title={selected.name} close={() => setSelected(undefined)}>
-          <ProductDetail
-            product={selected}
-            ui={ui}
-            add={(item, option) => {
-              cart.add(item, option);
-              setSelected(undefined);
-              document.getElementById('cart')?.scrollIntoView({ block: 'nearest' });
-            }}
-          />
+          <Remote name="product" version={product.version}>
+            <ProductDetail
+              product={selected}
+              ui={product}
+              add={(item, option) => {
+                cart.add(item, option);
+                setSelected(undefined);
+                document.getElementById('cart')?.scrollIntoView({ block: 'nearest' });
+              }}
+            />
+          </Remote>
         </Dialog>
       )}
     </div>

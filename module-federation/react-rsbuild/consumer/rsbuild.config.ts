@@ -2,7 +2,7 @@ import { defineConfig } from '@rsbuild/core';
 import { pluginReact } from '@rsbuild/plugin-react';
 import { pluginModuleFederation } from '@module-federation/rsbuild-plugin';
 import { withZephyr } from 'zephyr-rsbuild-plugin';
-import { localEntries } from './src/entries';
+import { host, localEntries, shared } from '../shared/federation';
 
 export default defineConfig({
   html: { title: 'NEVER LOCALHOST · Zephyr Store' },
@@ -10,16 +10,15 @@ export default defineConfig({
   plugins: [
     pluginReact(),
     pluginModuleFederation({
-      name: 'rsbuild_store',
+      name: host,
       shareStrategy: 'loaded-first',
-      remotes: {
-        rsbuild_emerald: `rsbuild_emerald@${localEntries.rsbuild_emerald}`,
-        rsbuild_aurora: `rsbuild_aurora@${localEntries.rsbuild_aurora}`,
-      },
-      shared: { react: { singleton: true }, 'react-dom': { singleton: true } },
+      remotes: Object.fromEntries(
+        Object.entries(localEntries).map(([name, url]) => [name, `${name}@${url}`])
+      ),
+      shared,
       dts: false,
     }),
     withZephyr(),
   ],
-  server: { port: 6140, strictPort: true },
+  server: { port: 7200, strictPort: true },
 });

@@ -198,15 +198,31 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
   astro: {
     uniqueText: ["Astro", "Starter", "Zephyr Cloud"],
   },
-  "mf-react-rsbuild-consumer": {
-    uniqueText: ["Zephyr Store", "Edge Hoodie", "Your Cart", "Obsidian Emerald v1.4"],
+  "nl-rsbuild-host": {
+    uniqueText: ["Zephyr Store", "Edge Hoodie", "Frequently Federated Together", "Your Cart", "Release channels", "Obsidian Emerald v1.4"],
     required: true,
   },
-  "mf-react-rsbuild-provider": {
+  "nl-rsbuild-catalog": {
+    uniqueText: ["Catalog · Rsbuild", "Edge Hoodie"],
+    required: true,
+  },
+  "nl-rsbuild-product": {
+    uniqueText: ["Product · Rsbuild", "Add to cart"],
+    required: true,
+  },
+  "nl-rsbuild-checkout": {
+    uniqueText: ["Checkout · Rsbuild", "Your Cart"],
+    required: true,
+  },
+  "nl-rsbuild-account": {
+    uniqueText: ["Account · Rsbuild", "Release channels"],
+    required: true,
+  },
+  "nl-rsbuild-emerald": {
     uniqueText: ["Design system · Rsbuild", "Obsidian Emerald v1.4", "Edge Hoodie"],
     required: true,
   },
-  "mf-react-rsbuild-aurora": {
+  "nl-rsbuild-aurora": {
     uniqueText: ["Design system · Rsbuild", "Aurora Precision v2.0", "Edge Hoodie"],
     required: true,
   },

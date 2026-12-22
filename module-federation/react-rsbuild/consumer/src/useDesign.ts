@@ -1,43 +1,42 @@
 import { useEffect, useState } from 'react';
+import { Button, Card } from '../../shared/components';
 import type { Kit, Version } from '../../shared/contracts';
 
-export const labels = { v1: 'v1.4', v2: 'v2.0' };
+const fallback: Kit = { version: 'v1', name: 'Built-in v1.4', Button, Card };
 const providers = {
   v1: () => import('rsbuild_emerald/design'),
   v2: () => import('rsbuild_aurora/design'),
 };
 
-export function useDesign() {
-  const [requested, setRequested] = useState<Version>('v1');
-  const [ui, setUI] = useState<Kit>();
-  const [failed, setFailed] = useState<Version>();
-
+function useProvider(version: Version, enabled: boolean) {
+  const [kit, setKit] = useState<Kit | null>();
   useEffect(() => {
+    if (!enabled || kit !== undefined) return;
     let active = true;
-    providers[requested]()
-      .then(({ default: kit }) => {
-        if (kit.version !== requested) throw new Error('Unexpected provider version');
-        if (active) setUI(kit);
+    providers[version]()
+      .then(({ default: design }) => {
+        if (design.version !== version) throw new Error('Unexpected provider version');
+        if (active) setKit(design);
       })
       .catch(() => {
-        if (active) setFailed(requested);
+        if (active) setKit(null);
       });
     return () => {
       active = false;
     };
-  }, [requested]);
+  }, [version, enabled, kit]);
+  return kit;
+}
 
-  return {
-    ui,
-    status: failed
-      ? `Could not load ${labels[failed]}. Select another version or reload the page.`
-      : ui?.version !== requested
-        ? `Loading ${labels[requested]}…`
-        : '',
-    select(version: Version) {
-      if (version === requested) return;
-      setFailed(undefined);
-      setRequested(version);
-    },
-  };
+export function useDesign(mode: Version | 'split') {
+  const emerald = useProvider('v1', true);
+  const aurora = useProvider('v2', mode !== 'v1');
+  const v1 = emerald ?? fallback;
+  const error =
+    mode !== 'v1' && aurora === null
+      ? 'Aurora Precision v2.0 is unavailable. Using v1.4.'
+      : mode !== 'v2' && emerald === null
+        ? 'Obsidian Emerald is unavailable. Using built-in v1.4 styles.'
+        : '';
+  return { kits: { v1, v2: aurora ?? v1 }, error };
 }

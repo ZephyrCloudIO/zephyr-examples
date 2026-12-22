@@ -78,7 +78,7 @@ export default function Checkout({ lines, change, complete, ui }: CheckoutProps)
           <ui.Button className="main" onClick={() => setStep('review')}>
             Proceed to Checkout
           </ui.Button>
-          <div className="sync">The consumer keeps your cart when you switch versions.</div>
+          <div className="sync">Cart state syncs across remotes</div>
         </>
       )}
       {step !== 'cart' && (

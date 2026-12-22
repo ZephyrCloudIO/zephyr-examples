@@ -13,11 +13,13 @@ export type Product = {
   looks: Photo[];
 };
 export type Line = { product: Product; option: string; quantity: number };
+export type Region = 'catalog' | 'product' | 'checkout' | 'account';
+export type Channel = 'Production' | 'Canary' | 'Preview';
+export type Channels = Record<Region, Channel>;
 export type Version = 'v1' | 'v2';
 export type Kit = {
   version: Version;
   name: string;
-  entry: string;
   Button: ComponentType<ButtonHTMLAttributes<HTMLButtonElement>>;
   Card: ComponentType<{ product: Product; photo: Photo; open: (product: Product) => void }>;
 };
@@ -40,5 +42,10 @@ export type CheckoutProps = {
   lines: Line[];
   change: (line: Line, delta: number) => void;
   complete: () => void;
+  ui: Kit;
+};
+export type AccountProps = {
+  channels: Channels;
+  release: (region: Region, channel: Channel) => void;
   ui: Kit;
 };

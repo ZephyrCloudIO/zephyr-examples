@@ -1,11 +1,10 @@
-import { Button, Card, entry } from '../../shared/design';
+import { Button, Card } from '../../shared/components';
 import './theme.css';
 import type { Kit } from '../../shared/contracts';
 
 const aurora: Kit = {
   version: 'v2',
-  name: 'Aurora Precision',
-  entry,
+  name: 'Aurora Precision v2.0',
   Button: ({ children, ...props }) => (
     <Button {...props}>
       {children}

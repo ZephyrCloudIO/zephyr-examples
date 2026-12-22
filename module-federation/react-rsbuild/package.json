@@ -4,13 +4,14 @@
   "description": "Rsbuild Module Federation example with Zephyr",
   "private": true,
   "scripts": {
-    "build": "pnpm typecheck && pnpm build-provider && pnpm build-provider-v2 && pnpm build-consumer",
-    "build-provider": "pnpm --filter=mf-react-rsbuild-provider build",
-    "build-provider-v2": "pnpm --filter=mf-react-rsbuild-aurora build",
-    "build-consumer": "pnpm --filter=mf-react-rsbuild-consumer build",
+    "build": "pnpm typecheck && pnpm build-remotes && pnpm build-consumer",
+    "build-provider": "pnpm --filter nl-rsbuild-emerald build",
+    "build-provider-v2": "pnpm --filter nl-rsbuild-aurora build",
+    "build-consumer": "pnpm --filter nl-rsbuild-host build",
     "dev": "pnpm -r --parallel run dev",
     "typecheck": "tsc --noEmit",
-    "test": "playwright test"
+    "test": "playwright test",
+    "build-remotes": "pnpm -r --filter \"nl-rsbuild-*\" --filter \"!nl-rsbuild-host\" --workspace-concurrency=3 run build"
   },
   "keywords": [
     "rsbuild",
@@ -31,6 +32,10 @@
     "@types/node": "^24.0.0",
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.2",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "@module-federation/rsbuild-plugin": "^2.9.0",
+    "@rsbuild/core": "^2.2.0",
+    "@rsbuild/plugin-react": "^2.1.1",
+    "zephyr-rsbuild-plugin": "^1.9.0"
   }
 }

@@ -1,17 +1,13 @@
-import { localEntries } from './entries';
+import { dependencies, local } from './entries';
+import { localEntries } from '../../shared/federation';
 
 async function start() {
-  if (import.meta.env.DEV && location.hostname === 'localhost') {
-    // Limit Zephyr's development overrides to this tab on the local server.
-    try {
-      const manifest = await fetch('/zephyr-manifest.json');
-      const { dependencies } = await manifest.json();
-      for (const [name, url] of Object.entries(localEntries)) {
-        const uid = dependencies[name]?.application_uid;
-        if (uid) sessionStorage.setItem(uid, url);
-      }
-    } catch (error) {
-      console.warn('Could not set local provider URLs.', error);
+  if (local) {
+    // Override the Zephyr entries only in this development tab.
+    const manifest = await dependencies();
+    for (const [name, url] of Object.entries(localEntries)) {
+      const uid = manifest[name]?.application_uid;
+      if (uid) sessionStorage.setItem(uid, url);
     }
   }
   await import('./bootstrap');

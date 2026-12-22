@@ -1,5 +1,5 @@
 {
-  "name": "mf-react-rsbuild-consumer",
+  "name": "nl-rsbuild-host",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -12,14 +12,12 @@
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
-  "devDependencies": {
-    "@module-federation/rsbuild-plugin": "^2.9.0",
-    "@rsbuild/core": "^2.2.0",
-    "@rsbuild/plugin-react": "^2.1.1",
-    "zephyr-rsbuild-plugin": "^1.9.0"
-  },
   "zephyr:dependencies": {
-    "rsbuild_emerald": "mf-react-rsbuild-provider@*",
-    "rsbuild_aurora": "mf-react-rsbuild-aurora@*"
+    "rsbuild_emerald": "nl-rsbuild-emerald@*",
+    "rsbuild_aurora": "nl-rsbuild-aurora@*",
+    "rsbuild_catalog": "nl-rsbuild-catalog@*",
+    "rsbuild_product": "nl-rsbuild-product@*",
+    "rsbuild_checkout": "nl-rsbuild-checkout@*",
+    "rsbuild_account": "nl-rsbuild-account@*"
   }
 }

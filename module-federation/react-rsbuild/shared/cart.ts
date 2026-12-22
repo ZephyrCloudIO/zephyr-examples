@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import type { Line, Product } from '../../shared/contracts';
-import { products } from '../../shared/products';
+import type { Line, Product } from './contracts';
+import { products } from './products';
 
 const initial: Line[] = [
   { product: products[0], option: 'M', quantity: 2 },

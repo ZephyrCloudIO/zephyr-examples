@@ -21,9 +21,18 @@ importers:
         specifier: ^19.2.0
         version: 19.3.1(react@19.3.1)
     devDependencies:
+      '@module-federation/rsbuild-plugin':
+        specifier: ^2.9.0
+        version: 2.9.7(@rsbuild/core@2.3.10(@module-federation/runtime-tools@2.9.7))(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7)(@swc/helpers@0.5.24))(typescript@5.9.3)
       '@playwright/test':
         specifier: ^1.61.1
         version: 1.66.1
+      '@rsbuild/core':
+        specifier: ^2.2.0
+        version: 2.3.10(@module-federation/runtime-tools@2.9.7)
+      '@rsbuild/plugin-react':
+        specifier: ^2.1.1
+        version: 2.1.1(@rsbuild/core@2.3.10(@module-federation/runtime-tools@2.9.7))(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7)(@swc/helpers@0.5.24))
       '@types/node':
         specifier: ^24.0.0
         version: 24.19.5
@@ -36,6 +45,36 @@ importers:
       typescript:
         specifier: ^5.9.3
         version: 5.9.3
+      zephyr-rsbuild-plugin:
+        specifier: ^1.9.0
+        version: 1.11.0(@rsbuild/core@2.3.10(@module-federation/runtime-tools@2.9.7))(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7)(@swc/helpers@0.5.24))
+
+  account:
+    dependencies:
+      react:
+        specifier: ^19.2.0
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.2.0
+        version: 19.3.1(react@19.3.1)
+
+  catalog:
+    dependencies:
+      react:
+        specifier: ^19.2.0
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.2.0
+        version: 19.3.1(react@19.3.1)
+
+  checkout:
+    dependencies:
+      react:
+        specifier: ^19.2.0
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.2.0
+        version: 19.3.1(react@19.3.1)
 
   consumer:
     dependencies:
@@ -45,19 +84,15 @@ importers:
       react-dom:
         specifier: ^19.2.0
         version: 19.3.1(react@19.3.1)
-    devDependencies:
-      '@module-federation/rsbuild-plugin':
-        specifier: ^2.9.0
-        version: 2.9.7(@rsbuild/core@2.3.10(@module-federation/runtime-tools@2.9.7))(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7)(@swc/helpers@0.5.24))(typescript@5.9.3)
-      '@rsbuild/core':
-        specifier: ^2.2.0
-        version: 2.3.10(@module-federation/runtime-tools@2.9.7)
-      '@rsbuild/plugin-react':
-        specifier: ^2.1.1
-        version: 2.1.1(@rsbuild/core@2.3.10(@module-federation/runtime-tools@2.9.7))(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7)(@swc/helpers@0.5.24))
-      zephyr-rsbuild-plugin:
-        specifier: ^1.9.0
-        version: 1.11.0(@rsbuild/core@2.3.10(@module-federation/runtime-tools@2.9.7))(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7)(@swc/helpers@0.5.24))
+
+  product:
+    dependencies:
+      react:
+        specifier: ^19.2.0
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.2.0
+        version: 19.3.1(react@19.3.1)
 
   provider:
     dependencies:
@@ -67,19 +102,6 @@ importers:
       react-dom:
         specifier: ^19.2.0
         version: 19.3.1(react@19.3.1)
-    devDependencies:
-      '@module-federation/rsbuild-plugin':
-        specifier: ^2.9.0
-        version: 2.9.7(@rsbuild/core@2.3.10(@module-federation/runtime-tools@2.9.7))(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7)(@swc/helpers@0.5.24))(typescript@5.9.3)
-      '@rsbuild/core':
-        specifier: ^2.2.0
-        version: 2.3.10(@module-federation/runtime-tools@2.9.7)
-      '@rsbuild/plugin-react':
-        specifier: ^2.1.1
-        version: 2.1.1(@rsbuild/core@2.3.10(@module-federation/runtime-tools@2.9.7))(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7)(@swc/helpers@0.5.24))
-      zephyr-rsbuild-plugin:
-        specifier: ^1.9.0
-        version: 1.11.0(@rsbuild/core@2.3.10(@module-federation/runtime-tools@2.9.7))(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7)(@swc/helpers@0.5.24))
 
   provider-v2:
     dependencies:
@@ -89,19 +111,6 @@ importers:
       react-dom:
         specifier: ^19.2.0
         version: 19.3.1(react@19.3.1)
-    devDependencies:
-      '@module-federation/rsbuild-plugin':
-        specifier: ^2.9.0
-        version: 2.9.7(@rsbuild/core@2.3.10(@module-federation/runtime-tools@2.9.7))(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7)(@swc/helpers@0.5.24))(typescript@5.9.3)
-      '@rsbuild/core':
-        specifier: ^2.2.0
-        version: 2.3.10(@module-federation/runtime-tools@2.9.7)
-      '@rsbuild/plugin-react':
-        specifier: ^2.1.1
-        version: 2.1.1(@rsbuild/core@2.3.10(@module-federation/runtime-tools@2.9.7))(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7)(@swc/helpers@0.5.24))
-      zephyr-rsbuild-plugin:
-        specifier: ^1.9.0
-        version: 1.11.0(@rsbuild/core@2.3.10(@module-federation/runtime-tools@2.9.7))(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7)(@swc/helpers@0.5.24))
 
 packages:
 
