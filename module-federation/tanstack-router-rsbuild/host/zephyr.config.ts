@@ -4,7 +4,10 @@ export default {
     process.env.NODE_ENV === 'development'
       ? {}
       : {
-          catalog: 'tanstack-router-rsbuild-catalog@*',
-          checkout: 'tanstack-router-rsbuild-checkout@*',
+          router_catalog: 'tanstack-router-rsbuild-catalog@*',
+          router_product: 'tanstack-router-rsbuild-product@*',
+          router_checkout: 'tanstack-router-rsbuild-checkout@*',
+          router_account: 'tanstack-router-rsbuild-account@*',
+          router_design: 'tanstack-router-rsbuild-design-system@*',
         },
 };

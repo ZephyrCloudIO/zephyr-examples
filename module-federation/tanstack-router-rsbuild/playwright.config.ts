@@ -1,6 +1,6 @@
 import { defineConfig } from '@playwright/test';
 
-const baseURL = process.env.STORE_URL ?? 'http://localhost:6330';
+const baseURL = process.env.STORE_URL ?? 'http://localhost:7280';
 
 export default defineConfig({
   timeout: 60000,

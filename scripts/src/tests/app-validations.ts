@@ -213,15 +213,27 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
     required: true,
   },
   "tanstack-router-rsbuild-host": {
-    uniqueText: ["TanStack Router + Rsbuild", "Zephyr Store", "Shop the Drop", "Edge Hoodie"],
+    uniqueText: ["Zephyr Store", "See How Remotes Compose", "Edge Hoodie", "Frequently Federated Together", "Your Cart", "Release channels"],
     required: true,
   },
   "tanstack-router-rsbuild-catalog": {
-    uniqueText: ["Catalog preview", "Edge Hoodie", "Federation Field Jacket"],
+    uniqueText: ["Catalog · Rsbuild", "Edge Hoodie", "Federation Field Jacket"],
     required: true,
   },
   "tanstack-router-rsbuild-checkout": {
     uniqueText: ["Checkout · Rsbuild", "Your Cart", "Add Edge Hoodie"],
+    required: true,
+  },
+  "tanstack-router-rsbuild-product": {
+    uniqueText: ["Product · Rsbuild", "Edge Hoodie", "Add to cart"],
+    required: true,
+  },
+  "tanstack-router-rsbuild-account": {
+    uniqueText: ["Account · Rsbuild", "Ada Park", "Release channels"],
+    required: true,
+  },
+  "tanstack-router-rsbuild-design-system": {
+    uniqueText: ["Design system · Rsbuild", "Obsidian Emerald", "Aurora Precision"],
     required: true,
   },
   "ssr-runtime-remotes-host": {

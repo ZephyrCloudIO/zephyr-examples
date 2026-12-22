@@ -14,11 +14,12 @@ export default defineConfig({
   plugins: [
     pluginReact(),
     pluginModuleFederation({
-      name: 'catalog',
+      name: 'router_catalog',
       filename: 'remoteEntry.js',
       exposes: {
-        './ProductList': './src/ProductList.tsx',
-        './ProductDetail': './src/ProductDetail.tsx',
+        './Hero': './src/Hero.tsx',
+        './Catalog': './src/Catalog.tsx',
+        './Campaign': './src/Campaign.tsx',
       },
       // The router must be a singleton so exposed components read the host's router context
       shared: {
@@ -32,8 +33,8 @@ export default defineConfig({
   ],
   dev: { lazyCompilation: false },
   server: {
-    port: 6331,
+    port: 7281,
     strictPort: true,
-    cors: { origin: 'http://localhost:6330' },
+    cors: { origin: 'http://localhost:7280' },
   },
 });

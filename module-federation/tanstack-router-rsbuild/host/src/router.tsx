@@ -1,9 +1,12 @@
 import { lazy } from 'react';
-import { lazyRouteComponent } from '@tanstack/react-router';
 import { createStoreRouter } from '../../shared/router';
+import App, { Catalog, Checkout } from './App';
 
+// The layout keeps the landing page mounted behind product dialogs.
 export const router = createStoreRouter({
-  ProductList: lazyRouteComponent(() => import('catalog/ProductList')),
-  ProductDetail: lazy(() => import('catalog/ProductDetail')),
-  Checkout: lazy(() => import('checkout/Checkout')),
+  Layout: App,
+  Home: () => null,
+  Catalog,
+  ProductDetail: lazy(() => import('router_product/ProductDetail')),
+  Checkout,
 });

@@ -1,19 +1,19 @@
 import { useState } from 'react';
 import type { CheckoutProps } from '../../shared/contracts';
-import { Dialog } from './Dialog';
+import { Dialog } from '../../shared/components';
 
 const money = (amount: number) => '$' + amount.toFixed(2);
 
-export default function Checkout({ lines, change, complete }: CheckoutProps) {
+export default function Checkout({ lines, change, complete, ui }: CheckoutProps) {
   const [step, setStep] = useState<'cart' | 'review' | 'confirmed'>('cart');
   const count = lines.reduce((n, item) => n + item.quantity, 0);
   const subtotal = lines.reduce((n, item) => n + item.product.price * item.quantity, 0);
   const discount = subtotal * 0.2;
   const total = money(subtotal - discount);
   return (
-    <div className="panel">
+    <>
       <div className="head">
-        <h1 className="display">Your Cart</h1>
+        <h2>Your Cart</h2>
         <span aria-live="polite">
           {count} {count === 1 ? 'item' : 'items'}
         </span>
@@ -75,9 +75,9 @@ export default function Checkout({ lines, change, complete }: CheckoutProps) {
               <b>{total}</b>
             </div>
           </div>
-          <button className="btn main" onClick={() => setStep('review')}>
+          <ui.Button className="main" onClick={() => setStep('review')}>
             Proceed to Checkout
-          </button>
+          </ui.Button>
           <div className="sync">Cart state syncs across remotes</div>
         </>
       )}
@@ -99,19 +99,19 @@ export default function Checkout({ lines, change, complete }: CheckoutProps) {
                 </div>
               ))}
               <p>Demo checkout includes free shipping and 20% off. No payment is required.</p>
-              <button
-                className="btn main"
+              <ui.Button
+                className="main"
                 onClick={() => {
                   complete();
                   setStep('confirmed');
                 }}
               >
                 Place demo order · {total}
-              </button>
+              </ui.Button>
             </>
           )}
         </Dialog>
       )}
-    </div>
+    </>
   );
 }

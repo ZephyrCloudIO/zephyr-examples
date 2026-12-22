@@ -13,9 +13,11 @@ export default defineConfig({
       name: 'tanstack_router_host',
       shareStrategy: 'loaded-first',
       remotes: {
-        // Only load the requested route's remote. Zephyr resolves both URLs at build time.
-        catalog: 'catalog@http://localhost:6331/mf-manifest.json',
-        checkout: 'checkout@http://localhost:6332/mf-manifest.json',
+        router_catalog: 'router_catalog@http://localhost:7281/mf-manifest.json',
+        router_product: 'router_product@http://localhost:7282/mf-manifest.json',
+        router_checkout: 'router_checkout@http://localhost:7283/mf-manifest.json',
+        router_account: 'router_account@http://localhost:7284/mf-manifest.json',
+        router_design: 'router_design@http://localhost:7285/mf-manifest.json',
       },
       shared: {
         react: { singleton: true },
@@ -28,7 +30,7 @@ export default defineConfig({
   ],
   dev: { lazyCompilation: false },
   server: {
-    port: 6330,
+    port: 7280,
     strictPort: true,
   },
 });

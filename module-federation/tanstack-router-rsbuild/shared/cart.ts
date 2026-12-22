@@ -4,9 +4,16 @@ import { products } from './products';
 
 const key = 'zephyr-store:router:cart';
 
+const initial: Line[] = [
+  { product: products[0], option: 'M', quantity: 2 },
+  { product: products[4], option: products[4].options[0], quantity: 1 },
+];
+
 function restore(): Line[] {
   try {
-    const saved = JSON.parse(sessionStorage.getItem(key) ?? '[]');
+    const value = sessionStorage.getItem(key);
+    if (!value) return initial;
+    const saved = JSON.parse(value);
     return saved.flatMap(
       ({ sku, option, quantity }: { sku: string; option: string; quantity: number }) => {
         const product = products.find(item => item.sku === sku);
@@ -19,7 +26,7 @@ function restore(): Line[] {
       }
     );
   } catch {
-    return [];
+    return initial;
   }
 }
 

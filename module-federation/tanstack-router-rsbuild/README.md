@@ -10,47 +10,55 @@ complexity: intermediate
 
 # NEVER LOCALHOST with TanStack Router and Rsbuild
 
-This Zephyr Store example loads each remote when you open its route. The host owns navigation and the cart.
+The Zephyr Store landing page combines five independently deployed remotes. The host owns navigation, layout, the cart and release settings.
 
-## Quick start
+## Run the storefront
 
-Use Node.js 24 and pnpm 10.33.0. Run these commands in this directory. This example has its own workspace and lockfile.
+Use Node.js 24 and pnpm 10.33.0. Run these commands in this directory. The example has its own workspace, lockfile and images.
 
 ```bash
 pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open [the host](http://localhost:6330). Select **Boundaries** to see the current route and the module that renders it.
+Open [the storefront](http://localhost:7280). Each remote also has a standalone preview.
 
-| Path | Module | What to try |
+| App | Port | Responsibility |
 | --- | --- | --- |
-| `/` | Host | Switch between the front and back views of the Edge Hoodie. |
-| `/products` | `catalog/ProductList` | Search by name or SKU. Filter by category and sort by price. |
-| `/products/edge-hoodie` | `catalog/ProductDetail` | Select a size. Add the hoodie to your cart. |
-| `/checkout` | `checkout/Checkout` | Change quantities. Review and confirm a demo order. No payment occurs. |
+| [Host](http://localhost:7280) | 7280 | TanStack Router, shared state, navigation, footer and inspector |
+| [Catalog](http://localhost:7281) | 7281 | Hero, search, filters, sorting, product grid and campaign |
+| [Product](http://localhost:7282) | 7282 | Recommendations, product photos and options |
+| [Checkout](http://localhost:7283) | 7283 | Quantities, discount, totals and demo order |
+| [Account](http://localhost:7284) | 7284 | Profile and release channels |
+| [Design system](http://localhost:7285) | 7285 | Versioned cards, buttons and color tokens |
 
-Use Back and Forward to revisit the filtered list and product. Reload checkout to verify that the cart survives a refresh in the same tab.
+## Inspect the remotes
 
-## How the routes work
+1. Select **Boundaries** to see which app renders each region.
+2. Select **Inspect Config** to see the current route, module names and URLs from the host federation manifest.
+3. Select **See How Remotes Compose** to enable the inspector and **Split** mode.
+4. Under **Account**, select **Manage channels**. Change a channel and check its version tag.
 
-- `host/src/router.tsx` uses `lazyRouteComponent` for the list and React `lazy` for components with props. The home page needs neither remote.
-- `shared/router.tsx` registers the route tree with TanStack Router. It validates search parameters and passes the typed `productId` to the detail component.
-- The host and catalog share one instance of TanStack Router. The catalog uses the active router for links, search parameters and history.
-- `shared/cart.ts` stores SKUs, options and quantities in session storage. Checkout receives cart lines and callbacks through typed props.
-- Unknown products show a link to the catalog. If a remote fails, **Try again** reloads the current URL.
+The default **v1.4** and **v2.0** settings apply one design to all regions. **Split** starts the catalog and checkout on Production (v1.4). Product starts on Canary and Account starts on Preview (both v2.0). Channel changes simulate releases in this tab. They do not deploy code or reset the cart.
 
-The [catalog preview](http://localhost:6331/#/products) uses hash history and local components. The [checkout preview](http://localhost:6332) has a button to add a sample item. Each preview runs without the host.
+## Try the routes
+
+- On `/`, select a product. Its dialog has a product URL. Back closes the dialog and Forward opens it again.
+- Select **Shop the Drop** to open `/products`. Search by name or SKU, select a category and sort by price. The URL stores the filters.
+- Open [a direct product link](http://localhost:7280/products/edge-hoodie) for the full page. Select a size and add the item to open `/checkout`.
+- Reload checkout. The cart keeps SKUs, options and quantities in session storage. It starts with two hoodies and a mug. Confirm a demo order to clear it. No payment occurs.
+
+The host passes lazy federated imports to the typed route tree in `shared/router.tsx`. A direct visit loads the active region and the design system. The landing page loads all five remotes. The host and catalog share TanStack Router so both use the same search parameters and history. The standalone catalog uses hash history and local components.
+
+Each region has its own loading and error states. If the design system fails, the host keeps the built-in v1.4 components. Use **Reload page** to retry a failed region.
 
 ## Deploy and test
 
-Sign in to Zephyr Cloud. Keep the Zephyr plugin active in all three apps.
+Sign in to Zephyr Cloud. The build checks TypeScript and deploys all five remotes before the host. For production builds, `host/zephyr.config.ts` maps the federation names to the Zephyr apps.
 
 ```bash
 pnpm build
 ```
-
-The build checks TypeScript and deploys the catalog and checkout before the host. For production builds, `host/zephyr.config.ts` maps both remotes to their Zephyr apps. The host manifest lists the resolved entries.
 
 Install Chromium once. Run the tests locally or set `STORE_URL` to the deployed host URL.
 
@@ -60,4 +68,4 @@ pnpm test
 STORE_URL=https://your-host.zephyrcloud.app pnpm test
 ```
 
-The tests check desktop and mobile layouts, remote loading, deep links, browser history, cart updates, checkout and recovery after a remote failure.
+The desktop and mobile tests check the inspector, design versions, release channels, navigation, cart, checkout and standalone previews. They also block each remote separately to check how the store handles failures.

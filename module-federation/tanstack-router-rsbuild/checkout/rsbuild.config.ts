@@ -14,7 +14,7 @@ export default defineConfig({
   plugins: [
     pluginReact(),
     pluginModuleFederation({
-      name: 'checkout',
+      name: 'router_checkout',
       filename: 'remoteEntry.js',
       exposes: {
         './Checkout': './src/Checkout.tsx',
@@ -29,8 +29,8 @@ export default defineConfig({
   ],
   dev: { lazyCompilation: false },
   server: {
-    port: 6332,
+    port: 7283,
     strictPort: true,
-    cors: { origin: 'http://localhost:6330' },
+    cors: { origin: 'http://localhost:7280' },
   },
 });

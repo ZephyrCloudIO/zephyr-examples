@@ -4,32 +4,43 @@ import {
   createRouter,
   Link,
   notFound,
+  useLocation,
+  useRouter,
   type RouterHistory,
   type RouteComponent,
 } from '@tanstack/react-router';
 import { createContext, use, type ComponentType } from 'react';
 import type { useCart } from './cart';
-import type { CheckoutProps, DetailProps } from './contracts';
+import type { CatalogProps, CheckoutProps, DetailProps, Kit, Region } from './contracts';
+import { Button, Card, Dialog } from './components';
 import { products } from './products';
-import { Home, Layout } from './Store';
+import { Remote } from './Remote';
 
 export const CartContext = createContext<ReturnType<typeof useCart> | null>(null);
+export const fallback: Kit = { version: 'v1', Button, Card };
+export const KitContext = createContext<(region: Region) => Kit>(() => fallback);
 
 type Routes = {
-  ProductList: RouteComponent;
+  Layout: RouteComponent;
+  Home: RouteComponent;
+  Catalog: ComponentType<CatalogProps>;
   ProductDetail: ComponentType<DetailProps>;
   Checkout: ComponentType<CheckoutProps>;
 };
 
 export function createStoreRouter(
-  { ProductList, ProductDetail, Checkout }: Routes,
+  { Layout, Home, Catalog, ProductDetail, Checkout }: Routes,
   history?: RouterHistory
 ) {
   const root = createRootRoute({
-    component: function Root() {
-      const cart = use(CartContext)!;
-      return <Layout count={cart.count} standalone={!!history} />;
-    },
+    component: Layout,
+    validateSearch: (
+      search: Record<string, unknown>
+    ): { category?: string; q?: string; sort?: number } => ({
+      category: typeof search.category === 'string' ? search.category : undefined,
+      q: typeof search.q === 'string' ? search.q : undefined,
+      sort: search.sort === 1 || search.sort === -1 ? search.sort : undefined,
+    }),
     notFoundComponent: () => (
       <section className="none">
         <h1>Page not found</h1>
@@ -42,34 +53,70 @@ export function createStoreRouter(
   const list = createRoute({
     getParentRoute: () => root,
     path: '/products',
-    validateSearch: (
-      search: Record<string, unknown>
-    ): { category?: string; q?: string; sort?: number } => ({
-      category: typeof search.category === 'string' ? search.category : undefined,
-      q: typeof search.q === 'string' ? search.q : undefined,
-      sort: search.sort === 1 || search.sort === -1 ? search.sort : undefined,
-    }),
-    component: ProductList,
+    component: function ProductsRoute() {
+      const ui = use(KitContext)('catalog');
+      const navigate = list.useNavigate();
+      return (
+        <main className="route">
+          <Remote name="catalog" id="products" version={ui.version}>
+            <h1 className="display">Shop the Drop</h1>
+            <Catalog
+              ui={ui}
+              products={products}
+              open={product =>
+                navigate({ to: '/products/$productId', params: { productId: product.id } })
+              }
+            />
+          </Remote>
+        </main>
+      );
+    },
   });
   const detail = createRoute({
     getParentRoute: () => root,
     path: '/products/$productId',
     beforeLoad: ({ params }) => {
-      if (!products.some(product => product.id === params.productId)) throw notFound();
+      const product = products.find(item => item.id === params.productId);
+      if (!product) throw notFound();
+      return { product };
     },
     component: function DetailRoute() {
-      const { productId } = detail.useParams();
+      const { product } = detail.useRouteContext();
       const cart = use(CartContext)!;
+      const ui = use(KitContext)('product');
       const navigate = detail.useNavigate();
+      const router = useRouter();
+      const quickView = useLocation({ select: location => location.state.quickView });
+      const content = (
+        <Remote name="product" version={ui.version}>
+          <ProductDetail
+            key={product.id}
+            product={product}
+            ui={ui}
+            add={(item, option) => {
+              cart.add(item, option);
+              if (quickView) {
+                void navigate({ to: '/', hash: 'cart', search: true, replace: true });
+              } else {
+                void navigate({ to: '/checkout' });
+              }
+            }}
+          />
+        </Remote>
+      );
+      // Landing-page clicks open a route-backed dialog. Direct links render a full page.
+      if (quickView)
+        return (
+          <Dialog title={product.name} close={() => router.history.back()}>
+            {content}
+          </Dialog>
+        );
       return (
-        <ProductDetail
-          key={productId}
-          productId={productId}
-          add={(product, option) => {
-            cart.add(product, option);
-            void navigate({ to: '/checkout' });
-          }}
-        />
+        <main className="route single">
+          <Link to="/products">← Back to products</Link>
+          <h1 className="display">{product.name}</h1>
+          {content}
+        </main>
       );
     },
   });
@@ -78,11 +125,14 @@ export function createStoreRouter(
     path: '/checkout',
     component: function CheckoutRoute() {
       const cart = use(CartContext)!;
+      const ui = use(KitContext)('checkout');
       return (
-        <section className="checkout">
-          <Checkout {...cart} />
+        <main className="route single">
+          <Remote name="checkout" id="cart" className="panel" version={ui.version}>
+            <Checkout {...cart} ui={ui} />
+          </Remote>
           <Link to="/products">Continue shopping →</Link>
-        </section>
+        </main>
       );
     },
   });
@@ -91,23 +141,14 @@ export function createStoreRouter(
     routeTree: root.addChildren([home, list, detail, checkout]),
     history,
     scrollRestoration: true,
-    defaultPendingMs: 100,
-    defaultPendingComponent: () => (
-      <p role="status" className="none">
-        Loading store…
-      </p>
-    ),
-    defaultErrorComponent: () => (
-      <section className="none" role="alert">
-        <h1>This part of the store is unavailable.</h1>
-        <button onClick={() => window.location.reload()}>Try again</button>
-      </section>
-    ),
   });
 }
 
 declare module '@tanstack/react-router' {
   interface Register {
     router: ReturnType<typeof createStoreRouter>;
+  }
+  interface HistoryState {
+    quickView?: boolean;
   }
 }
