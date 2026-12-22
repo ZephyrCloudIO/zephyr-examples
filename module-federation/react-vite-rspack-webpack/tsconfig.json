@@ -1,0 +1,9 @@
+{
+  "extends": "./host/tsconfig.app.json",
+  "include": [
+    "shared",
+    "*/src",
+    "tests",
+    "playwright.config.ts"
+  ]
+}
