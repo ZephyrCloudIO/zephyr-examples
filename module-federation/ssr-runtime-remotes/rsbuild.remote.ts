@@ -42,11 +42,18 @@ export function remoteConfig(region: RemoteName) {
       // Node build under /server/.
       environments: {
         web: {
+          source: { entry: { index: './src/App.tsx' } },
           // Emit images in the compilation so the Zephyr plugin sees them before upload.
           output: { copy: [{ from: '../shared/public/images', to: 'images' }] },
         },
         node: {
-          source: { entry: { index: '../shared/node.ts' } },
+          // The federation plugin emits the Node container. Rspack otherwise
+          // looks for a standalone entry at ./src.
+          tools: {
+            rspack(config) {
+              config.entry = {};
+            },
+          },
           output: {
             target: 'node',
             distPath: { root: 'dist/server' },
@@ -58,7 +65,8 @@ export function remoteConfig(region: RemoteName) {
       },
       plugins: [
         pluginReact(),
-        pluginModuleFederation(federation),
+        // Resolve shared React before running each standalone page.
+        pluginModuleFederation({ ...federation, experiments: { asyncStartup: true } }),
         pluginModuleFederation(federation, { target: 'node', environment: 'node' }),
         withZephyr({
           // A Node build would otherwise make this an SSR deployment that Zephyr

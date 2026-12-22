@@ -8,8 +8,22 @@
     "skipLibCheck": true,
     "isolatedModules": true,
     "moduleResolution": "bundler",
-    "types": ["node"]
+    "allowImportingTsExtensions": true,
+    "types": ["node"],
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true
   },
-  "include": ["shared", "rsbuild.remote.ts", "catalog", "product", "checkout", "account", "design-system"],
+  "include": [
+    "*.ts",
+    "shared",
+    "host",
+    "tests",
+    "catalog",
+    "product",
+    "checkout",
+    "account",
+    "design-system"
+  ],
   "exclude": ["**/dist", "**/node_modules"]
 }

@@ -34,13 +34,13 @@ export type Modules = {
 };
 
 /** Name of this host's federation runtime, on the server and in the browser. */
-export const HOST_NAME = 'ssr_runtime_remotes_host';
+const HOST_NAME = 'ssr_runtime_remotes_host';
 
 /**
  * The host's React, shared as a singleton: remote components render with this
  * copy, on the server and in the browser, so hooks work across the boundary.
  */
-export const sharedReact: UserOptions['shared'] = {
+const sharedReact: UserOptions['shared'] = {
   react: {
     version: React.version,
     lib: () => React,

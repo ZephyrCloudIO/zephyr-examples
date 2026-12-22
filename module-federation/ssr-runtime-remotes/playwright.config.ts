@@ -1,5 +1,5 @@
 import { defineConfig } from '@playwright/test';
-import host from './host/server/zephyr-deployment.json';
+import host from './host/server/zephyr-deployment.json' with { type: 'json' };
 
 function server(port: number, percent: number, preview: boolean, allowed = 'zephyrcloud.app') {
   return {

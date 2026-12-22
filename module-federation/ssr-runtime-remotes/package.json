@@ -3,9 +3,10 @@
   "version": "1.0.0",
   "description": "Server-render Module Federation remotes loaded from Zephyr at runtime, with canary releases decided by your own server",
   "private": true,
+  "type": "module",
   "scripts": {
     "build": "pnpm build-remote && pnpm build-host",
-    "build-remote": "pnpm typecheck && pnpm -r --workspace-concurrency=2 --filter \"./{catalog,product,checkout,account,design-system}\" run build",
+    "build-remote": "pnpm typecheck && pnpm -r --workspace-concurrency=1 --filter \"./{catalog,product,checkout,account,design-system}\" run build",
     "build-host": "pnpm --filter=ssr-runtime-remotes-host build",
     "dev": "pnpm -r --parallel run dev",
     "start": "pnpm --filter=ssr-runtime-remotes-host start",
@@ -18,24 +19,22 @@
     "fastify",
     "zephyr"
   ],
-  "author": "",
   "license": "MIT",
   "dependencies": {
-    "@fontsource-variable/inter": "^5.2.0",
-    "@fontsource/roboto-condensed": "^5.2.0",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/roboto-condensed": "^5.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@module-federation/node": "^2.7.57",
     "@module-federation/rsbuild-plugin": "^2.9.7",
-    "@playwright/test": "^1.65.0",
-    "@rsbuild/core": "^2.3.0",
+    "@playwright/test": "^1.66.1",
+    "@rsbuild/core": "^2.3.10",
     "@rsbuild/plugin-react": "^2.1.1",
-    "@types/node": "^24.10.0",
-    "@types/react": "^19.3.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "typescript": "^5.9.3",
-    "zephyr-rsbuild-plugin": "^1.9.0"
+    "typescript": "^7.1.2",
+    "zephyr-rsbuild-plugin": "1.11.1"
   }
 }

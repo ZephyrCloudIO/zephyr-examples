@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import host from '../host/server/zephyr-deployment.json';
+import host from '../host/server/zephyr-deployment.json' with { type: 'json' };
 import { names, fixedNames, remotes } from '../shared/remotes';
 
 const { product: stable, candidate } = host.builds;
@@ -104,6 +104,7 @@ for (const cohort of ['stable', 'candidate'] as const) {
   const { url } = builds[cohort];
   test(`Fastify renders and hydrates the same ${cohort} build`, async ({ page, context }) => {
     const { errors, manifests } = observe(page, true);
+    await page.setViewportSize({ width: cohort === 'candidate' ? 390 : 1440, height: 900 });
     const value = cohort === 'candidate' ? '24' : '25';
     await context.addCookies([{ url: server, name: 'ze_bucket', value }]);
     const response = await page.goto(server + '/?preview=candidate&percent=100');
@@ -115,6 +116,8 @@ for (const cohort of ['stable', 'candidate'] as const) {
     });
     const html = await response!.text();
     expect(html).toContain('Server HTML');
+    expect(html).toContain(`src="${host.url}/assets/`);
+    expect(html).toContain(`href="${host.url}/assets/`);
     expect(html).toContain(`data-build="${cohort}"`);
     expect(html).toContain(`"remoteOrigin":"${url}"`);
     await expect(page.locator('#release')).toContainText('Hydrated');
@@ -135,6 +138,12 @@ for (const cohort of ['stable', 'candidate'] as const) {
     await expect(page.locator('.recs .aurora-card')).toHaveCount(4);
     await page.getByText('Inspect Config').click();
     await expect(page.getByRole('dialog')).toContainText(url + '/server/mf-manifest.json');
+    await page.keyboard.press('Escape');
+    await checkLayout(page);
+    await page.getByRole('button', { name: 'Proceed to Checkout' }).click();
+    await page.getByRole('button', { name: 'Place demo order' }).click();
+    await expect(page.getByRole('dialog')).toContainText('Demo order confirmed');
+    await expect(page.locator('.count')).toHaveText('0');
     expect(errors).toEqual([]);
   });
 }

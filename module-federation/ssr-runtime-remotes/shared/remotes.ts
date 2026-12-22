@@ -17,3 +17,7 @@ export const names = Object.keys(remotes) as RemoteName[];
 export type FixedName = Exclude<RemoteName, 'product'>;
 export const fixedNames = names.filter((name): name is FixedName => name !== 'product');
 export type Origins = Record<FixedName, string>;
+
+export function fixedOrigins(builds: Record<FixedName, { url: string }>): Origins {
+  return Object.fromEntries(fixedNames.map(key => [key, builds[key].url])) as Origins;
+}

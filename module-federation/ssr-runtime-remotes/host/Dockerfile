@@ -1,6 +1,4 @@
-# Runtime image for the SSR server. Build on the host first (`pnpm build:server`):
-# the bundle in dist-server/ already contains every dependency, and client assets
-# are served by Zephyr, so the image only needs Node and one file.
+# Run pnpm build from the example root before you build this image.
 FROM node:24-alpine
 WORKDIR /app
 ENV NODE_ENV=production PORT=8080

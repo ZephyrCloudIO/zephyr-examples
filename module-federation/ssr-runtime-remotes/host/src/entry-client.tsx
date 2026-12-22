@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
-import { fixedNames, names, type Origins, type RemoteName } from '../../shared/remotes';
+import { fixedOrigins, names, type RemoteName } from '../../shared/remotes';
 import { App } from './App';
 import { createStoreRuntime, loadContainer, type Modules } from './federation';
 import { RENDER_INFO_ID, type RenderInfo } from './render-info';
@@ -21,7 +21,7 @@ function browserInfo(): RenderInfo {
   return {
     runtime: 'Browser only',
     hostOrigin: location.origin,
-    origins: Object.fromEntries(fixedNames.map(key => [key, builds[key].url])) as Origins,
+    origins: fixedOrigins(builds),
     unavailable: [],
     cohort,
     bucket,

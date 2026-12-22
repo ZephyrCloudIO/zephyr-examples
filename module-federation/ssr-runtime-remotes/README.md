@@ -14,14 +14,16 @@ The NEVER LOCALHOST store loads five independent Module Federation remotes from 
 Fastify chooses a product release for each visitor and renders the store on the server.
 React hydrates the page with the same five builds. The direct Zephyr URL runs the full store in the browser.
 
+[Open the store](https://zackary-chapple-34429-ssr-runtime-remotes-host-ze-d68816968-ze.zephyrcloud.app/) · [Preview the candidate](https://zackary-chapple-34429-ssr-runtime-remotes-host-ze-d68816968-ze.zephyrcloud.app/?preview=candidate#release)
+
 | Workspace | Bundler | Dev port | Responsibility |
 | --- | --- | --- | --- |
 | host | Vite | 7240 | Navigation, layout, footer, shared state, inspector and Fastify server |
-| catalog | Rsbuild | 7241 | Hero, search, filters, grid and campaign |
-| product | Rsbuild | 7242 | Product cards, details and recommendations |
-| checkout | Rsbuild | 7243 | Quantities, discounts and demo checkout |
-| account | Rsbuild | 7244 | Profile and release channels |
-| design-system | Rsbuild | 7245 | v1.4 and v2.0 buttons, cards and design tokens |
+| [catalog](https://zackary-chapple-34312-ssr-runtime-remotes-catalog-045f2fa58-ze.zephyrcloud.app/) | Rsbuild | 7241 | Hero, search, filters, grid and campaign |
+| product ([stable](https://zackary-chapple-34338-ssr-runtime-remotes-product-2ed63fa0b-ze.zephyrcloud.app/), [candidate](https://zackary-chapple-34343-ssr-runtime-remotes-product-9fed75085-ze.zephyrcloud.app/)) | Rsbuild | 7242 | Product cards, details and recommendations |
+| [checkout](https://zackary-chapple-34322-ssr-runtime-remotes-checkou-7d2a530fb-ze.zephyrcloud.app/) | Rsbuild | 7243 | Quantities, discounts and demo checkout |
+| [account](https://zackary-chapple-34277-ssr-runtime-remotes-account-c07df6f86-ze.zephyrcloud.app/) | Rsbuild | 7244 | Profile and release channels |
+| [design-system](https://zackary-chapple-34330-ssr-runtime-remotes-design--6e932784b-ze.zephyrcloud.app/) | Rsbuild | 7245 | v1.4 and v2.0 buttons, cards and design tokens |
 
 ## Quick Start
 
@@ -36,7 +38,6 @@ pnpm build
 
 The build deploys the five remotes, including stable and candidate releases of the product remote.
 It then deploys the host and bundles Fastify for your Node.js server.
-Each remote URL opens its standalone page.
 
 For local development, run `pnpm dev` and open `http://localhost:7240` when all five remotes are ready.
 This mode loads the stable product from the local development server. The Zephyr plugins remain active.
@@ -104,7 +105,8 @@ Changing these settings requires a restart. It does not require a build.
 - [Vite](host/vite.config.ts) reads each remote's `zephyr-stable.json` and `product/zephyr-candidate.json`.
   The deployment hook records those builds and the host URL in `host/server/zephyr-deployment.json`.
   Git ignores the generated files.
-- [Fastify](host/server/render.tsx) loads the host HTML shell and the remote Node.js manifests in parallel.
+- [The server build](host/vite.server.config.ts) embeds the Vite client HTML and the pinned deployment record in one Node.js bundle.
+  [Fastify](host/server/fastify.tsx) loads the five remote Node.js manifests in parallel. It uses the pinned host URL for scripts, styles and images.
   It serializes the selected product origin, the four fixed origins and any missing regions into the HTML.
 - [The browser](host/src/entry-client.tsx) loads each matching browser manifest before it calls `hydrateRoot`.
   If another remote fails during startup, React renders the available regions again. The release panel shows **Client fallback**.
@@ -144,7 +146,8 @@ Keep lazy imports out of server-rendered cards. A later import could use the nex
 
 ## Tests
 
-Stop the local server first. After `pnpm build`, run the following commands.
+Run `pnpm typecheck` to check the host, remotes and tests without deploying.
+After `pnpm build`, run the browser tests.
 
 ```bash
 pnpm exec playwright install chromium
@@ -153,7 +156,8 @@ pnpm test
 
 Playwright visits the recorded Zephyr URLs and starts Fastify on ports 7246 through 7248.
 It checks the inspector, channel changes, desktop and mobile shopping, release selection, rollback and same-build hydration.
-It also blocks each remote entry separately to check that the other regions still work.
+It compares the build headers and HTML for 20 concurrent requests. It blocks each remote entry separately to check that the other regions still work.
+The tests use the URLs from your build. They require network access to Zephyr.
 
 ## Deploy
 
