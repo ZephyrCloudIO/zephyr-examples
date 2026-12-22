@@ -23,6 +23,22 @@ Two providers expose the same design system interface. The host selects the prov
 | [`checkout`](https://zackary-chapple-34427-nl-rsbuild-checkout-zephyr--65ae386d5-ze.zephyrcloud.app/) | 7205 | `rsbuild_checkout` | Cart quantities, discount and demo checkout |
 | [`account`](https://zackary-chapple-34418-nl-rsbuild-account-zephyr-e-b1deb733e-ze.zephyrcloud.app/) | 7206 | `rsbuild_account` | Profile and release controls |
 
+## Storefront walkthrough
+
+**Boundaries** shows which app owns each region. The labels identify the app, bundler and active design system version. Turn it off to see the storefront as a shopper does.
+
+| Boundaries off · v1.4 | Boundaries on · v1.4 |
+| --- | --- |
+| [![Storefront with the Edge Hoodie, product grid and cart](docs/boundaries-off.png)](docs/boundaries-off.png) | [![Colored outlines identify the host, catalog, product, checkout and account](docs/boundaries-on.png)](docs/boundaries-on.png) |
+
+The **DS** switch lets teams preview a design system upgrade one region at a time. Select **v1.4** for Obsidian Emerald or **v2.0** for Aurora Precision across the store. **Split** follows each region’s release channel.
+
+| v2.0 everywhere | Split · two versions on one page |
+| --- | --- |
+| [![All regions use Aurora Precision with blue cards and gradient buttons](docs/ds-v2.png)](docs/ds-v2.png) | [![Catalog and checkout use v1.4 while recommendations and account use v2.0](docs/ds-split.png)](docs/ds-split.png) |
+
+In **Split**, compare the green checkout button with the blue **Manage channels** button. Catalog and checkout keep v1.4 while product recommendations and account use v2.0. The cart keeps all three items and the $160 total. Switching versions affects only your page.
+
 ## Run the example
 
 Use Node.js 24 and pnpm 10.33.0. Run these commands in this directory.
@@ -75,7 +91,7 @@ pnpm --filter nl-rsbuild-host build
 Use `nl-rsbuild-emerald` for v1.4. Both providers expose `./design`.
 The host uses `loaded-first` so an unavailable entry cannot block the other remotes at startup.
 
-## Verify the storefront
+## Check the storefront
 
 ```sh
 pnpm typecheck
@@ -85,5 +101,5 @@ pnpm test
 
 Playwright starts the local servers or uses a running host.
 To check a deployment, set `STORE_URL` to the deployed host URL and run `pnpm test`.
-The tests verify each manifest, entry, standalone app, release selection, shopping flow and failure boundary.
+The tests check each manifest, entry, standalone app, release selection, shopping flow and failure boundary.
 They also check responsive layouts and detect requests to local servers from the deployed storefront.
