@@ -2,6 +2,7 @@
   "name": "nx_store_host",
   "version": "0.0.1",
   "private": true,
+  "type": "module",
   "zephyr:dependencies": {
     "nx_catalog": "workspace:*",
     "nx_product": "workspace:*",
@@ -11,5 +12,19 @@
   },
   "dependencies": {
     "@store/ui": "workspace:*"
+  },
+  "scripts": {
+    "build": "rspack build",
+    "dev": "rspack dev"
+  },
+  "nx": {
+    "projectType": "application",
+    "implicitDependencies": [
+      "nx_catalog",
+      "nx_product",
+      "nx_checkout",
+      "nx_account",
+      "nx_design"
+    ]
   }
 }

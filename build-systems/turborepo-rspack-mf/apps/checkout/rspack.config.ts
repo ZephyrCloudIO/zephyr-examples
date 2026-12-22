@@ -1,4 +1,8 @@
-import { configure } from '../../rspack.shared';
-import { mfConfig } from './module-federation.config';
+import { configure } from '../../rspack.shared.ts';
 
-export default configure(__dirname, 7423, mfConfig);
+export default configure(7423, {
+  name: 'turbo_checkout',
+  exposes: {
+    './Checkout': './src/Checkout.tsx',
+  },
+});

@@ -1,4 +1,10 @@
-import { configure } from '../../rspack.shared';
-import { mfConfig } from './module-federation.config';
+import { configure } from '../../rspack.shared.ts';
 
-export default configure(__dirname, 7421, mfConfig);
+export default configure(7421, {
+  name: 'turbo_catalog',
+  exposes: {
+    './Hero': './src/Hero.tsx',
+    './Catalog': './src/Catalog.tsx',
+    './Campaign': './src/Campaign.tsx',
+  },
+});

@@ -1,11 +1,10 @@
 import { createRoot } from 'react-dom/client';
 import type { ReactNode } from 'react';
-import { Button, Card } from './components';
-import type { Kit } from './contracts';
-import { emerald } from './tokens';
+import { v1 as ui } from './components';
 import './store.css';
 
-export const ui: Kit = { version: 'v1', tokens: emerald, Button, Card };
+export { ui };
+
 export function renderRemote(title: string, content: ReactNode) {
   const root = document.getElementById('root');
   if (!root) throw new Error('Missing root element');

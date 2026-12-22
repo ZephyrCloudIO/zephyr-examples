@@ -1,9 +1,8 @@
 import { useCart } from '@repo/ui/cart';
 import { useChannels } from '@repo/ui/channels';
-import { Button, Card, Dialog, SearchIcon } from '@repo/ui/components';
+import { Dialog, v1 as fallback, SearchIcon } from '@repo/ui/components';
 import type { Kit, Product, Region, Version } from '@repo/ui/contracts';
 import { campaign, products } from '@repo/ui/products';
-import { emerald } from '@repo/ui/tokens';
 import logo from '@repo/ui/zephyr.svg';
 import { lazy, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
@@ -19,7 +18,6 @@ const Checkout = lazy(() => import('turbo_checkout/Checkout'));
 const Account = lazy(() => import('turbo_account/Account'));
 
 const modes = { v1: 'v1.4', split: 'Split', v2: 'v2.0' };
-const fallback: Kit = { version: 'v1', tokens: emerald, Button, Card };
 const recommended = [products[1], products[3], products[4], products[5]];
 
 function Logo() {

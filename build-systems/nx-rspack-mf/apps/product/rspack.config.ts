@@ -1,11 +1,9 @@
-import { composePlugins, withNx, withReact } from '@nx/rspack';
-import { withModuleFederation } from '@nx/module-federation/rspack';
-import { withZephyr } from 'zephyr-rspack-plugin';
-import config from './module-federation.config';
+import { configure } from '../../rspack.shared.ts';
 
-export default composePlugins(
-  withNx(),
-  withReact({ svgr: false }),
-  withModuleFederation(config, { dts: false }),
-  withZephyr()
-);
+export default configure(7402, {
+  name: 'nx_product',
+  exposes: {
+    './Recommendations': './src/Recommendations.tsx',
+    './ProductDetail': './src/ProductDetail.tsx',
+  },
+});

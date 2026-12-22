@@ -2,7 +2,15 @@
   "name": "nx_product",
   "version": "0.0.1",
   "private": true,
+  "type": "module",
   "dependencies": {
     "@store/ui": "workspace:*"
+  },
+  "scripts": {
+    "build": "rspack build",
+    "dev": "rspack dev"
+  },
+  "nx": {
+    "projectType": "application"
   }
 }

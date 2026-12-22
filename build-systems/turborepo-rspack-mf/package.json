@@ -1,38 +1,37 @@
 {
   "name": "ze-starter-turbo",
   "private": true,
+  "type": "module",
   "scripts": {
-    "build": "turbo run build",
-    "check": "biome check",
+    "build": "turbo run build --concurrency=2",
     "dev": "turbo dev",
-    "format": "biome format --write",
-    "lint": "biome lint",
+    "lint": "biome check",
     "test": "playwright test",
-    "typecheck": "turbo run check-types"
+    "typecheck": "tsc --noEmit"
   },
   "packageManager": "pnpm@10.33.0",
   "dependencies": {
-    "@repo/typescript-config": "workspace:^",
-    "react-dom": "^19.2.0",
-    "react-router": "^7.18.2",
-    "react": "^19.2.0",
-    "zephyr-rspack-plugin": "1.11.0",
-    "@fontsource-variable/inter": "^5.2.0",
-    "@fontsource/roboto-condensed": "^5.2.0"
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/roboto-condensed": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.5"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.3.3",
-    "@rspack/cli": "^1.6.0",
-    "@rspack/core": "^1.6.0",
-    "@rspack/plugin-react-refresh": "^1.5.2",
-    "@types/react-dom": "^19.2.2",
-    "@types/react": "^19.2.2",
-    "cross-env": "^10.1.0",
-    "react-refresh": "^0.18.0",
-    "ts-node": "^10.9.2",
-    "turbo": "2.11.17",
-    "typescript": "^5.9.3",
-    "@playwright/test": "1.61.1",
-    "@types/node": "^24.0.0"
+    "@biomejs/biome": "^2.6.11",
+    "@module-federation/runtime-tools": "^2.9.7",
+    "@playwright/test": "^1.66.1",
+    "@rspack/cli": "^2.3.7",
+    "@rspack/core": "^2.3.7",
+    "@rspack/dev-server": "^2.2.3",
+    "@rspack/plugin-react-refresh": "^2.0.4",
+    "@types/debug": "^4.1.13",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "react-refresh": "^0.19.0",
+    "turbo": "^2.11.17",
+    "typescript": "^7.1.2",
+    "zephyr-rspack-plugin": "1.11.1"
   }
 }

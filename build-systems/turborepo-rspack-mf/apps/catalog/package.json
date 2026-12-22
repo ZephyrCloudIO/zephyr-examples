@@ -1,13 +1,11 @@
 {
   "name": "turbo_catalog",
   "private": true,
+  "type": "module",
   "version": "1.0.0",
   "scripts": {
-    "build": "cross-env NODE_ENV=production rspack build",
-    "check": "biome check --write",
-    "dev": "cross-env NODE_ENV=development rspack serve",
-    "format": "biome format --write",
-    "check-types": "tsc --noEmit"
+    "build": "rspack build",
+    "dev": "rspack dev"
   },
   "dependencies": {
     "@repo/ui": "workspace:*"

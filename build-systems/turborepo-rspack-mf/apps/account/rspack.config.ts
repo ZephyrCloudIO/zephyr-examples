@@ -1,4 +1,8 @@
-import { configure } from '../../rspack.shared';
-import { mfConfig } from './module-federation.config';
+import { configure } from '../../rspack.shared.ts';
 
-export default configure(__dirname, 7424, mfConfig);
+export default configure(7424, {
+  name: 'turbo_account',
+  exposes: {
+    './Account': './src/Account.tsx',
+  },
+});

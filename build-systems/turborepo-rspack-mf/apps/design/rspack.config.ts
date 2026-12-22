@@ -1,4 +1,9 @@
-import { configure } from '../../rspack.shared';
-import { mfConfig } from './module-federation.config';
+import { configure } from '../../rspack.shared.ts';
 
-export default configure(__dirname, 7425, mfConfig);
+export default configure(7425, {
+  name: 'turbo_design',
+  exposes: {
+    './v1': './src/v1.tsx',
+    './v2': './src/v2.tsx',
+  },
+});

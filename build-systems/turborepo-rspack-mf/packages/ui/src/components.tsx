@@ -1,5 +1,6 @@
 import { type ButtonHTMLAttributes, type ReactNode, useEffect, useRef } from 'react';
-import type { Photo, Product } from './contracts';
+import type { Kit, Photo, Product } from './contracts';
+import { emerald } from './tokens';
 
 export function Dialog({
   title,
@@ -73,3 +74,5 @@ export const Card = ({
     </div>
   </article>
 );
+
+export const v1: Kit = { version: 'v1', tokens: emerald, Button, Card };

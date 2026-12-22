@@ -17,6 +17,7 @@ export default defineConfig({
     ? undefined
     : {
         command: 'pnpm dev',
+        gracefulShutdown: { signal: 'SIGTERM', timeout: 15000 },
         url: baseURL,
         timeout: 120000,
       },

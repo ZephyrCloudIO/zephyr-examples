@@ -1,11 +1,10 @@
 import { lazy, useEffect, useState } from 'react';
-import { Button, Card, Dialog, SearchIcon } from '@store/ui/components';
+import { Dialog, SearchIcon, v1 as fallback } from '@store/ui/components';
 import { useCart } from '@store/ui/cart';
 import { useChannels } from '@store/ui/channels';
 import type { Kit, Product, Region, Version } from '@store/ui/contracts';
 import { products, campaign } from '@store/ui/products';
 import logo from '@store/ui/zephyr.svg';
-import { emerald } from '@store/ui/tokens';
 import { Config } from './Config';
 import { InspectProject, Remote, Tag } from './Remote';
 
@@ -18,7 +17,6 @@ const Checkout = lazy(() => import('nx_checkout/Checkout'));
 const Account = lazy(() => import('nx_account/Account'));
 
 const modes = { v1: 'v1.4', split: 'Split', v2: 'v2.0' };
-const fallback: Kit = { version: 'v1', tokens: emerald, Button, Card };
 const recommended = [products[1], products[3], products[4], products[5]];
 
 function Logo() {

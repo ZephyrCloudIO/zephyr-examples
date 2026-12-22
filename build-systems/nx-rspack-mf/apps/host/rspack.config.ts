@@ -1,11 +1,12 @@
-import { composePlugins, withNx, withReact } from '@nx/rspack';
-import { withModuleFederation } from '@nx/module-federation/rspack';
-import { withZephyr } from 'zephyr-rspack-plugin';
-import config from './module-federation.config';
+import { configure } from '../../rspack.shared.ts';
 
-export default composePlugins(
-  withNx(),
-  withReact({ svgr: false }),
-  withModuleFederation(config, { dts: false, shareStrategy: 'loaded-first' }),
-  withZephyr()
-);
+export default configure(7400, {
+  name: 'nx_store_host',
+  remotes: {
+    nx_catalog: 'nx_catalog@http://localhost:7401/remoteEntry.js',
+    nx_product: 'nx_product@http://localhost:7402/remoteEntry.js',
+    nx_checkout: 'nx_checkout@http://localhost:7403/remoteEntry.js',
+    nx_account: 'nx_account@http://localhost:7404/remoteEntry.js',
+    nx_design: 'nx_design@http://localhost:7405/remoteEntry.js',
+  },
+});

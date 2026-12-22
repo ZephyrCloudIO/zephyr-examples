@@ -1,11 +1,8 @@
-import { composePlugins, withNx, withReact } from '@nx/rspack';
-import { withModuleFederation } from '@nx/module-federation/rspack';
-import { withZephyr } from 'zephyr-rspack-plugin';
-import config from './module-federation.config';
+import { configure } from '../../rspack.shared.ts';
 
-export default composePlugins(
-  withNx(),
-  withReact({ svgr: false }),
-  withModuleFederation(config, { dts: false }),
-  withZephyr()
-);
+export default configure(7403, {
+  name: 'nx_checkout',
+  exposes: {
+    './Checkout': './src/Checkout.tsx',
+  },
+});

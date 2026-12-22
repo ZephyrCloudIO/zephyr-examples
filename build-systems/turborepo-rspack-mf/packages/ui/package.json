@@ -4,22 +4,13 @@
   "version": "1.0.0",
   "exports": {
     "./components": "./src/components.tsx",
-    "./*": "./src/*",
     "./products": "./src/products.ts",
     "./cart": "./src/cart.ts",
     "./contracts": "./src/contracts.ts",
     "./channels": "./src/channels.ts",
     "./standalone": "./src/standalone.tsx",
-    "./tokens": "./src/tokens.ts"
-  },
-  "scripts": {
-    "check-types": "tsc --noEmit"
-  },
-  "devDependencies": {
-    "@repo/typescript-config": "workspace:*"
-  },
-  "dependencies": {
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "./tokens": "./src/tokens.ts",
+    "./store.css": "./src/store.css",
+    "./zephyr.svg": "./src/zephyr.svg"
   }
 }

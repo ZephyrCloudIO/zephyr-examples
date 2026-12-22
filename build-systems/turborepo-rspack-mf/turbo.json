@@ -4,7 +4,6 @@
   "tasks": {
     "build": {
       "cache": false,
-      "outputs": ["dist/**"],
       "passThroughEnv": ["ZE_*", "GITHUB_*", "CI"]
     },
     "turbo_store_host#build": {
@@ -16,11 +15,7 @@
         "turbo_design#build"
       ],
       "cache": false,
-      "outputs": ["dist/**"],
       "passThroughEnv": ["ZE_*", "GITHUB_*", "CI"]
-    },
-    "check-types": {
-      "dependsOn": ["^check-types"]
     },
     "dev": {
       "cache": false,
