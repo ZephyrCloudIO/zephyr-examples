@@ -10,21 +10,22 @@ complexity: advanced
 
 # NEVER LOCALHOST with Nx and Rspack
 
-The Rspack host loads five independently deployed React remotes through Module Federation.
-The host keeps cart and release state in memory. You can change a remote without replacing the other projects.
+The Rspack host loads five independently deployed React remotes.
+It keeps the cart and release settings in memory while you switch design versions.
 
-| Project | Owner | Responsibility | Development URL |
-| --- | --- | --- | --- |
-| `nx_store_host` | Storefront | Navigation, layout, footer and shared state | [Host](http://localhost:7400) |
-| `nx_catalog` | Merchandising | Hero, search, filters, product grid and campaign | [Catalog](http://localhost:7401) |
-| `nx_product` | Product experience | Recommendations, product photos and options | [Product](http://localhost:7402) |
-| `nx_checkout` | Commerce | Cart, discounts and demo orders | [Checkout](http://localhost:7403) |
-| `nx_account` | Identity | Profile and release channels | [Account](http://localhost:7404) |
-| `nx_design` | Design systems | Versioned buttons, cards and color tokens | [Design](http://localhost:7405) |
+| Project | Owner | Responsibility | Local port | Zephyr demo |
+| --- | --- | --- | --- | --- |
+| `nx_store_host` | Storefront | Navigation, layout, footer and shared state | [7400](http://localhost:7400) | [Host](https://zackary-chapple-34716-nx-store-host-zephyr-exampl-2f73704a1-ze.zephyrcloud.app/) |
+| `nx_catalog` | Merchandising | Hero, search, filters, product grid and campaign | [7401](http://localhost:7401) | [Catalog](https://zackary-chapple-34696-nx-catalog-zephyr-examples--7fba76a15-ze.zephyrcloud.app/) |
+| `nx_product` | Product experience | Recommendations, product photos and options | [7402](http://localhost:7402) | [Product](https://zackary-chapple-34695-nx-product-zephyr-examples--819945fb7-ze.zephyrcloud.app/) |
+| `nx_checkout` | Commerce | Cart, discounts and demo orders | [7403](http://localhost:7403) | [Checkout](https://zackary-chapple-34701-nx-checkout-zephyr-examples-3698d82a4-ze.zephyrcloud.app/) |
+| `nx_account` | Identity | Profile and release channels | [7404](http://localhost:7404) | [Account](https://zackary-chapple-34702-nx-account-zephyr-examples--0389af346-ze.zephyrcloud.app/) |
+| `nx_design` | Design systems | Versioned buttons, cards and color tokens | [7405](http://localhost:7405) | [Design](https://zackary-chapple-34712-nx-design-zephyr-examples-z-8aa3e9e43-ze.zephyrcloud.app/) |
 
 ## Run the store
 
-Use Node.js 24 and pnpm 10.33.0. Run these commands in this directory.
+Use Node.js 24 and pnpm 10.33.0. Sign in to Zephyr or supply `ZE_CI_TOKEN` in CI.
+Run these commands in this directory.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -50,39 +51,29 @@ Open any remote directly to test it in isolation.
 
 ## Build and deploy
 
-The host declares all five remotes as implicit dependencies in `apps/host/project.json`.
-The `^build` rule in `nx.json` makes Nx build these projects before the host.
+Nx reads the host's five implicit dependencies from `apps/host/package.json`.
+The `^build` rule in `nx.json` builds the remotes before the host.
 Run `pnpm nx graph` to inspect the project graph.
-The apps import shared contracts, data and fallback components from the `@store/ui` workspace library in `shared/`.
 
-Use an authenticated Zephyr session or supply `ZE_CI_TOKEN` through your CI environment.
-Run the full build before you deploy an individual remote.
+Nx 24 removed its Module Federation wrapper. The projects use Rspack's federation plugin directly.
+Use TypeScript 6 with Nx 24 and TypeScript ESLint 8.
 
-```sh
-pnpm build
-```
+Run `pnpm build` for the first deployment. The build runs up to two tasks at a time.
+Each app uses `rspack.shared.ts` and declares its modules and port in its own `rspack.config.ts`.
+Zephyr uses `zephyr:dependencies` in `apps/host/package.json` to resolve the deployed remotes.
 
-Each build runs the Zephyr Rspack plugin. The build tasks skip the cache so that Zephyr receives every deployment.
-The host declares all five remotes in `zephyr:dependencies` in `apps/host/package.json`.
-Zephyr resolves the deployed entries when it builds the host.
-
-To deploy one change, run the command for the affected remote.
+To change the filters, edit `apps/catalog/src/Catalog.tsx`. Deploy only the catalog.
 
 ```sh
-pnpm nx build nx_catalog
-pnpm nx build nx_product
-pnpm nx build nx_checkout
-pnpm nx build nx_account
-pnpm nx build nx_design
+pnpm nx build nx_catalog --outputStyle=stream
 ```
 
-For example, change the filters in `apps/catalog/src/Catalog.tsx` and build only `nx_catalog`.
-Keep the exposed module names and props compatible with the host.
-Rebuild all consumers when you change shared contracts.
+Keep exposed module names and props compatible with the host.
+Rebuild affected apps when you change shared contracts in `shared/`.
 
 ## Check the store
 
-Stop the development servers before the local browser tests. Playwright starts them automatically.
+Stop the local servers first. Playwright starts them for local tests.
 
 ```sh
 pnpm typecheck
@@ -91,7 +82,6 @@ pnpm exec playwright install chromium
 pnpm test
 ```
 
-To test a deployment, set `STORE_URL` to the HTTPS host URL from the build log.
-Run `pnpm test` again. Playwright checks all five entries and standalone pages in desktop and mobile Chromium.
-The tests cover the inspector, version switches, release channels, shopping and individual remote failures.
-They also check for requests to local servers on a deployed page.
+Set `STORE_URL` to a deployed host URL to run the same tests against Zephyr.
+The tests cover desktop and mobile layouts, shopping, release changes and individual remote failures.
+They also check for requests to local servers from the deployment.
