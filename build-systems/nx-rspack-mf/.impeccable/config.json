@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "shared/store.css"
+        ],
+        "createdAt": "2026-12-22T15:04:54.814Z",
+        "reason": "Storefront brief: PR #227 uses Inter for the NEVER LOCALHOST store interface."
+      },
+      {
+        "rule": "overused-font",
+        "value": "roboto",
+        "files": [
+          "shared/store.css"
+        ],
+        "createdAt": "2026-12-22T15:04:54.830Z",
+        "reason": "Storefront brief: PR #227 uses Roboto Condensed for the NEVER LOCALHOST campaign headings."
+      }
+    ]
+  }
+}
