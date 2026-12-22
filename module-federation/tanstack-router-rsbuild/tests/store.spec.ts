@@ -19,7 +19,7 @@ test.beforeAll(async ({ request, baseURL }) => {
   expect(Object.keys(origins).sort()).toEqual(Object.keys(titles).sort());
   expect(new Set([...Object.values(origins), new URL(baseURL!).origin]).size).toBe(6);
   await Promise.all(
-    Object.values(origins).map(async origin => {
+    Object.entries(origins).map(async ([alias, origin]) => {
       if (baseURL?.startsWith('https:')) expect(origin).toMatch(/^https:/);
       await expect
         .poll(
@@ -31,6 +31,12 @@ test.beforeAll(async ({ request, baseURL }) => {
           { timeout: 55000, message: origin }
         )
         .toBe(true);
+      const remote = await request.get(origin + '/mf-manifest.json', { maxRetries: 2 });
+      expect(remote.ok()).toBeTruthy();
+      const { name, exposes } = await remote.json();
+      expect(name, origin).toBe(alias);
+      const expected = modules.filter(m => m.alias === alias).map(m => m.moduleName);
+      expect(exposes.map((item: { name: string }) => item.name).sort(), alias).toEqual(expected.sort());
     })
   );
 });

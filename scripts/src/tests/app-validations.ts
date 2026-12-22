@@ -212,27 +212,27 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
     uniqueText: ["Federated starter card", "angular_rsbuild_remote"],
     required: true,
   },
-  "tanstack-router-rsbuild-host": {
+  "tanstack-store-rsbuild-host": {
     uniqueText: ["Zephyr Store", "See How Remotes Compose", "Edge Hoodie", "Frequently Federated Together", "Your Cart", "Release channels"],
     required: true,
   },
-  "tanstack-router-rsbuild-catalog": {
+  "tanstack-store-rsbuild-catalog": {
     uniqueText: ["Catalog · Rsbuild", "Edge Hoodie", "Federation Field Jacket"],
     required: true,
   },
-  "tanstack-router-rsbuild-checkout": {
+  "tanstack-store-rsbuild-checkout": {
     uniqueText: ["Checkout · Rsbuild", "Your Cart", "Add Edge Hoodie"],
     required: true,
   },
-  "tanstack-router-rsbuild-product": {
+  "tanstack-store-rsbuild-product": {
     uniqueText: ["Product · Rsbuild", "Edge Hoodie", "Add to cart"],
     required: true,
   },
-  "tanstack-router-rsbuild-account": {
+  "tanstack-store-rsbuild-account": {
     uniqueText: ["Account · Rsbuild", "Ada Park", "Release channels"],
     required: true,
   },
-  "tanstack-router-rsbuild-design-system": {
+  "tanstack-store-rsbuild-design-system": {
     uniqueText: ["Design system · Rsbuild", "Obsidian Emerald", "Aurora Precision"],
     required: true,
   },

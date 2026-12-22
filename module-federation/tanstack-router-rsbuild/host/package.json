@@ -1,5 +1,5 @@
 {
-  "name": "tanstack-router-rsbuild-host",
+  "name": "tanstack-store-rsbuild-host",
   "version": "1.0.0",
   "private": true,
   "type": "module",

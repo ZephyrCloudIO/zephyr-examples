@@ -54,7 +54,7 @@ Each region has its own loading and error states. If the design system fails, th
 
 ## Deploy and test
 
-Sign in to Zephyr Cloud. The build checks TypeScript and deploys all five remotes before the host. For production builds, `host/zephyr.config.ts` maps the federation names to the Zephyr apps.
+Sign in to Zephyr Cloud. The build checks TypeScript and deploys all five remotes before the host. For production builds, `host/zephyr.config.ts` maps the federation names to the Zephyr apps. The `tanstack-store-rsbuild-*` names keep older router deployments with different exports out of this store.
 
 ```bash
 pnpm build

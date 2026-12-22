@@ -5,12 +5,12 @@
   "private": true,
   "scripts": {
     "build": "pnpm typecheck && pnpm build-catalog && pnpm build-product && pnpm build-checkout && pnpm build-account && pnpm build-design-system && pnpm build-host",
-    "build-catalog": "pnpm --filter tanstack-router-rsbuild-catalog build",
-    "build-product": "pnpm --filter tanstack-router-rsbuild-product build",
-    "build-checkout": "pnpm --filter tanstack-router-rsbuild-checkout build",
-    "build-account": "pnpm --filter tanstack-router-rsbuild-account build",
-    "build-design-system": "pnpm --filter tanstack-router-rsbuild-design-system build",
-    "build-host": "pnpm --filter tanstack-router-rsbuild-host build",
+    "build-catalog": "pnpm --filter tanstack-store-rsbuild-catalog build",
+    "build-product": "pnpm --filter tanstack-store-rsbuild-product build",
+    "build-checkout": "pnpm --filter tanstack-store-rsbuild-checkout build",
+    "build-account": "pnpm --filter tanstack-store-rsbuild-account build",
+    "build-design-system": "pnpm --filter tanstack-store-rsbuild-design-system build",
+    "build-host": "pnpm --filter tanstack-store-rsbuild-host build",
     "dev": "pnpm -r --parallel run dev",
     "typecheck": "pnpm -r run typecheck && tsc -p tsconfig.tests.json",
     "test": "playwright test"
