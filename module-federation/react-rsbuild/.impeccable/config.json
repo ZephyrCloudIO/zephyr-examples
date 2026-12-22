@@ -7,18 +7,18 @@
         "rule": "overused-font",
         "value": "inter",
         "files": [
-          "module-federation/react-rsbuild/shared/store.css"
+          "shared/store.css"
         ],
-        "createdAt": "2026-12-22T15:01:44.442Z",
+        "createdAt": "2026-12-22T15:02:53.009Z",
         "reason": "Agent: the rollout requires the Inter body typography from the storefront in PR #227."
       },
       {
         "rule": "overused-font",
         "value": "roboto",
         "files": [
-          "module-federation/react-rsbuild/shared/store.css"
+          "shared/store.css"
         ],
-        "createdAt": "2026-12-22T15:01:44.460Z",
+        "createdAt": "2026-12-22T15:02:53.031Z",
         "reason": "Agent: the rollout requires the Roboto Condensed display typography from the storefront in PR #227."
       }
     ]
