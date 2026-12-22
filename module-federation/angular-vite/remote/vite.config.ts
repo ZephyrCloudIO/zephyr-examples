@@ -1,13 +1,14 @@
 import angular from '@analogjs/vite-plugin-angular';
-import { federation } from '@module-federation/vite';
 import { defineConfig } from 'vite';
 import { withZephyr, type ModuleFederationOptions } from 'vite-plugin-zephyr';
 
 const mfConfig: ModuleFederationOptions = {
   name: 'angular_vite_remote',
+  dts: false,
+  shareStrategy: 'loaded-first',
   filename: 'remoteEntry.js',
   exposes: {
-    './PromoCard': './src/promo-card.component.ts',
+    './Catalog': './src/catalog.component.ts',
   },
   shared: {
     '@angular/core': { singleton: true, strictVersion: true },
@@ -18,10 +19,11 @@ const mfConfig: ModuleFederationOptions = {
 };
 
 export default defineConfig({
-  plugins: [angular(), federation(mfConfig), withZephyr()],
+  plugins: [angular(), withZephyr({ mfConfig })],
   server: {
-    origin: 'http://localhost:5174',
-    port: 5174,
+    strictPort: true,
+    origin: 'http://localhost:6553',
+    port: 6553,
   },
   build: {
     target: 'chrome89',

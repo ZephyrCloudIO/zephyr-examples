@@ -91,19 +91,12 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
     uniqueText: ["Remote 2", "Module Federation"],
   },
   "angular-vite-host": {
-    uniqueText: [
-      "Angular + Vite",
-      "Remote loaded by the host",
-      "Federated starter card",
-      "angular_vite_remote",
-    ],
+    uniqueText: ["Angular + Vite", "NEVER LOCALHOST", "Sub-ms Mechanical Keyboard", "Your Cart"],
+    required: true,
   },
   "angular-vite-remote": {
-    uniqueText: [
-      "Federated starter card",
-      "angular_vite_remote",
-      "./PromoCard",
-    ],
+    uniqueText: ["Catalog · Angular + Vite", "Edge Hoodie", "Rolldown Studio Cap"],
+    required: true,
   },
 
   // Airbnb clone microfrontends
@@ -205,11 +198,11 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
     uniqueText: ["Basic Host-Remote", "Provider button"],
   },
   "angular-rsbuild-host": {
-    uniqueText: ["Angular + Rsbuild", "Remote loaded by the host"],
+    uniqueText: ["Angular + Rsbuild", "NEVER LOCALHOST", "Sub-ms Mechanical Keyboard", "Your Cart"],
     required: true,
   },
   "angular-rsbuild-remote": {
-    uniqueText: ["Federated starter card", "angular_rsbuild_remote"],
+    uniqueText: ["Catalog · Angular + Rsbuild", "Edge Hoodie", "Rolldown Studio Cap"],
     required: true,
   },
   "tanstack-router-rsbuild-host": {

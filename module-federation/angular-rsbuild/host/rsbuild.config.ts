@@ -14,12 +14,12 @@ export default async () => createConfig({
     assets: [],
     browser: './src/main.ts',
     devServer: {
-      port: 4200,
+      port: 6550,
     },
     index: './src/index.html',
     outputHashing: 'none',
     outputPath: './dist',
-    styles: ['./src/styles.css'],
+    styles: ['../shared/store.css'],
   },
   rsbuildConfigOverrides: {
     output: {
@@ -41,9 +41,11 @@ export default async () => createConfig({
       ...(config.plugins ?? []),
       ...(browser?.plugins ?? []),
       pluginModuleFederation({
+        dts: false,
+        shareStrategy: 'loaded-first',
         name: 'angular_rsbuild_host',
         remotes: {
-          angular_rsbuild_remote: 'angular_rsbuild_remote@http://localhost:4201/mf-manifest.json',
+          angular_rsbuild_remote: 'angular_rsbuild_remote@http://localhost:6551/mf-manifest.json',
         },
         shared,
       }),

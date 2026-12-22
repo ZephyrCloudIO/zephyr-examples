@@ -1,16 +1,17 @@
 import angular from '@analogjs/vite-plugin-angular';
-import { federation } from '@module-federation/vite';
 import { defineConfig } from 'vite';
 import { withZephyr, type ModuleFederationOptions } from 'vite-plugin-zephyr';
 
 const mfConfig: ModuleFederationOptions = {
   name: 'angular_vite_host',
+  dts: false,
+  shareStrategy: 'loaded-first',
   filename: 'remoteEntry.js',
   remotes: {
     angular_vite_remote: {
       type: 'module',
       name: 'angular_vite_remote',
-      entry: 'http://localhost:5174/remoteEntry.js',
+      entry: 'http://localhost:6553/remoteEntry.js',
       entryGlobalName: 'angular_vite_remote',
       shareScope: 'default',
     },
@@ -24,10 +25,11 @@ const mfConfig: ModuleFederationOptions = {
 };
 
 export default defineConfig({
-  plugins: [angular(), federation(mfConfig), withZephyr()],
+  plugins: [angular(), withZephyr({ mfConfig })],
   server: {
-    origin: 'http://localhost:5173',
-    port: 5173,
+    strictPort: true,
+    origin: 'http://localhost:6552',
+    port: 6552,
   },
   build: {
     target: 'chrome89',

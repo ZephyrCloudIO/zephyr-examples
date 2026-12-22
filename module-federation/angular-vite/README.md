@@ -10,53 +10,64 @@ complexity: intermediate
 
 # Angular + Vite Module Federation
 
-> Angular micro-frontends using Vite Module Federation, deployed with Zephyr Cloud.
+NEVER LOCALHOST is a six-product storefront. The Angular 21.2.28 host loads a standalone catalog component at runtime.
+The host manages the campaign, cart, discount and demo checkout. The remote handles search, filters, sorting and product details.
 
-## Tech Stack
+## Run the store
 
-- Angular 21
-- Vite 8
-- Angular zoneless change detection
-- `@analogjs/vite-plugin-angular`
-- `@module-federation/vite` through `vite-plugin-zephyr`
-- TypeScript
-
-## Quick Start
+Use Node.js 24 and pnpm 10.33.0.
 
 ```bash
 npx degit ZephyrCloudIO/zephyr-examples/module-federation/angular-vite my-app
 cd my-app
-pnpm install
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-## What's Inside
+Open the [host](http://localhost:6552) or the [standalone catalog](http://localhost:6553).
+The catalog has its own cart when you run it separately.
+Select **See How Remotes Compose** to show the boundaries. Select **Inspect Config** to see the remote name and entry type.
 
-- `remote/` exposes `PromoCardComponent` as `angular_vite_remote/PromoCard`
-- `host/` imports the remote component at runtime and renders it with `NgComponentOutlet`
-- Both apps use Vite, standalone Angular components, zoneless change detection, and shared Module Federation config
-- Vite runs `@module-federation/vite` directly and `vite-plugin-zephyr` alongside it
-- The host declares `zephyr:dependencies` so Zephyr can resolve `angular_vite_remote` during deployment
+## How federation works
 
-## Why Analog's Vite Plugin?
+The Angular CLI keeps its Vite configuration internal. This example runs Vite 8 directly with `@analogjs/vite-plugin-angular`.
+`withZephyr({ mfConfig })` registers `@module-federation/vite` and the Zephyr runtime plugin.
+The host imports the remote as an ES module through `remoteEntry.js`.
 
-Angular's official `application` builder is the default for new Angular apps and uses Vite for the development server. The Vite layer is encapsulated by the Angular CLI and cannot be directly configured, so it cannot receive `@module-federation/vite` plugins.
+- `remote/` exposes `CatalogComponent` as `angular_vite_remote/Catalog`.
+- `host/` imports the component and renders it with `NgComponentOutlet`.
+- `shared/` contains the product data, images, input types, styles and cart component for this example.
+- Both apps use Angular signals, zoneless change detection and shared Angular singletons.
 
-Angular's custom build pipeline docs call out tightly-coupled Module Federation as a niche reason to use a custom pipeline, and list the AnalogJS Vite plugin as the supported community option for building Angular through Vite directly.
+The host passes products and an `add` callback to the catalog.
+The callback updates the cart by SKU and option. If the catalog fails to load, the host keeps the cart available.
 
-Development ports:
-
-- Host: `http://localhost:5173`
-- Remote: `http://localhost:5174`
-- Remote entry: `http://localhost:5174/remoteEntry.js`
+The development entry is [`remoteEntry.js`](http://localhost:6553/remoteEntry.js).
+Zephyr can resolve a deployed remote during development. Check the network requests to identify the active entry.
 
 ## Deploy
+
+Sign in to Zephyr or configure `ZE_SERVER_TOKEN` in your build environment.
 
 ```bash
 pnpm build
 ```
 
-`pnpm build` builds the remote first, then the host. Zephyr Cloud deploys during each Vite build when `ZE_SERVER_TOKEN` is configured.
+The build deploys the remote first. The host declares `angular_vite_remote` in `zephyr:dependencies`.
+Zephyr resolves that dependency for the host build.
+
+## Test
+
+Run these commands in a second terminal while both development servers run.
+
+```bash
+pnpm exec playwright install chromium
+pnpm test
+```
+
+To test a deployment, set `HOST_URL` and `REMOTE_URL` to the two application URLs before you run `pnpm test`.
+The tests check the remote request, responsive layout, product options, cart totals, demo checkout and catalog failure.
+The demo starts with three items and applies a 20% discount. It takes no payment and stores no orders.
 
 ## Learn More
 

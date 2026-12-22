@@ -14,12 +14,12 @@ export default async () => createConfig({
     assets: [],
     browser: './src/main.ts',
     devServer: {
-      port: 4201,
+      port: 6551,
     },
     index: './src/index.html',
     outputHashing: 'none',
     outputPath: './dist',
-    styles: ['./src/styles.css'],
+    styles: ['../shared/store.css'],
   },
   rsbuildConfigOverrides: {
     output: {
@@ -41,10 +41,12 @@ export default async () => createConfig({
       ...(config.plugins ?? []),
       ...(browser?.plugins ?? []),
       pluginModuleFederation({
+        dts: false,
+        shareStrategy: 'loaded-first',
         name: 'angular_rsbuild_remote',
         filename: 'remoteEntry.js',
         exposes: {
-          './PromoCard': './src/promo-card.component.ts',
+          './Catalog': './src/catalog.component.ts',
         },
         shared,
       }),

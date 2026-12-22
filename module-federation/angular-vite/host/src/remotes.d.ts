@@ -1,5 +1,5 @@
-declare module 'angular_vite_remote/PromoCard' {
+declare module 'angular_vite_remote/Catalog' {
   import type { Type } from '@angular/core';
 
-  export const PromoCardComponent: Type<unknown>;
+  export const CatalogComponent: Type<unknown>;
 }

@@ -7,9 +7,25 @@
     "build": "pnpm build-remote && pnpm build-host",
     "build-host": "pnpm --filter=angular_rsbuild_host build",
     "build-remote": "pnpm --filter=angular_rsbuild_remote build",
-    "dev": "pnpm --filter=angular_rsbuild_remote dev & pnpm --filter=angular_rsbuild_host dev"
+    "dev": "pnpm -r --parallel run dev",
+    "test": "playwright test"
   },
-  "keywords": ["angular", "rsbuild", "module-federation", "zephyr"],
+  "keywords": [
+    "angular",
+    "rsbuild",
+    "module-federation",
+    "zephyr"
+  ],
   "author": "",
-  "license": "MIT"
+  "license": "MIT",
+  "packageManager": "pnpm@10.33.0",
+  "dependencies": {
+    "@angular/core": "20.3.36",
+    "@fontsource-variable/inter": "^5.2.0",
+    "@fontsource/roboto-condensed": "^5.2.0",
+    "tslib": "^2.8.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.61.1"
+  }
 }
