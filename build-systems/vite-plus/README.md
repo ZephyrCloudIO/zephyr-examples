@@ -83,10 +83,9 @@ During development, the host sets local entries for the current tab.
 
 ## Dependency choices
 
-- Vite+ 1.11.1 supplies Vite through `@voidzero-dev/vite-plus-core@8.4.4001`. The direct `vite` alias lets the adapters share this engine. Without the alias, pnpm also installed Vite 8.4.5.
-- `vite-plugin-zephyr@1.11.1` requires Rollup 4. pnpm installs its peer dependency automatically.
-- The host uses Module Federation runtime 2.9.7 to match the Vite adapter. Without the [registration hook](apps/host/src/entries.ts), only the first lazy remote used its Zephyr URL.
-- TypeScript 7.1.2 checks the workspace with Node.js 24 declarations. The lockfile uses React plugin 6.3.1 because 6.4.0 was under the 24-hour release threshold.
+- Keep the `vite` alias aligned with the `@voidzero-dev/vite-plus-core` version that Vite+ installs. This lets the adapters share one engine.
+- pnpm supplies the Rollup 4 peer dependency for `vite-plugin-zephyr`.
+- Match the host's Module Federation runtime to the Vite adapter. The [registration hook](apps/host/src/entries.ts) applies the Zephyr URL to each lazy remote.
 
 ## Check the storefront
 
@@ -103,9 +102,8 @@ Playwright starts the local apps if necessary. To check a deployment, supply the
 STORE_URL="<host URL>" pnpm test
 ```
 
-Headless Chromium passed all 28 tests locally and all 28 on the linked deployments.
-The tests cover desktop and mobile shopping, the inspector, release changes, cart retention, checkout, all standalone pages and each remote failure.
-The deployed host made no requests to local servers. All five remote entries in its manifest matched the linked builds byte for byte.
+Chromium checks desktop and mobile shopping, the inspector, release changes, cart retention, checkout, standalone pages and each remote failure.
+Deployment tests read the host manifest and check for requests to local servers.
 
 ## Learn More
 
