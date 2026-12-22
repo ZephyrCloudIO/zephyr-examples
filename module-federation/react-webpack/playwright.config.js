@@ -1,6 +1,6 @@
 const { defineConfig } = require('@playwright/test');
 
-const baseURL = process.env.STORE_URL || 'http://localhost:6441';
+const baseURL = process.env.STORE_URL || 'http://localhost:7320';
 
 module.exports = defineConfig({
   testDir: './tests',
@@ -11,6 +11,6 @@ module.exports = defineConfig({
     : {
         command: 'pnpm dev',
         url: baseURL,
-        timeout: 90000,
+        timeout: 150000,
       },
 });

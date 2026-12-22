@@ -58,7 +58,7 @@ importers:
         specifier: 1.11.0
         version: 1.11.0(webpack@5.106.2)
 
-  app1:
+  account:
     dependencies:
       react:
         specifier: 19.2.5
@@ -67,7 +67,43 @@ importers:
         specifier: 19.2.5
         version: 19.2.5(react@19.2.5)
 
-  app2:
+  catalog:
+    dependencies:
+      react:
+        specifier: 19.2.5
+        version: 19.2.5
+      react-dom:
+        specifier: 19.2.5
+        version: 19.2.5(react@19.2.5)
+
+  checkout:
+    dependencies:
+      react:
+        specifier: 19.2.5
+        version: 19.2.5
+      react-dom:
+        specifier: 19.2.5
+        version: 19.2.5(react@19.2.5)
+
+  design:
+    dependencies:
+      react:
+        specifier: 19.2.5
+        version: 19.2.5
+      react-dom:
+        specifier: 19.2.5
+        version: 19.2.5(react@19.2.5)
+
+  host:
+    dependencies:
+      react:
+        specifier: 19.2.5
+        version: 19.2.5
+      react-dom:
+        specifier: 19.2.5
+        version: 19.2.5(react@19.2.5)
+
+  product:
     dependencies:
       react:
         specifier: 19.2.5

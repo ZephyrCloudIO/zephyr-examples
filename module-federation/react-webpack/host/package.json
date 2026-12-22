@@ -1,0 +1,21 @@
+{
+  "name": "webpack_store_host",
+  "version": "1.0.0",
+  "license": "MIT",
+  "scripts": {
+    "dev": "webpack serve --mode development",
+    "build": "webpack --mode production"
+  },
+  "dependencies": {
+    "react": "19.2.5",
+    "react-dom": "19.2.5"
+  },
+  "zephyr:dependencies": {
+    "webpack_store_catalog": "workspace:*",
+    "webpack_store_product": "workspace:*",
+    "webpack_store_checkout": "workspace:*",
+    "webpack_store_account": "workspace:*",
+    "webpack_store_design": "workspace:*"
+  },
+  "private": true
+}

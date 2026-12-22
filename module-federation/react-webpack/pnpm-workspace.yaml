@@ -1,6 +1,10 @@
 packages:
-  - app1
-  - app2
+  - host
+  - catalog
+  - product
+  - checkout
+  - account
+  - design
 
 # Fails if trusted package stops being trusted
 trustPolicy: no-downgrade

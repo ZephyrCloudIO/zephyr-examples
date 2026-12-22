@@ -4,7 +4,7 @@
   "scripts": {
     "start": "pnpm dev",
     "dev": "pnpm -r --parallel run dev",
-    "build": "pnpm --filter=./app2 build && pnpm --filter=./app1 build",
+    "build": "pnpm --filter 'webpack_store_*' --filter '!webpack_store_host' -r --workspace-concurrency=3 run build && pnpm --filter webpack_store_host build",
     "test": "playwright test"
   },
   "devDependencies": {

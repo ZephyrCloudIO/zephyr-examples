@@ -67,10 +67,22 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
     uniqueText: ["with zephyr", "react", "TypeScript"],
   },
   "webpack-store-host": {
-    uniqueText: ["Zephyr Store", "Shop the Drop", "BYOC Travel Pack", "Your Cart"],
+    uniqueText: ["Zephyr Store", "Shop the Drop", "BYOC Travel Pack", "Frequently Federated Together", "Your Cart", "Release channels", "Inspect Config"],
   },
-  "webpack-store-remote": {
-    uniqueText: ["Store remote · Webpack", "Edge Hoodie", "Proceed to Checkout"],
+  "webpack-store-catalog": {
+    uniqueText: ["Catalog · Webpack", "Edge Hoodie", "BYOC Travel Pack"],
+  },
+  "webpack-store-product": {
+    uniqueText: ["Product · Webpack", "Add to cart"],
+  },
+  "webpack-store-checkout": {
+    uniqueText: ["Checkout · Webpack", "Your Cart", "Proceed to Checkout"],
+  },
+  "webpack-store-account": {
+    uniqueText: ["Account · Webpack", "Release channels", "Manage channels"],
+  },
+  "webpack-store-design": {
+    uniqueText: ["Design system · Webpack", "Obsidian Emerald", "Aurora Precision"],
   },
   host: {
     uniqueText: ["Hello there", "Welcome host", "Remote1", "Remote2"],
