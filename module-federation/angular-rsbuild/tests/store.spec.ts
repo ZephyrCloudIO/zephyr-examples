@@ -1,7 +1,8 @@
+import { env } from 'node:process';
 import { test, expect as check, type Page } from '@playwright/test';
 
 const expect = check.configure({ timeout: 30000 });
-const host = process.env.HOST_URL || 'http://localhost:7360';
+const host = env['HOST_URL'] || 'http://localhost:7360';
 const titles = {
   catalog: 'Catalog', product: 'Product', checkout: 'Checkout',
   account: 'Account', design: 'Design system',
@@ -43,7 +44,7 @@ test.beforeAll(async ({ browser }) => {
   const errors = monitor(page);
   const responses = new Set<string>();
   page.on('response', response => {
-    if (response.ok()) responses.add(response.url().split('?')[0]);
+    if (response.ok()) responses.add(response.url().replace(/\?.*$/, ''));
   });
   try {
     await shop(page);
@@ -59,6 +60,9 @@ test.beforeAll(async ({ browser }) => {
       expect(responses).toContain(remote.entry);
       expect(responses).toContain(new URL('/remoteEntry.js', remote.entry).href);
       if (host.startsWith('https:')) expect(remote.entry).toMatch(/^https:/);
+      if (new URL(host).hostname === 'localhost') {
+        expect(new URL(remote.entry).origin).toBe('http://localhost:' + (7361 + roles.indexOf(role)));
+      }
       entries.set(role, remote.entry);
     }
     expect(new Set([...entries.values()].map(entry => new URL(entry).origin)).size).toBe(5);

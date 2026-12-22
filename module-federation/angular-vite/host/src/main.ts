@@ -1,4 +1,3 @@
-/// <reference types="vite/client" />
 import { registerPlugins } from '@module-federation/runtime';
 import { remotes } from './remotes';
 
