@@ -38,7 +38,6 @@ export const fallback: Kit = {
     '--surface': '#111114',
     '--raised': '#18181b',
     '--line': '#27272a',
-    '--hair': '#ffffff14',
     '--text': '#fafafa',
     '--soft': '#a1a1aa',
     '--accent': '#10b981',

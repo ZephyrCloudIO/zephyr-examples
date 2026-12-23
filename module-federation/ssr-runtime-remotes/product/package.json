@@ -5,8 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "rsbuild dev",
-    "build": "rsbuild build --env-mode candidate && rsbuild build",
-    "preview": "rsbuild preview"
+    "build": "rsbuild build --env-mode candidate && rsbuild build"
   },
   "dependencies": {
     "react": "^19.3.1",

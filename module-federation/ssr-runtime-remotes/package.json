@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Server-render Module Federation remotes loaded from Zephyr at runtime, with canary releases decided by your own server",
   "private": true,
+  "packageManager": "pnpm@10.33.0",
   "type": "module",
   "scripts": {
     "build": "pnpm build-remote && pnpm build-host",
