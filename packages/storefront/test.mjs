@@ -58,6 +58,7 @@ test('the shell renders the default collection and leaves release controls to SS
     views, providers: {}, inspector: null,
   }));
   assert.match(html, /Edge Hoodie/);
+  assert.match(html, /Preview themes by region in this tab. Zephyr deployments stay unchanged/);
   assert.match(html, /href="\/example"/);
   assert.doesNotMatch(html, /href="#release"/);
   const hero = renderToStaticMarkup(createElement(views.Hero, {

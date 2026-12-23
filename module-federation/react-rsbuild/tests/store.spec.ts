@@ -98,7 +98,9 @@ for (const width of [1440, 390]) {
       await expect(tag).toBeVisible();
       await expect(tag).toHaveText(label);
     }
+    await expect(page.locator('#account')).toContainText('Zephyr deployments stay unchanged.');
     await page.getByText('Manage channels').click();
+    await expect(page.getByRole('dialog', { name: 'Preview themes' })).toBeVisible();
     for (const [name, channel] of [
       ['catalog', 'Canary'],
       ['product', 'Production'],

@@ -18,11 +18,11 @@ import { StoreRegion } from './region.js';
         <span [class]="store().channels()[region].toLowerCase()">{{ store().channels()[region] }}</span>
       </div>
     }
-    <p>Simulate a release for one remote without rebuilding the host.</p>
+    <p>Preview themes by region in this tab. Zephyr deployments stay unchanged.</p>
     <ng-container *ngComponentOutlet="ui().Button; inputs: { label: 'Manage channels', action: manage }" />
     <dialog #channels aria-labelledby="release-title">
       <div class="row">
-        <h2 id="release-title">Release channel demo</h2>
+        <h2 id="release-title">Preview themes</h2>
         <button class="close" aria-label="Close" (click)="channels.close()">×</button>
       </div>
       <p>Production uses v1.4. Canary and Preview use v2.0 in Split mode. Changes only affect this page.</p>

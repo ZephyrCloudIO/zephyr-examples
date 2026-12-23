@@ -1,6 +1,6 @@
 {
   "name": "zephyr-examples-storefront",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Shared storefront UI and catalog for Zephyr Module Federation examples",
   "type": "module",
   "license": "MIT",

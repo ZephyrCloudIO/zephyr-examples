@@ -21,7 +21,7 @@
     "@fontsource/roboto-condensed": "^5.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "zephyr-examples-storefront": "0.3.0"
+    "zephyr-examples-storefront": "0.3.1"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",

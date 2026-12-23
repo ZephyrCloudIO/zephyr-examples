@@ -22,10 +22,10 @@ export default function Account({ channels, release, ui }: AccountProps) {
           <span className={channels[region].toLowerCase()}>{channels[region]}</span>
         </div>
       ))}
-      <p>Simulate a release for one remote without rebuilding the host.</p>
+      <p>Preview themes by region in this tab. Zephyr deployments stay unchanged.</p>
       <ui.Button onClick={() => setShow(true)}>Manage channels</ui.Button>
       {show && (
-        <Dialog title="Release channel demo" close={() => setShow(false)}>
+        <Dialog title="Preview themes" close={() => setShow(false)}>
           <p>
             Production uses v1.4. Canary and Preview use v2.0 in Split mode. Changes only affect
             this page.
