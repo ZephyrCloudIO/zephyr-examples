@@ -17,7 +17,7 @@ function server(port: number, percent: number, preview: boolean, allowed = 'zeph
 }
 
 export default defineConfig({
-  testDir: './tests',
+  testMatch: ['tests/**/*.spec.ts', 'host/server/render.spec.ts'],
   timeout: 120_000,
   expect: { timeout: 30_000 },
   use: { browserName: 'chromium' },

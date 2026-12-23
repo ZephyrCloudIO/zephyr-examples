@@ -183,18 +183,10 @@ test('Fastify preview, rollback, sticky buckets and candidate failure', async ({
   const headers = { cookie: 'ze_bucket=99', 'x-zephyr-preview': 'candidate' };
   const preview = await request.get(server, { headers });
   expect(preview.headers()['x-zephyr-remote-origin']).toBe(candidate.url);
-  // Both servers start cold. A slow download can outlive the first render.
-  // In that case verify the degraded HTML and require recovery on the next request.
   async function expectStable(port: number, headers?: Record<string, string>) {
     const url = `http://127.0.0.1:${port}`;
-    let response = await request.get(url, { headers });
-    if (response.headers()['x-zephyr-cohort'] === 'none') {
-      const html = await response.text();
-      expect(response.status()).toBe(200);
-      expect(html).toContain('"remoteOrigin":null');
-      expect(html).not.toContain('data-build=');
-      response = await request.get(url, { headers });
-    }
+    const response = await request.get(url, { headers });
+    expect(response.status()).toBe(200);
     expect(response.headers()['x-zephyr-cohort']).toBe('stable');
     expect(response.headers()['x-zephyr-remote-origin']).toBe(stable.url);
     expect(await response.text()).toContain('data-build="stable"');

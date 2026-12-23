@@ -10,7 +10,9 @@
     "build-host": "pnpm --filter=ssr-store-host build",
     "dev": "pnpm -r --parallel run dev",
     "start": "pnpm --filter=ssr-store-host start",
-    "test": "playwright test",
+    "dev:ssr": "pnpm build && pnpm start",
+    "test": "pnpm build && pnpm test:deployed",
+    "test:deployed": "playwright test",
     "typecheck": "tsc --noEmit"
   },
   "keywords": [

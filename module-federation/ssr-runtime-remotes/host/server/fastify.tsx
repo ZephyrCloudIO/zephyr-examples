@@ -1,6 +1,6 @@
 import Fastify from 'fastify';
-import { renderToString } from 'react-dom/server';
-import { names } from '../../shared/remotes';
+import { renderPage } from './render';
+import { fixedNames, names } from '../../shared/remotes';
 import shell from '../dist/index.html?raw';
 import { App } from '../src/App';
 import { RENDER_INFO_ID, type RenderInfo } from '../src/render-info';
@@ -15,7 +15,14 @@ const root = '<div id="root"></div>';
 if (!template.includes(root)) throw new Error('Missing root element in the Vite client build');
 
 const app = Fastify({ logger: true, keepAliveTimeout: 65_000 });
-app.get('/healthz', async () => 'ok');
+// A listening socket is not enough. Warm the same caches that serve the first request.
+app.get('/healthz', async (_request, reply) => {
+  const [fixed, stable] = await Promise.all([loadFixed(), getRelease('stable').catch(() => null)]);
+  if (!stable || !fixedNames.every(name => fixed[name])) {
+    return reply.code(503).send('Waiting for remotes');
+  }
+  return 'ok';
+});
 
 app.get('/*', async (request, reply) => {
   reply.header('x-zephyr-origin', hostOrigin);
@@ -47,6 +54,9 @@ app.get('/*', async (request, reply) => {
     preview,
   };
 
+  const html = renderPage(<App info={info} modules={modules} />, reply);
+  if (html === null) return reply;
+
   reply.header('x-zephyr-cohort', info.cohort ?? 'none');
   if (release) reply.header('x-zephyr-remote-origin', release.origin);
   request.log.info(
@@ -54,7 +64,6 @@ app.get('/*', async (request, reply) => {
     'Page rendered'
   );
 
-  const html = renderToString(<App info={info} modules={modules} />);
   // A literal < in serialized data could end the script element.
   const json = JSON.stringify(info).replace(/</g, '\\u003c');
   return reply

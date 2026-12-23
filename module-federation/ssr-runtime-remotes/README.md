@@ -25,6 +25,7 @@ React hydrates the page with the same five builds. The direct Zephyr URL runs th
 | account | Rsbuild | 7244 | Profile and release channels |
 | design-system | Rsbuild | 7245 | v1.4 and v2.0 buttons, cards and design tokens |
 
+The design remote exposes two themes in one deployment. The host also bundles the v1.4 components for fallback.
 The channel controls simulate design changes in this tab. They do not change Zephyr tags, environments or deployments.
 
 ## Quick Start
@@ -39,7 +40,11 @@ pnpm build
 ```
 
 The build deploys the five remotes. It builds the same product source twice with different settings for stable and candidate.
+It builds the candidate first so the stable product remains the last deployment.
 It then deploys the host and bundles Fastify for your Node.js server.
+Run `pnpm dev:ssr` to build the deployments and start Fastify in one step.
+Fastify returns HTTP 503 from `/healthz` until the fixed remotes and stable product load.
+If a component throws during server rendering, Fastify returns HTTP 502 without exposing the error.
 
 For local development, run `pnpm dev` and open `http://localhost:7240` when all five remotes are ready.
 This mode loads the stable product from the local development server. The Zephyr plugins remain active.
@@ -149,7 +154,8 @@ Keep lazy imports out of server-rendered cards. A later import could use the nex
 ## Tests
 
 Run `pnpm typecheck` to check the host, remotes and tests without deploying.
-Run `pnpm build` first. The tests import `host/server/zephyr-deployment.json`, which the deployment hook generates.
+On a clean checkout, `pnpm test` builds and deploys the examples before Playwright starts.
+Run `pnpm test:deployed` to reuse an existing build and its deployment record.
 
 ```bash
 pnpm exec playwright install chromium

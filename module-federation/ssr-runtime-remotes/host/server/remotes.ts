@@ -64,7 +64,7 @@ export function chooseCohort(headers: IncomingHttpHeaders): {
 
 /**
  * The product card build for a cohort. A candidate that can't be resolved or
- * loaded falls back to stable, so a broken release never takes the page down.
+ * loaded falls back to stable. Render failures return HTTP 502.
  */
 export async function getRelease(cohort: Cohort): Promise<RemoteRelease> {
   if (cohort === 'candidate') {

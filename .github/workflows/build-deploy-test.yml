@@ -200,6 +200,19 @@ jobs:
           cd scripts
           npx playwright install chromium
 
+      - name: Check Fastify rendering and hydration
+        working-directory: module-federation/ssr-runtime-remotes
+        run: |
+          pnpm exec playwright install chromium
+          if [ -f host/dist-server/server.mjs ] && [ -f host/server/zephyr-deployment.json ]; then
+            pnpm test:deployed
+          else
+            pnpm test
+          fi
+        env:
+          CI: true
+          ZE_CI_TOKEN: ${{ env.ZE_CI_TOKEN }}
+
       - name: Run deployment validation tests
         run: |
           cd scripts
