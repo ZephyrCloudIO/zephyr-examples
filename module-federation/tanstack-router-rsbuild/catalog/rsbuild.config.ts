@@ -1,36 +1,13 @@
-import { defineConfig } from '@rsbuild/core';
-import { pluginReact } from '@rsbuild/plugin-react';
-import { pluginModuleFederation } from '@module-federation/rsbuild-plugin';
-import { withZephyr } from 'zephyr-rsbuild-plugin';
+import { remoteConfig } from '../shared/remoteConfig';
 
-export default defineConfig({
-  output: {
-    // Resolve chunk URLs from wherever remoteEntry is served, not the host origin
-    assetPrefix: 'auto',
+export default remoteConfig({
+  title: 'Catalog',
+  port: 7281,
+  name: 'router_catalog',
+  exposes: {
+    './Hero': './src/Hero.tsx',
+    './Catalog': './src/Catalog.tsx',
+    './Campaign': './src/Campaign.tsx',
   },
-  html: {
-    title: 'Catalog remote',
-  },
-  plugins: [
-    pluginReact(),
-    pluginModuleFederation({
-      name: 'catalog',
-      filename: 'remoteEntry.js',
-      exposes: {
-        './ProductList': './src/ProductList.tsx',
-        './ProductDetail': './src/ProductDetail.tsx',
-      },
-      // The router must be a singleton so exposed components read the host's router context
-      shared: {
-        react: { singleton: true },
-        'react-dom': { singleton: true },
-        '@tanstack/react-router': { singleton: true },
-      },
-      dts: false,
-    }),
-    withZephyr(),
-  ],
-  server: {
-    port: 3001,
-  },
+  shareRouter: true,
 });

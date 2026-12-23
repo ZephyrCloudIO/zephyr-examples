@@ -214,7 +214,7 @@ export default function App() {
             <Link to="/" hash="account">
               Release channels
             </Link>
-            <a href="https://github.com/ZephyrCloudIO/zephyr-examples/tree/main/module-federation/tanstack-router-rsbuild-storefront">
+            <a href="https://github.com/ZephyrCloudIO/zephyr-examples/tree/main/module-federation/tanstack-router-rsbuild">
               View source
             </a>
           </div>
