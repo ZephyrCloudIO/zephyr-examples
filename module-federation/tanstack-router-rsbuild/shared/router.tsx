@@ -10,7 +10,7 @@ import {
   type RouteComponent,
 } from '@tanstack/react-router';
 import { createContext, use, type ComponentType } from 'react';
-import type { useCart } from './cart';
+import type { useCart } from 'zephyr-examples-storefront/react';
 import {
   Button,
   Card,

@@ -1,8 +1,16 @@
 import { lazy, use, useEffect, useState } from 'react';
-import { Dialog, SearchIcon, type Kit, type Product, type Region, type Version } from 'zephyr-examples-storefront/react';
+import {
+  Dialog,
+  StoreToolbar,
+  useChannels,
+  type DesignMode,
+  type Kit,
+  type Product,
+  type Region,
+  type Version,
+} from 'zephyr-examples-storefront/react';
 import { Link, Outlet, useLocation, useNavigate } from '@tanstack/react-router';
 import { CartContext, KitContext, v1 } from '../../shared/router';
-import { useChannels } from '../../shared/channels';
 import { products, campaign } from 'zephyr-examples-storefront/catalog';
 import logo from 'zephyr-examples-storefront/assets/zephyr.svg';
 import { FederationConfig } from './FederationConfig';
@@ -15,7 +23,6 @@ const Recommendations = lazy(() => import('router_product/Recommendations'));
 export const Checkout = lazy(() => import('router_checkout/Checkout'));
 const Account = lazy(() => import('router_account/Account'));
 
-const modes = { v1: 'v1.4', split: 'Split', v2: 'v2.0' };
 const recommended = [products[1], products[3], products[4], products[5]];
 
 function Logo() {
@@ -32,7 +39,7 @@ function Logo() {
 export default function App() {
   const [inspect, setInspect] = useState(false);
   const [config, setConfig] = useState(false);
-  const [mode, setMode] = useState<keyof typeof modes>('v1');
+  const [mode, setMode] = useState<DesignMode>('v1');
   const navigate = useNavigate();
   const landing = useLocation({ select: loc => loc.pathname === '/' || loc.state.quickView });
   function open(item: Product) {
@@ -71,70 +78,29 @@ export default function App() {
     <div className="page" id="top" data-inspect={inspect ? '' : undefined} data-ds={host}>
       <header className="remote flush" data-region="host">
         <Tag name="host" version={host} />
-        <div className="top">
-          <Logo />
-          <nav aria-label="Main">
-            <Link to="/products">Shop</Link>
-            <Link to="/" hash="campaign">
-              Lookbook
-            </Link>
-            <Link to="/" hash="account">
-              Account
-            </Link>
-          </nav>
-          <button
-            className="pill find"
-            onClick={() => {
-              const input = document.querySelector<HTMLInputElement>('#products input');
-              if (input) input.focus();
-              else void navigate({ to: '/products', hash: 'search' });
-            }}
-          >
-            <SearchIcon />
-            Search gear
-          </button>
-          <Link className="pill" to="/checkout">
-            <svg className="i" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0" />
-            </svg>
-            Cart{' '}
-            <span className="count" aria-live="polite">
-              {cart.count}
-            </span>
-          </Link>
-          <button
-            className="pill switch"
-            aria-pressed={inspect}
-            onClick={() => setInspect(!inspect)}
-          >
-            Boundaries <i />
-          </button>
-          <div className="pill ds" role="group" aria-label="Design system version">
-            DS
-            {(Object.keys(modes) as (keyof typeof modes)[]).map(value => (
-              <button
-                key={value}
-                disabled={!kits}
-                data-set={value}
-                aria-pressed={mode === value}
-                onClick={() => setMode(value)}
-              >
-                {modes[value]}
-              </button>
-            ))}
-          </div>
-          <button className="pill" onClick={() => setConfig(true)}>
-            Inspect Config
-          </button>
-        </div>
-        <div className="inspectbar">
-          <b>Boundary Inspector on</b>
-          {['host', ...Object.keys(channels)].map(name => (
-            <span key={name} data-region={name}>
-              {name}
-            </span>
-          ))}
-        </div>
+        <StoreToolbar
+          logo={<Logo />}
+          count={cart.count}
+          inspect={inspect}
+          onInspect={setInspect}
+          mode={mode}
+          onMode={setMode}
+          onConfig={() => setConfig(true)}
+          disabled={!kits}
+          navigation={
+            <>
+              <Link to="/products">Shop</Link>
+              <Link to="/" hash="campaign">Lookbook</Link>
+              <Link to="/" hash="account">Account</Link>
+            </>
+          }
+          cartLink={content => <Link className="pill" to="/checkout">{content}</Link>}
+          onSearch={() => {
+            const input = document.querySelector<HTMLInputElement>('#products input');
+            if (input) input.focus();
+            else void navigate({ to: '/products', hash: 'search' });
+          }}
+        />
         {kits === null && (
           <p className="none" role="alert">
             Design system unavailable. Using built-in v1.4 styles.
