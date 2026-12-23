@@ -9,3 +9,4 @@ export * from './ProductDetail.js';
 export * from './Recommendations.js';
 export * from './Checkout.js';
 export * from './Account.js';
+export * from './StoreToolbar.js';

@@ -10,7 +10,7 @@
   "dependencies": {
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "zephyr-examples-storefront": "0.1.0"
+    "zephyr-examples-storefront": "0.2.0"
   },
   "zephyr:dependencies": {
     "rsbuild_emerald": "nl-rsbuild-emerald@*",

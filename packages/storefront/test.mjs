@@ -31,3 +31,23 @@ test('React remotes can render with no browser or Angular runtime', () => {
     assert.ok(renderToStaticMarkup(createElement(views[name], props)).length > 0, name);
   }
 });
+
+test('toolbar renders the demo cart, channels and disabled controls during SSR', () => {
+  function Host() {
+    const cart = views.useCart([...products].reverse(), 'ssr-cart');
+    const { channels } = views.useChannels();
+    assert.equal(cart.count, 3);
+    assert.deepEqual(cart.lines.map(line => line.product.id), ['edge-hoodie', 'snapshot-mug']);
+    assert.equal(channels.product, 'Canary');
+    return createElement(views.StoreToolbar, {
+      logo: createElement(views.StoreLogo, { src: '/zephyr.svg' }),
+      count: cart.count, inspect: true, mode: 'split', disabled: true,
+    });
+  }
+  const html = renderToStaticMarkup(createElement(Host));
+  assert.match(html, /Zephyr Store/);
+  assert.match(html, /data-set="split" aria-pressed="true"/);
+  assert.equal(html.match(/disabled=""/g)?.length, 3);
+  assert.match(html, /Boundary Inspector on/);
+  assert.match(html, /Inspect Config/);
+});

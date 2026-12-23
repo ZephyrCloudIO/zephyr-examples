@@ -27,3 +27,15 @@ From `packages/storefront` in a full checkout, run `pnpm install --frozen-lockfi
 `pnpm build` and `pnpm test`. The build copies the original photos and logo from
 `module-federation/react-vite-rspack-webpack/shared`. Consumers use the published package
 and do not need the examples repository.
+
+## Host controls in 0.2.0
+
+React hosts can import `StoreToolbar`, `StoreLogo`, `useChannels` and `useCart` from
+`zephyr-examples-storefront/react`. Pass the catalog to `useCart(products)`. For session
+storage, pass a fixed key as the second argument. The cart restores saved items after hydration.
+Use the `navigation`, `cartLink` and `onSearch` props for router links and search.
+
+Angular hosts can import `StoreToolbar` from `zephyr-examples-storefront/angular`.
+Pass the host's `Store` and logo URL to `<store-toolbar>`. Handle its `search` and `config` events.
+
+The controls change the local preview. The host loads the remotes and selects the design system.
