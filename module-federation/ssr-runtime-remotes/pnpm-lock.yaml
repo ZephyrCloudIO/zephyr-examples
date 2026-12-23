@@ -21,8 +21,8 @@ importers:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
       zephyr-examples-storefront:
-        specifier: 0.1.0
-        version: 0.1.0(react@19.3.1)
+        specifier: 0.2.0
+        version: 0.2.0(react@19.3.1)
     devDependencies:
       '@module-federation/rsbuild-plugin':
         specifier: ^2.9.7
@@ -61,8 +61,8 @@ importers:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
       zephyr-examples-storefront:
-        specifier: 0.1.0
-        version: 0.1.0(react@19.3.1)
+        specifier: 0.2.0
+        version: 0.2.0(react@19.3.1)
 
   catalog:
     dependencies:
@@ -73,8 +73,8 @@ importers:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
       zephyr-examples-storefront:
-        specifier: 0.1.0
-        version: 0.1.0(react@19.3.1)
+        specifier: 0.2.0
+        version: 0.2.0(react@19.3.1)
 
   checkout:
     dependencies:
@@ -85,8 +85,8 @@ importers:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
       zephyr-examples-storefront:
-        specifier: 0.1.0
-        version: 0.1.0(react@19.3.1)
+        specifier: 0.2.0
+        version: 0.2.0(react@19.3.1)
 
   design-system:
     dependencies:
@@ -97,8 +97,8 @@ importers:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
       zephyr-examples-storefront:
-        specifier: 0.1.0
-        version: 0.1.0(react@19.3.1)
+        specifier: 0.2.0
+        version: 0.2.0(react@19.3.1)
 
   host:
     dependencies:
@@ -115,8 +115,8 @@ importers:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
       zephyr-examples-storefront:
-        specifier: 0.1.0
-        version: 0.1.0(react@19.3.1)
+        specifier: 0.2.0
+        version: 0.2.0(react@19.3.1)
     devDependencies:
       '@vitejs/plugin-react':
         specifier: ^6.3.1
@@ -137,8 +137,8 @@ importers:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
       zephyr-examples-storefront:
-        specifier: 0.1.0
-        version: 0.1.0(react@19.3.1)
+        specifier: 0.2.0
+        version: 0.2.0(react@19.3.1)
 
 packages:
 
@@ -1495,8 +1495,8 @@ packages:
   zephyr-edge-contract@1.11.1:
     resolution: {integrity: sha512-zm751TI/D/Ojf6ki3L+ZhJT+vesYh6KKv2NbQq7ulgRpZjrLtTJxTDm/bnIAcBD9plDJEYy/UiEe09A4tVrx/Q==}
 
-  zephyr-examples-storefront@0.1.0:
-    resolution: {integrity: sha512-wnoVLIQomK/1fCgqBBTkz4hK5puRPsX/k2/4AfzkS/0YgbBqnm3tnji+YUNZFdezMiPxv8Tex7FWd9ub0hseCQ==}
+  zephyr-examples-storefront@0.2.0:
+    resolution: {integrity: sha512-pX3AKyfesUOaNA8NNIuXPd9WfHGpbIS/G7A9TLnkkZ07gDXGYJSxCGCj+GjBQrnwM9xa1oOauOeqtymTiPiAug==}
     peerDependencies:
       '@angular/common': '>=20 <23'
       '@angular/core': '>=20 <23'
@@ -2678,7 +2678,7 @@ snapshots:
 
   zephyr-edge-contract@1.11.1: {}
 
-  zephyr-examples-storefront@0.1.0(react@19.3.1):
+  zephyr-examples-storefront@0.2.0(react@19.3.1):
     optionalDependencies:
       react: 19.3.1
 

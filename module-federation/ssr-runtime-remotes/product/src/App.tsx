@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { products } from 'zephyr-examples-storefront/server-catalog';
 import { renderRemote, ui } from '../../shared/standalone';
-import { useCart } from '../../shared/cart';
+import { useCart } from 'zephyr-examples-storefront/react';
 import ProductCard, { build } from './ProductCard';
 import ProductDetail from './ProductDetail';
 import Recommendations from './Recommendations';
 
 function App() {
-  const cart = useCart();
+  const cart = useCart(products, 'store-cart');
   const [selected, select] = useState(products[0]);
   return (
     <>
