@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "types": [
+      "node",
+      "react",
+      "react-dom"
+    ],
+    "strict": true,
+    "noEmit": true,
+    "noUnusedLocals": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "allowImportingTsExtensions": true
+  },
+  "include": [
+    "apps/*/src",
+    "apps/*/*.ts",
+    "shared",
+    "tools",
+    "tests",
+    "*.ts"
+  ]
+}

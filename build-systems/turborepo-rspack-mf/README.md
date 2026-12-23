@@ -1,5 +1,4 @@
 ---
-
 name: Turborepo + Rspack Module Federation
 slug: build-systems/turborepo-rspack-mf
 description: Turborepo monorepo with Rspack and Module Federation, deployed with Zephyr Cloud
@@ -9,91 +8,175 @@ features: [module-federation, monorepo]
 complexity: advanced
 ---
 
-# NEVER LOCALHOST with Turborepo and Rspack
+# Turbo + Rspack + Module Federation Starter
 
-The Rspack host loads five independently deployed React remotes.
-It keeps the cart and release settings in memory while you switch design versions.
+A comprehensive Turborepo demonstrating Module Federation architecture with Rspack bundler and multiple micro-frontend applications.
 
-For live links, use the Zephyr URLs that `pnpm build` prints for each app.
+## Technology Stack
 
-| Project            | Owner              | Responsibility                                   | Local port                    |
-| ------------------ | ------------------ | ------------------------------------------------ | ----------------------------- |
-| `turbo_store_host` | Storefront         | Navigation, layout, footer and shared state      | [7420](http://localhost:7420) |
-| `turbo_catalog`    | Merchandising      | Hero, search, filters, product grid and campaign | [7421](http://localhost:7421) |
-| `turbo_product`    | Product experience | Recommendations, product photos and options      | [7422](http://localhost:7422) |
-| `turbo_checkout`   | Commerce           | Cart, discounts and demo orders                  | [7423](http://localhost:7423) |
-| `turbo_account`    | Identity           | Profile and release channels                     | [7424](http://localhost:7424) |
-| `turbo_design`     | Design systems     | Versioned buttons, cards and color tokens        | [7425](http://localhost:7425) |
+- **Framework**: React 18 with TypeScript
+- **Architecture**: Module Federation
+- **Build System**: Turborepo
+- **Bundler**: Rspack
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Deployment**: Zephyr Cloud
+- **Development**: Rspack Dev Server
 
-The channel controls simulate design changes in this tab. They do not change Zephyr tags, environments or deployments.
+## Prerequisites
 
-## Run the store
+- Node.js (version 16 or higher)
+- pnpm (required for Turborepo)
 
-Use Node.js 24 and pnpm 10.33.0. Sign in to Zephyr or supply `ZE_CI_TOKEN` in CI.
-Run these commands in this directory.
+## Using this example
 
-```sh
-pnpm install --frozen-lockfile
-pnpm dev
-```
-
-1. Open the [host](http://localhost:7420).
-2. Select **Boundaries** to see which project owns each section.
-3. Select a label or **Inspect Config** to check project owners, module names, build commands and running URLs.
-4. Open **Edge Hoodie**. Select a size and add it to the cart.
-5. Select **See How Remotes Compose**. The inspector opens in **Split** mode.
-6. Under **Account**, select **Manage channels**. Change the catalog to **Preview**.
-7. Check that the catalog changes to v2.0 and checkout stays on v1.4.
-8. Switch between **v1.4** and **v2.0**. Check that the cart keeps your selection.
-9. Change the quantity. Place a demo order.
-
-The store starts on v1.4. In Split mode, catalog and checkout use Production (v1.4).
-Product uses Canary (v2.0). Account uses Preview (v2.0).
-The design remote supplies both versions. If it fails, the host uses its built-in v1.4 components and tokens.
-
-Channel changes affect only this page. Checkout does not collect payment.
-Open any remote directly to test it in isolation.
-
-## Check package boundaries
-
-Run `pnpm boundaries` to check imports. Both `pnpm lint` and CI run this check.
-Turborepo checks the tags in each package with `turbo boundaries`.
-
-The host and remotes can import shared packages. Shared packages cannot import apps.
-The host loads `remote_catalog/Hero` through Module Federation.
-Do not import `turbo_catalog` or its source files from another app.
-Build order does not grant access to app code.
-
-## Build and deploy
-
-The `turbo_store_host#build` task in `turbo.json` depends on all five remote builds.
-Run `pnpm turbo run build --dry` to inspect the task graph.
-React Router 8 stores the selected product in the URL. Reload the page to reopen its details.
-
-Run `pnpm build` for the first deployment. The build runs up to two tasks at a time.
-Each app uses `packages/rspack/index.ts` and declares its modules and port in its own `rspack.config.ts`.
-Zephyr uses `zephyr:dependencies` in `apps/host/package.json` to resolve the deployed remotes.
-
-To change the filters, edit `apps/catalog/src/Catalog.tsx`. Deploy only the catalog.
+Run the following command:
 
 ```sh
-pnpm turbo run build --filter=turbo_catalog
+npx create-turbo@latest --example https://github.com/swalker326/ze-starter-turbo
 ```
 
-Keep exposed module names and props compatible with the host.
-Rebuild affected apps when you change shared contracts in `packages/ui/`.
+## Getting Started
 
-## Check the store
+1. **Install dependencies**
+   ```bash
+   pnpm install
+   ```
 
-Stop the local servers first. Playwright starts them for local tests.
+2. **Development mode**
+   ```bash
+   pnpm dev
+   ```
+   
+   This starts all applications concurrently:
+   - **Host**: http://localhost:3000 (main application)
+   - **Home**: http://localhost:3001 (remote micro-frontend)
+   - **Settings**: http://localhost:3002 (remote micro-frontend)
 
-```sh
-pnpm typecheck
-pnpm lint
-pnpm exec playwright install chromium
-pnpm test
+3. **Build for production**
+   ```bash
+   pnpm build
+   ```
+   
+   Or using Turbo directly:
+   ```bash
+   turbo build
+   ```
+
+4. **Other commands**
+   ```bash
+   pnpm lint     # Lint all packages
+   pnpm check    # Run Biome checks
+   pnpm format   # Format code
+   ```
+
+## Project Structure
+
+This Turborepo includes the following packages/apps:
+
+### Apps and Packages
+
+**Rspack Applications with Module Federation:**
+- **`host`** - Main host application that consumes remote micro-frontends
+- **`home`** - Remote micro-frontend with home page functionality
+- **`settings`** - Remote micro-frontend with settings and routing (React Router)
+
+**Shared Packages:**
+- **`@repo/tailwind-config`** - Global Tailwind CSS configurations 
+- **`@repo/typescript-config`** - Shared TypeScript configurations
+
+Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
+
+### Utilities
+
+This Turborepo has some additional tools already setup for you:
+
+- [TypeScript](https://www.typescriptlang.org/) for static type checking
+- [Biomejs](https://biomejs.dev/guides/getting-started/) for formatting and linting
+
+### Module Federation Architecture
+
+This example demonstrates a complete micro-frontend setup:
+
+- **Host Application**: Orchestrates and consumes all remote micro-frontends
+- **Remote Applications**: Independent micro-frontends that can be deployed separately
+- **Build Dependencies**: Remotes must be built before host for proper module mapping
+- **Runtime Loading**: Host loads remotes dynamically at runtime
+
+### Build Order for Zephyr Cloud
+
+For Zephyr Cloud deployment, remote applications need to be built first:
+
+```bash
+# Build order is handled automatically by Turbo
+turbo build
 ```
 
-Set `STORE_URL` to a deployed host URL to run the same tests against Zephyr.
-The tests cover desktop and mobile layouts, shopping, release changes and individual remote failures.
-They also check for requests to local servers from the deployment.
+This ensures Zephyr Cloud can properly map remote applications before the host consumes them.
+
+## Zephyr Cloud Integration
+
+This example shows enterprise-scale micro-frontend deployment:
+
+1. **Git Integration**: Publish project to any git provider (public or private)
+2. **Automatic Building**: Turbo handles build order dependencies
+3. **Deployment**: Each build triggers Zephyr Cloud deployment
+4. **Runtime Composition**: Host loads deployed remotes at runtime
+
+## Turborepo Benefits
+
+- **Task Pipeline**: Efficient task orchestration across packages
+- **Incremental Builds**: Only rebuild what changed
+- **Remote Caching**: Share build cache across team and CI
+- **Parallel Execution**: Run tasks across packages in parallel
+
+### Remote Caching
+
+Turborepo can use a technique known as [Remote Caching](https://turbo.build/repo/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
+
+By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup), then enter the following commands:
+
+```
+cd my-turborepo
+npx turbo login
+```
+
+This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
+
+Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
+
+```
+npx turbo link
+```
+
+## About Module Federation
+
+Module Federation enables:
+- **Independent deployment**: Each micro-frontend can deploy separately
+- **Runtime composition**: Applications compose at runtime, not build time
+- **Team autonomy**: Different teams can own different remotes
+- **Technology diversity**: Mix different bundlers and framework versions
+- **Shared dependencies**: Efficient sharing of common libraries
+
+## About Zephyr Cloud
+
+Zephyr Cloud is a micro-frontend deployment platform that provides:
+- **Auto-deployment**: Seamless deployment from your build process
+- **Live preview links**: Instant preview URLs for your applications
+- **SemVer versioning**: Semantic versioning for your frontend modules
+- **Rollback capabilities**: Easy rollback to previous versions
+- **Enterprise-scale orchestration**: Built for composable frontend systems
+
+## Learn More
+
+**Turborepo:**
+- [Tasks](https://turbo.build/repo/docs/core-concepts/monorepos/running-tasks)
+- [Caching](https://turbo.build/repo/docs/core-concepts/caching)
+- [Remote Caching](https://turbo.build/repo/docs/core-concepts/remote-caching)
+- [Filtering](https://turbo.build/repo/docs/core-concepts/monorepos/filtering)
+
+**Module Federation & Zephyr:**
+- [Module Federation Documentation](https://module-federation.io/)
+- [Rspack Documentation](https://rspack.dev/)
+- [Zephyr Cloud Documentation](https://docs.zephyr-cloud.io)
+- [Zephyr Cloud Micro-Frontend Guide](https://docs.zephyr-cloud.io/how-to/mf-guide)

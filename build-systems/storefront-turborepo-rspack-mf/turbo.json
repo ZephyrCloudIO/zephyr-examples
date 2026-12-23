@@ -1,0 +1,46 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "boundaries": {
+    "tags": {
+      "host": {
+        "dependencies": {
+          "allow": ["shared"]
+        }
+      },
+      "remote": {
+        "dependencies": {
+          "allow": ["shared"]
+        }
+      },
+      "shared": {
+        "dependencies": {
+          "deny": ["host", "remote"]
+        }
+      }
+    }
+  },
+  "ui": "stream",
+  "tasks": {
+    "build": {
+      "cache": false,
+      "passThroughEnv": ["ZE_*", "GITHUB_*", "CI"]
+    },
+    "turbo_store_host#build": {
+      "dependsOn": [
+        "turbo_catalog#build",
+        "turbo_product#build",
+        "turbo_checkout#build",
+        "turbo_account#build",
+        "turbo_design#build"
+      ],
+      "cache": false,
+      "passThroughEnv": ["ZE_*", "GITHUB_*", "CI"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true,
+      "passThroughEnv": ["ZE_*"]
+    }
+  },
+  "globalPassThroughEnv": ["STORE_URL"]
+}

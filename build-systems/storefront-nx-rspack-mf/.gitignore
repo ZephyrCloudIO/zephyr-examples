@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.nx/
+test-results/
+playwright-report/
+*.log
+.env
+.env.*
+.DS_Store
+.impeccable/

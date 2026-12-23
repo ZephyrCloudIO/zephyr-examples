@@ -1,12 +1,21 @@
-import { configure } from '@store/rspack';
+import { composePlugins, withNx, withReact } from '@nx/rspack';
+import { withModuleFederation } from '@nx/rspack/module-federation';
+import { withZephyr } from 'zephyr-rspack-plugin';
+import baseConfig from './module-federation.config';
 
-export default configure(7400, {
-  name: 'nx_store_host',
-  remotes: {
-    remote_catalog: 'nx_catalog@http://localhost:7401/remoteEntry.js',
-    remote_product: 'nx_product@http://localhost:7402/remoteEntry.js',
-    remote_checkout: 'nx_checkout@http://localhost:7403/remoteEntry.js',
-    remote_account: 'nx_account@http://localhost:7404/remoteEntry.js',
-    remote_design: 'nx_design@http://localhost:7405/remoteEntry.js',
-  },
-});
+const config = {
+  ...baseConfig,
+};
+
+// Nx plugins for rspack to build config object from Nx options and context.
+/**
+ * DTS Plugin is disabled in Nx Workspaces as Nx already provides Typing support Module Federation
+ * The DTS Plugin can be enabled by setting dts: true
+ * Learn more about the DTS Plugin here: https://module-federation.io/configure/dts.html
+ */
+export default composePlugins(
+  withNx(),
+  withReact(),
+  withModuleFederation(config, { dts: false }),
+  withZephyr()
+);

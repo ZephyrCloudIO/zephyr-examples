@@ -1,0 +1,23 @@
+{
+  "name": "nx_product",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@store/ui": "workspace:*",
+    "zephyr-examples-storefront": "0.1.0"
+  },
+  "scripts": {
+    "build": "rspack build",
+    "dev": "rspack dev"
+  },
+  "nx": {
+    "projectType": "application",
+    "tags": [
+      "remote"
+    ]
+  },
+  "devDependencies": {
+    "@store/rspack": "workspace:*"
+  }
+}

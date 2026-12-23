@@ -84,6 +84,12 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
   shell: {
     uniqueText: ["Hello there", "Welcome shell"],
   },
+  remote1: {
+    uniqueText: ["Remote 1", "Module Federation"],
+  },
+  remote2: {
+    uniqueText: ["Remote 2", "Module Federation"],
+  },
   "angular-vite-host": {
     uniqueText: [
       "Angular + Vite",
@@ -186,6 +192,57 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
   "-react-vite-nx-source": {
     uniqueText: ["Welcome react-vite-nx", "Hello there"],
   },
+  "nx-store-host": {
+    uniqueText: ["Zephyr Store", "Inspect Config", "Frequently Federated Together", "Your Cart", "Release channels"],
+    required: true,
+  },
+  "nx-catalog": {
+    uniqueText: ["Catalog · Nx", "Edge Hoodie", "BYOC Travel Pack"],
+    required: true,
+  },
+  "nx-product": {
+    uniqueText: ["Product · Nx", "Edge Hoodie", "Add to cart"],
+    required: true,
+  },
+  "nx-account": {
+    uniqueText: ["Account · Nx", "Release channels", "Manage channels"],
+    required: true,
+  },
+  "nx-design": {
+    uniqueText: ["Design system · Nx", "Obsidian Emerald", "Aurora Precision"],
+    required: true,
+  },
+  "nx-checkout": {
+    uniqueText: ["Checkout · Nx", "Your Cart", "ZEPHYR20"],
+    required: true,
+  },
+  "turbo-store-host": {
+    uniqueText: ["Zephyr Store", "Inspect Config", "Frequently Federated Together", "Your Cart", "Release channels"],
+    required: true,
+  },
+  "turbo-catalog": {
+    uniqueText: ["Catalog · Turborepo", "Edge Hoodie", "BYOC Travel Pack"],
+    required: true,
+  },
+  "turbo-product": {
+    uniqueText: ["Product · Turborepo", "Edge Hoodie", "Add to cart"],
+    required: true,
+  },
+  "turbo-account": {
+    uniqueText: ["Account · Turborepo", "Release channels", "Manage channels"],
+    required: true,
+  },
+  "turbo-design": {
+    uniqueText: ["Design system · Turborepo", "Obsidian Emerald", "Aurora Precision"],
+    required: true,
+  },
+  "turbo-checkout": {
+    uniqueText: ["Checkout · Turborepo", "Your Cart", "ZEPHYR20"],
+    required: true,
+  },
+  "-mf-nx-rspack-host": {
+    uniqueText: ["Welcome host", "Remote1", "Remote2"],
+  },
   astro: {
     uniqueText: ["Astro", "Starter", "Zephyr Cloud"],
   },
@@ -248,53 +305,14 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
   "vite-solid": {
     uniqueText: ["Solid", "Starter", "Zephyr Cloud"],
   },
-  "nx-store-host": {
-    uniqueText: ["Zephyr Store", "Inspect Config", "Frequently Federated Together", "Your Cart", "Release channels"],
-    required: true,
+  "turbo-host": {
+    uniqueText: ["Zephyr Cloud Starter", "Footer", "Documentation"],
   },
-  "nx-catalog": {
-    uniqueText: ["Catalog · Nx", "Edge Hoodie", "BYOC Travel Pack"],
-    required: true,
+  "turbo-home": {
+    uniqueText: ["Zephyr Cloud Starter", "Footer", "Documentation"],
   },
-  "nx-product": {
-    uniqueText: ["Product · Nx", "Edge Hoodie", "Add to cart"],
-    required: true,
-  },
-  "nx-account": {
-    uniqueText: ["Account · Nx", "Release channels", "Manage channels"],
-    required: true,
-  },
-  "nx-design": {
-    uniqueText: ["Design system · Nx", "Obsidian Emerald", "Aurora Precision"],
-    required: true,
-  },
-  "nx-checkout": {
-    uniqueText: ["Checkout · Nx", "Your Cart", "ZEPHYR20"],
-    required: true,
-  },
-  "turbo-store-host": {
-    uniqueText: ["Zephyr Store", "Inspect Config", "Frequently Federated Together", "Your Cart", "Release channels"],
-    required: true,
-  },
-  "turbo-catalog": {
-    uniqueText: ["Catalog · Turborepo", "Edge Hoodie", "BYOC Travel Pack"],
-    required: true,
-  },
-  "turbo-product": {
-    uniqueText: ["Product · Turborepo", "Edge Hoodie", "Add to cart"],
-    required: true,
-  },
-  "turbo-account": {
-    uniqueText: ["Account · Turborepo", "Release channels", "Manage channels"],
-    required: true,
-  },
-  "turbo-design": {
-    uniqueText: ["Design system · Turborepo", "Obsidian Emerald", "Aurora Precision"],
-    required: true,
-  },
-  "turbo-checkout": {
-    uniqueText: ["Checkout · Turborepo", "Your Cart", "ZEPHYR20"],
-    required: true,
+  "turbo-settings": {
+    uniqueText: ["Zephyr Cloud Starter", "Footer", "Documentation"],
   },
   "tsdown-react-components": {
     uniqueText: ["tsdown", "Starter", "Zephyr Cloud"],

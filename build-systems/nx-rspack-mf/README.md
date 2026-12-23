@@ -8,94 +8,104 @@ features: [module-federation, monorepo]
 complexity: advanced
 ---
 
-# NEVER LOCALHOST with Nx and Rspack
+# MfMxRspack
 
-The Rspack host loads five independently deployed React remotes.
-It keeps the cart and release settings in memory while you switch design versions.
+<a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
 
-For live links, use the Zephyr URLs that `pnpm build` prints for each app.
+✨ Your new, shiny [Nx workspace](https://nx.dev) is ready ✨.
 
-| Project | Owner | Responsibility | Local port |
-| --- | --- | --- | --- |
-| `nx_store_host` | Storefront | Navigation, layout, footer and shared state | [7400](http://localhost:7400) |
-| `nx_catalog` | Merchandising | Hero, search, filters, product grid and campaign | [7401](http://localhost:7401) |
-| `nx_product` | Product experience | Recommendations, product photos and options | [7402](http://localhost:7402) |
-| `nx_checkout` | Commerce | Cart, discounts and demo orders | [7403](http://localhost:7403) |
-| `nx_account` | Identity | Profile and release channels | [7404](http://localhost:7404) |
-| `nx_design` | Design systems | Versioned buttons, cards and color tokens | [7405](http://localhost:7405) |
+[Learn more about this workspace setup and its capabilities](https://nx.dev/getting-started/tutorials/react-monorepo-tutorial?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects) or run `npx nx graph` to visually explore what was created. Now, let's get you up to speed!
 
-The channel controls simulate design changes in this tab. They do not change Zephyr tags, environments or deployments.
+## Run tasks
 
-## Run the store
-
-Use Node.js 24 and pnpm 10.33.0. Sign in to Zephyr or supply `ZE_CI_TOKEN` in CI.
-Run these commands in this directory.
+To run the dev server for your app, use:
 
 ```sh
-pnpm install --frozen-lockfile
-pnpm dev
+npx nx serve host
 ```
 
-1. Open the [host](http://localhost:7400).
-2. Select **Boundaries** to see which project owns each section.
-3. Select a label or **Inspect Config** to check project owners, module names, build commands and running URLs.
-4. Open **Edge Hoodie**. Select a size and add it to the cart.
-5. Select **See How Remotes Compose**. The inspector opens in **Split** mode.
-6. Under **Account**, select **Manage channels**. Change the catalog to **Preview**.
-7. Check that the catalog changes to v2.0 and checkout stays on v1.4.
-8. Switch between **v1.4** and **v2.0**. Check that the cart keeps your selection.
-9. Change the quantity. Place a demo order.
-
-The store starts on v1.4. In Split mode, catalog and checkout use Production (v1.4).
-Product uses Canary (v2.0). Account uses Preview (v2.0).
-The design remote supplies both versions. If it fails, the host uses its built-in v1.4 components and tokens.
-
-Channel changes affect only this page. Checkout does not collect payment.
-Open any remote directly to test it in isolation.
-
-## Check package boundaries
-
-Run `pnpm boundaries` to check imports. Both `pnpm lint` and CI run this check.
-Nx checks project tags with the ESLint rule `@nx/enforce-module-boundaries`.
-
-The host and remotes can import shared packages. Shared packages cannot import apps.
-The host loads `remote_catalog/Hero` through Module Federation.
-Do not import `nx_catalog` or its source files from another app.
-Build order does not grant access to app code.
-
-## Build and deploy
-
-Nx reads the host's five implicit dependencies from `apps/host/package.json`.
-The `^build` rule in `nx.json` builds the remotes before the host.
-Run `pnpm nx graph` to inspect the project graph.
-
-Nx 24 removed its Module Federation wrapper. The projects use Rspack's federation plugin directly.
-Use TypeScript 6 with Nx 24 and TypeScript ESLint 8.
-
-Run `pnpm build` for the first deployment. The build runs up to two tasks at a time.
-Each app uses `tools/rspack/index.ts` and declares its modules and port in its own `rspack.config.ts`.
-Zephyr uses `zephyr:dependencies` in `apps/host/package.json` to resolve the deployed remotes.
-
-To change the filters, edit `apps/catalog/src/Catalog.tsx`. Deploy only the catalog.
+To create a production bundle:
 
 ```sh
-pnpm nx build nx_catalog --outputStyle=stream
+npx nx build host
 ```
 
-Keep exposed module names and props compatible with the host.
-Rebuild affected apps when you change shared contracts in `shared/`.
-
-## Check the store
-
-Stop the local servers first. Playwright starts them for local tests.
+To see all available targets to run for a project, run:
 
 ```sh
-pnpm typecheck
-pnpm lint
-pnpm exec playwright install chromium
-pnpm test
+npx nx show project host
 ```
 
-Set `STORE_URL` to a deployed host URL to run the same tests against Zephyr.
-The tests cover desktop and mobile layouts, shopping, release changes and individual remote failures.
-They also check for requests to local servers from the deployment.
+These targets are either [inferred automatically](https://nx.dev/concepts/inferred-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or defined in the `project.json` or `package.json` files.
+
+[More about running tasks in the docs &raquo;](https://nx.dev/features/run-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+
+## Add new projects
+
+While you could add new projects to your workspace manually, you might want to leverage [Nx plugins](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) and their [code generation](https://nx.dev/features/generate-code?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) feature.
+
+Use the plugin's generator to create new projects.
+
+To generate a new application, use:
+
+```sh
+npx nx g @nx/react:app demo
+```
+
+To generate a new library, use:
+
+```sh
+npx nx g @nx/react:lib mylib
+```
+
+You can use `npx nx list` to get a list of installed plugins. Then, run `npx nx list <plugin-name>` to learn about more specific capabilities of a particular plugin. Alternatively, [install Nx Console](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) to browse plugins and generators in your IDE.
+
+[Learn more about Nx plugins &raquo;](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) | [Browse the plugin registry &raquo;](https://nx.dev/plugin-registry?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+
+## Set up CI!
+
+### Step 1
+
+To connect to Nx Cloud, run the following command:
+
+```sh
+npx nx connect
+```
+
+Connecting to Nx Cloud ensures a [fast and scalable CI](https://nx.dev/ci/intro/why-nx-cloud?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) pipeline. It includes features such as:
+
+- [Remote caching](https://nx.dev/ci/features/remote-cache?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+- [Task distribution across multiple machines](https://nx.dev/ci/features/distribute-task-execution?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+- [Automated e2e test splitting](https://nx.dev/ci/features/split-e2e-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+- [Task flakiness detection and rerunning](https://nx.dev/ci/features/flaky-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+
+### Step 2
+
+Use the following command to configure a CI workflow for your workspace:
+
+```sh
+npx nx g ci-workflow
+```
+
+[Learn more about Nx on CI](https://nx.dev/ci/intro/ci-with-nx#ready-get-started-with-your-provider?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+
+## Install Nx Console
+
+Nx Console is an editor extension that enriches your developer experience. It lets you run tasks, generate code, and improves code autocompletion in your IDE. It is available for VSCode and IntelliJ.
+
+[Install Nx Console &raquo;](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+
+## Useful links
+
+Learn more:
+
+- [Learn more about this workspace setup](https://nx.dev/getting-started/tutorials/react-monorepo-tutorial?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects)
+- [Learn about Nx on CI](https://nx.dev/ci/intro/ci-with-nx?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+- [Releasing Packages with Nx release](https://nx.dev/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+- [What are Nx plugins?](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+
+And join the Nx community:
+- [Discord](https://go.nx.dev/community)
+- [Follow us on X](https://twitter.com/nxdevtools) or [LinkedIn](https://www.linkedin.com/company/nrwl)
+- [Our Youtube channel](https://www.youtube.com/@nxdevtools)
+- [Our blog](https://nx.dev/blog?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)

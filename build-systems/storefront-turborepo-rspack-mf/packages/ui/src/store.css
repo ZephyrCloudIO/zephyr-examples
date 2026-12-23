@@ -1,0 +1,149 @@
+@import "@fontsource/roboto-condensed/latin-700-italic.css";
+@import "zephyr-examples-storefront/styles.css";
+@font-face {
+  font-family: Inter;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+.remote {
+  scroll-margin-top: 40px;
+  color: var(--text);
+  position: relative;
+}
+:where(dialog) .row {
+  margin-bottom: 10px;
+}
+.top :where(nav) a:where(:first-child) {
+  color: var(--text);
+  font-weight: 600;
+}
+.switch:where([aria-pressed="true"]) i {
+  background: var(--accent);
+}
+.switch:where([aria-pressed="true"]) i::after {
+  translate: 12px;
+}
+.inspectbar b {
+  color: #fafafa;
+  margin: 0 auto 0 172px;
+}
+.hero :where(.name) small {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--accent-text);
+}
+.card h3 {
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.card :where(span:not(.sku)) {
+  font-size: 13px;
+  color: var(--soft);
+}
+.card .low {
+  color: #fb8a8a;
+}
+.card .hot {
+  color: var(--accent-text);
+}
+.recs img {
+  aspect-ratio: 229 / 150;
+}
+:where([data-ds="v2"]).recs h2 {
+  color: var(--accent-text);
+}
+:where([data-ds="v2"]).panel .btn {
+  background: var(--action);
+  color: var(--on-action);
+}
+.campaign :where(figure) img {
+  height: 288px;
+  object-position: 50% 0;
+}
+.campaign p {
+  font-size: 15px;
+  color: var(--soft);
+  max-width: 40ch;
+}
+.cols a:where(:not(.logo)),
+.cols button {
+  padding: 0;
+  display: block;
+  color: var(--soft);
+  line-height: 26px;
+}
+
+/* Boundary inspector: outlines stay inside the layout and never move content. */
+@media (max-width: 860px) {
+  .campaign > img,
+  .campaign :where(figure) img {
+    height: auto;
+  }
+  .cols a:where(:not(.logo)),
+  .cols button {
+    line-height: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none;
+  }
+}
+
+.card button {
+  padding: 0;
+  text-align: left;
+}
+.card button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+@media (max-width: 480px) {
+  .ds button {
+    padding-inline: 6px;
+    flex: 1;
+  }
+}
+.project {
+  border-top: 1px solid var(--line);
+  padding-block: 16px;
+  display: grid;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+.project code {
+  color: var(--accent-text);
+  overflow-wrap: anywhere;
+}
+.project a {
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+}
+.project p {
+  margin: 0;
+}
+@media (max-width: 480px) {
+  dialog {
+    padding: 14px;
+  }
+  .standalone {
+    padding: 16px;
+  }
+  .standalone h1 {
+    font-size: 22px;
+  }
+}
+
+fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+}
+.cols button:hover {
+  text-decoration: underline;
+}

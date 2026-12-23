@@ -125,12 +125,13 @@ jobs:
           standalone=(
             build-systems/nx-rspack-mf
             build-systems/turborepo-rspack-mf
+            build-systems/vite-plus
             module-federation/airbnb-clone
             module-federation/react-vite-rspack-webpack
             module-federation/ssr-runtime-remotes
             module-federation/tanstack-router-rsbuild
           )
-          for example in "${standalone[@]}"; do
+          for example in "${standalone[@]}" build-systems/storefront-* module-federation/*-storefront; do
             if [ -f "${example}/package.json" ]; then
               echo "Installing dependencies for ${example}"
               cd "$example"
@@ -160,8 +161,8 @@ jobs:
 
       - name: Check storefront package boundaries
         run: |
-          pnpm -C build-systems/nx-rspack-mf run boundaries
-          pnpm -C build-systems/turborepo-rspack-mf run boundaries
+          pnpm -C build-systems/storefront-nx-rspack-mf run boundaries
+          pnpm -C build-systems/storefront-turborepo-rspack-mf run boundaries
 
       - name: Build all examples
         run: |

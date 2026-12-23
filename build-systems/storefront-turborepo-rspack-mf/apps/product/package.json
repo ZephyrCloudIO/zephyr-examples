@@ -1,0 +1,19 @@
+{
+  "name": "turbo_product",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "rspack build",
+    "dev": "rspack dev"
+  },
+  "dependencies": {
+    "@repo/ui": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "zephyr-examples-storefront": "0.1.0"
+  },
+  "devDependencies": {
+    "@repo/rspack": "workspace:*"
+  }
+}

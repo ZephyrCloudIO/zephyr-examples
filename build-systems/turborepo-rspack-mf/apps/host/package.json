@@ -1,26 +1,15 @@
 {
-  "name": "turbo_store_host",
+  "name": "turbo_host",
   "private": true,
-  "type": "module",
   "version": "1.0.0",
   "scripts": {
-    "build": "rspack build",
-    "dev": "rspack dev"
+    "build": "cross-env NODE_ENV=production rspack build",
+    "check": "biome check --write",
+    "dev": "cross-env NODE_ENV=development rspack serve",
+    "format": "biome format --write"
   },
   "zephyr:dependencies": {
-    "remote_catalog": "turbo_catalog@*",
-    "remote_product": "turbo_product@*",
-    "remote_checkout": "turbo_checkout@*",
-    "remote_account": "turbo_account@*",
-    "remote_design": "turbo_design@*"
-  },
-  "dependencies": {
-    "@repo/ui": "workspace:*",
-    "react": "catalog:",
-    "react-dom": "catalog:",
-    "react-router": "^8.5.5"
-  },
-  "devDependencies": {
-    "@repo/rspack": "workspace:*"
+    "turbo_home": "workspace:*",
+    "turbo_settings": "workspace:*"
   }
 }

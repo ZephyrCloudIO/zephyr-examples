@@ -70,6 +70,8 @@ Monorepo build system integrations.
 | Example | Framework | Bundler | Complexity |
 |---------|-----------|---------|------------|
 | [Nx + Rspack Module Federation](build-systems/nx-rspack-mf) | react | rspack | advanced |
+| [Nx + Rspack Module Federation Storefront](build-systems/storefront-nx-rspack-mf) | react | rspack | advanced |
+| [Turborepo + Rspack Module Federation Storefront](build-systems/storefront-turborepo-rspack-mf) | react | rspack | advanced |
 | [Turborepo + Rspack Module Federation](build-systems/turborepo-rspack-mf) | react | rspack | advanced |
 
 ## Learn More
