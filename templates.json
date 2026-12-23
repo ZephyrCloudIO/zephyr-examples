@@ -134,18 +134,6 @@
     "path": "module-federation/react-webpack"
   },
   {
-    "name": "React + Webpack Module Federation Storefront",
-    "slug": "module-federation/react-webpack-storefront",
-    "description": "NEVER LOCALHOST storefront with independent product, catalog, checkout, account and design system remotes",
-    "framework": "react",
-    "bundler": "webpack",
-    "features": [
-      "module-federation"
-    ],
-    "complexity": "intermediate",
-    "path": "module-federation/react-webpack-storefront"
-  },
-  {
     "name": "Server-Rendered Federated Remotes with Canary Releases",
     "slug": "module-federation/ssr-runtime-remotes",
     "description": "Your own Fastify server renders a Module Federation remote it loads from Zephyr at runtime, with canary and preview releases decided per request",

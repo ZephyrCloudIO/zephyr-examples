@@ -187,7 +187,7 @@ export default function App() {
               Boundary inspector
             </a>
             <a href="#account">Release channels</a>
-            <a href="https://github.com/ZephyrCloudIO/zephyr-examples/tree/main/module-federation/react-webpack-storefront">
+            <a href="https://github.com/ZephyrCloudIO/zephyr-examples/tree/main/module-federation/react-webpack">
               View source
             </a>
           </div>

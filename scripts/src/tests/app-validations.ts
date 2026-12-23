@@ -84,12 +84,6 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
   "webpack-store-design": {
     uniqueText: ["Design system · Webpack", "Obsidian Emerald", "Aurora Precision"],
   },
-  "default-webpack-mf-first": {
-    uniqueText: ["App1", "App 2"],
-  },
-  "default-webpack-mf-second": {
-    uniqueText: ["App 2"],
-  },
   host: {
     uniqueText: ["Hello there", "Welcome host", "Remote1", "Remote2"],
   },

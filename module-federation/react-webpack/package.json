@@ -2,10 +2,27 @@
   "name": "mf-react-webpack",
   "version": "0.0.1",
   "scripts": {
-    "start": "concurrently \"pnpm --filter=./app2 start\" \"pnpm --filter=./app1 start\"",
-    "build": "pnpm --filter=./app2 build && pnpm --filter=./app1 build"
+    "dev": "pnpm -r --parallel run dev",
+    "build": "pnpm --filter 'webpack_store_*' --filter '!webpack_store_host' -r --workspace-concurrency=2 run build && pnpm --filter webpack_store_host build",
+    "test": "playwright test"
   },
   "devDependencies": {
-    "concurrently": "^9.2.1"
+    "@module-federation/enhanced": "^2.9.7",
+    "@playwright/test": "^1.66.1",
+    "esbuild-loader": "^4.5.0",
+    "html-webpack-plugin": "^5.6.8",
+    "webpack": "^5.114.2",
+    "webpack-cli": "^7.3.3",
+    "webpack-dev-server": "^6.4.1",
+    "zephyr-webpack-plugin": "latest"
+  },
+  "private": true,
+  "packageManager": "pnpm@10.33.0",
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/roboto-condensed": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zephyr-examples-storefront": "0.1.0"
   }
 }
