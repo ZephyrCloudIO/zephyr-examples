@@ -22,6 +22,7 @@ Compare the URLs in **Inspect Config** with the requests for each remote entry.
 
 Use Node.js 24 and pnpm 10. Sign in to Zephyr when prompted.
 The [storefront package](https://www.npmjs.com/package/zephyr-examples-storefront) supplies the views, catalog, styles and photos.
+[The host](host/src/App.js) passes its Webpack remote imports and cart storage key to `Storefront`.
 
 ```sh
 pnpm install --frozen-lockfile
