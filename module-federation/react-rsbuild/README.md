@@ -12,8 +12,16 @@ complexity: intermediate
 
 The consumer loads two design providers and four shopping remotes.
 [The federation settings](shared/federation.ts) define the exposed modules.
-[The Rsbuild configuration](shared/rsbuild.ts) applies `withZephyr()` and shares React and React DOM.
-The host loads Aurora on demand and keeps a built-in v1.4 fallback.
+Each [app configuration](consumer/rsbuild.config.ts) calls `withZephyr()`. The [shared settings](shared/rsbuild.ts) configure federation and share React and React DOM.
+The `nl-` package prefix stands for NEVER LOCALHOST. Zephyr uses package names. Module Federation uses container names.
+
+| Directory | Zephyr app | Federation container |
+| --- | --- | --- |
+| `consumer` | `nl-rsbuild-host` | `rsbuild_store` |
+| `provider` | `nl-rsbuild-emerald` | `rsbuild_emerald` |
+
+The host loads the Emerald provider at startup. The built-in fallback uses the same v1.4 components and styles.
+The separate Aurora deployment loads on demand. **Manage channels** previews designs locally. To change the deployments selected by the host, update [its dependencies](consumer/zephyr.config.ts) and rebuild it.
 
 [View the boundaries and design system screenshots in PR #229](https://github.com/ZephyrCloudIO/zephyr-examples/pull/229).
 

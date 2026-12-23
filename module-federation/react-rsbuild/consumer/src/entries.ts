@@ -1,9 +1,9 @@
 import { localEntries } from '../../shared/federation';
 
-type Dependency = { application_uid: string; remote_entry_url: string };
+type Dependency = { remote_entry_url: string };
 
-export const local = import.meta.env.DEV && location.hostname === 'localhost';
-export const dependencies = () =>
+export const local = import.meta.env.DEV;
+const dependencies = () =>
   fetch('/zephyr-manifest.json')
     .then(async response => {
       if (!response.ok) throw new Error('Zephyr manifest unavailable');

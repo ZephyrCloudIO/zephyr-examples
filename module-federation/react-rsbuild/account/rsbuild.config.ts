@@ -1,3 +1,4 @@
+import { withZephyr } from 'zephyr-rsbuild-plugin';
 import { remote } from '../shared/rsbuild';
 
-export default remote('rsbuild_account', 'Account · Rsbuild');
+export default remote(withZephyr(), 'rsbuild_account', 'Account · Rsbuild');

@@ -1,3 +1,4 @@
+import { withZephyr } from 'zephyr-rsbuild-plugin';
 import { remote } from '../shared/rsbuild';
 
-export default remote('rsbuild_catalog', 'Catalog · Rsbuild');
+export default remote(withZephyr(), 'rsbuild_catalog', 'Catalog · Rsbuild');

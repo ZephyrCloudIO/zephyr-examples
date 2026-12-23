@@ -130,7 +130,13 @@ for (const width of [1440, 390]) {
         entry: entries[name],
       });
     }
-    if (deployed) await expect(config).not.toContainText('localhost');
+    if (deployed) {
+      // A Zephyr branch name can contain "localhost". Check the URL, not the branch name.
+      for (const url of [settings.host.url, ...Object.values(entries)]) {
+        expect(new URL(url).protocol).toBe('https:');
+        expect(new URL(url).hostname).not.toMatch(/^(localhost$|127\.|0\.0\.0\.0$|\[::1\]$)/);
+      }
+    }
     await page.keyboard.press('Escape');
     await page.getByRole('button', { name: 'v2.0' }).click();
     await expect(page.locator('.remote[data-ds=v1]')).toHaveCount(0);

@@ -1,3 +1,4 @@
+import { withZephyr } from 'zephyr-rsbuild-plugin';
 import { remote } from '../shared/rsbuild';
 
-export default remote('rsbuild_aurora', 'Aurora Precision · v2.0');
+export default remote(withZephyr(), 'rsbuild_aurora', 'Aurora Precision · v2.0');

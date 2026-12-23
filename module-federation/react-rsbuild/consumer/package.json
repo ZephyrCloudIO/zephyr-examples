@@ -11,13 +11,5 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "zephyr-examples-storefront": "0.2.0"
-  },
-  "zephyr:dependencies": {
-    "rsbuild_emerald": "nl-rsbuild-emerald@*",
-    "rsbuild_aurora": "nl-rsbuild-aurora@*",
-    "rsbuild_catalog": "nl-rsbuild-catalog@*",
-    "rsbuild_product": "nl-rsbuild-product@*",
-    "rsbuild_checkout": "nl-rsbuild-checkout@*",
-    "rsbuild_account": "nl-rsbuild-account@*"
   }
 }

@@ -153,7 +153,7 @@ jobs:
 
       - name: Patch Angular Rspack compiler dependencies
         run: |
-          find node_modules/.pnpm \
+          find module-federation/angular-rsbuild/node_modules/.pnpm \
             -path "*/@nx/angular-rspack-compiler/patch/patch-angular-build.js" \
             -print \
             -exec node {} \;
