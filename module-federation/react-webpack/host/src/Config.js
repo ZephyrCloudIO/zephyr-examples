@@ -1,22 +1,35 @@
-import { useEffect, useState } from 'react';
-import { local, readConfig } from './deployments';
+import { getInstance } from '@module-federation/enhanced/runtime';
+import { host, remotes, shared } from '../../federation';
 
 export function Config() {
-  const [config, setConfig] = useState();
-  useEffect(() => {
-    readConfig()
-      .then(setConfig)
-      .catch(() => setConfig(null));
-  }, []);
-
+  const loaded = getInstance()?.options.remotes ?? [];
+  function script(name, filename) {
+    const entry = loaded.find(remote => remote.name === name)?.entry;
+    if (!entry) return 'Unavailable';
+    // Zephyr can resolve the manifest. The entry script sits beside it.
+    return entry.endsWith('/mf-manifest.json') ? new URL(filename, entry).href : entry;
+  }
+  const config = {
+    bundler: 'Webpack 5',
+    host: { name: host, url: location.origin },
+    remotes: Object.fromEntries(
+      remotes.map(({ name, exposes, filename }) => [
+        name,
+        {
+          modules: Object.keys(exposes),
+          entry: script(name, filename),
+        },
+      ]),
+    ),
+    shared,
+  };
   return (
     <>
-      <p>Webpack host · {local ? 'Development entries' : 'Zephyr deployments'}</p>
-      {config === null ? (
-        <p role="alert">Could not load the Zephyr manifest.</p>
-      ) : (
-        <pre>{config ? JSON.stringify(config, null, 2) : 'Loading configuration…'}</pre>
-      )}
+      <p>
+        Webpack host ·{' '}
+        {process.env.NODE_ENV === 'development' ? 'Development entries' : 'Zephyr deployments'}
+      </p>
+      <pre>{JSON.stringify(config, null, 2)}</pre>
     </>
   );
 }

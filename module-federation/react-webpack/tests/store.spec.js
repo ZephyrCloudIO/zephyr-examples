@@ -246,3 +246,11 @@ for (const [region, title] of Object.entries({
     await expect(page.getByRole('heading', { name: title + ' · Webpack' })).toBeVisible();
   });
 }
+
+test('keeps the cart after a reload', async ({ page }) => {
+  await shop(page);
+  await page.getByLabel('Add one Edge Hoodie M').click();
+  await expect(page.locator('#cart .total')).toContainText('$230.40');
+  await page.reload();
+  await expect(page.locator('#cart .total')).toContainText('$230.40');
+});

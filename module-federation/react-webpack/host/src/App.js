@@ -23,7 +23,7 @@ export default function App() {
   const [selected, setSelected] = useState();
   const [category, setCategory] = useState('');
   const [kits, setKits] = useState();
-  const cart = useCart(products);
+  const cart = useCart(products, 'zephyr-store:webpack:cart');
   const { channels, release } = useChannels();
 
   useEffect(() => {
