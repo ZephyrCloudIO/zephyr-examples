@@ -1,10 +1,11 @@
 import { lazy, useEffect, useState } from 'react';
-import { type Kit, v1 as fallback } from '@store/ui/tokens';
+import { v1 as fallback } from '@store/ui/v1';
 import {
   Dialog,
   StoreToolbar,
   useChannels,
   type DesignMode,
+  type Kit,
   StoreLogo,
   useCart,
   type Product,
@@ -79,7 +80,6 @@ export default function App() {
       id="top"
       data-inspect={inspect ? '' : undefined}
       data-ds={host.version}
-      style={host.tokens}
     >
       <InspectProject value={setConfig}>
         <header className="remote flush" data-region="host">

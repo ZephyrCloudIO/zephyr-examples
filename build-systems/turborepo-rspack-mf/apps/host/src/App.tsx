@@ -1,10 +1,11 @@
-import { v1 as fallback, type Kit } from '@repo/ui/tokens';
+import { v1 as fallback } from '@repo/ui/v1';
 import { lazy, useEffect, useState } from 'react';
 import logo from 'zephyr-examples-storefront/assets/zephyr.svg';
 import { campaign, products } from 'zephyr-examples-storefront/catalog';
 import {
   type DesignMode,
   Dialog,
+  type Kit,
   type Product,
   type Region,
   StoreLogo,
@@ -74,13 +75,7 @@ export default function App() {
     if (kits) setMode('split');
   }
   return (
-    <div
-      className="page"
-      id="top"
-      data-inspect={inspect ? '' : undefined}
-      data-ds={host.version}
-      style={host.tokens}
-    >
+    <div className="page" id="top" data-inspect={inspect ? '' : undefined} data-ds={host.version}>
       <InspectProject value={setConfig}>
         <header className="remote flush" data-region="host">
           <Tag name="host" version={host.version} />

@@ -99,6 +99,7 @@ test('switches versions and release channels without resetting the cart', async 
     const region = page.locator(`.remote[data-region="${name}"]`).first();
     const v2 = name === 'product' || name === 'account';
     await expect(region).toHaveAttribute('data-ds', v2 ? 'v2' : 'v1');
+    await expect(region).toHaveCSS('--accent', v2 ? '#38bdf8' : '#10b981');
     await expect(region.locator('.tag')).toHaveText(`${name} · Rspack · ds@${v2 ? '2.0' : '1.4'}`);
     expect(await region.evaluate((el) => getComputedStyle(el, '::after').outlineStyle)).toBe(
       'dashed'

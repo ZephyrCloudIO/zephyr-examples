@@ -5,7 +5,7 @@
   "exports": {
     "./store.css": "./store.css",
     "./standalone": "./standalone.tsx",
-    "./tokens": "./tokens.ts"
+    "./v1": "./v1.ts"
   },
   "nx": {
     "tags": [

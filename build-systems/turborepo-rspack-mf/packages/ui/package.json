@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "exports": {
     "./standalone": "./src/standalone.tsx",
-    "./tokens": "./src/tokens.ts",
+    "./v1": "./src/v1.ts",
     "./store.css": "./src/store.css"
   },
   "dependencies": {

@@ -1,6 +1,5 @@
-import type { Kit } from '@repo/ui/tokens';
 import { Component, createContext, type ReactNode, Suspense, useContext } from 'react';
-import type { Region, Version } from 'zephyr-examples-storefront/react';
+import type { Kit, Region, Version } from 'zephyr-examples-storefront/react';
 
 export const InspectProject = createContext<(name: Region | 'host') => void>(() => undefined);
 type Props = {
@@ -41,13 +40,7 @@ export function Tag({ name, version }: { name: Region | 'host'; version: Version
 
 export function Remote({ name, ui, id, className = '', children }: Props) {
   return (
-    <section
-      id={id}
-      data-region={name}
-      data-ds={ui.version}
-      style={ui.tokens}
-      className={`remote ${className}`}
-    >
+    <section id={id} data-region={name} data-ds={ui.version} className={`remote ${className}`}>
       <Tag name={name} version={ui.version} />
       <Boundary name={name}>
         <Suspense fallback={<p role="status">Loading {name}…</p>}>{children}</Suspense>

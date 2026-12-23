@@ -1,6 +1,6 @@
 import { createRoot } from 'react-dom/client';
 import type { ReactNode } from 'react';
-import { v1 as ui } from './tokens';
+import { v1 as ui } from './v1';
 import './store.css';
 
 export { ui };
@@ -9,7 +9,7 @@ export function renderRemote(title: string, content: ReactNode) {
   const root = document.getElementById('root');
   if (!root) throw new Error('Missing root element');
   createRoot(root).render(
-    <main className="standalone remote" data-ds="v1" style={ui.tokens}>
+    <main className="standalone remote" data-ds="v1">
       <h1>{title}</h1>
       {content}
     </main>

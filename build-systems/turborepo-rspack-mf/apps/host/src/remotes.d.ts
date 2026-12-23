@@ -25,10 +25,10 @@ declare module 'remote_account/Account' {
 }
 declare module 'remote_design/v1' {
   export const deployment: string;
-  const kit: import('@repo/ui/tokens').Kit;
+  const kit: import('zephyr-examples-storefront/react').Kit;
   export default kit;
 }
 declare module 'remote_design/v2' {
-  const kit: import('@repo/ui/tokens').Kit;
+  const kit: import('zephyr-examples-storefront/react').Kit;
   export default kit;
 }
