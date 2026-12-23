@@ -8,81 +8,94 @@ features: [module-federation]
 complexity: intermediate
 ---
 
-# NEVER LOCALHOST · Zephyr Store
+# Webpack Module Federation Example
 
-This React 19 example uses Webpack 5 Module Federation for the host and five independent remotes.
-Each app has its own federation configuration, package name and Zephyr deployment.
+A basic Module Federation setup with two React applications demonstrating micro-frontend architecture using Webpack 5.
 
-For live links, use the Zephyr URLs that `pnpm build` prints for each app.
+## Technology Stack
 
-| App | Local URL | Responsibility |
-| --- | --- | --- |
-| Host | [7320](http://localhost:7320) | Navigation, layout, footer, inspector and shared state |
-| Catalog | [7321](http://localhost:7321) | Hero, product grid, search, filters, sorting and campaign |
-| Product | [7322](http://localhost:7322) | Recommendations, product details and size selection |
-| Checkout | [7323](http://localhost:7323) | Cart quantities, discount and demo checkout |
-| Account | [7324](http://localhost:7324) | Profile and release channels |
-| Design system | [7325](http://localhost:7325) | Versioned buttons, cards and design tokens |
+- **Framework**: React 18
+- **Architecture**: Module Federation
+- **Bundler**: Webpack 5
+- **Language**: JavaScript
+- **Deployment**: Zephyr Cloud
+- **Development**: Webpack Dev Server
 
-The channel controls simulate design changes in this tab. They do not change Zephyr tags, environments or deployments.
+## Prerequisites
 
-## Run the storefront
+- Node.js (version 16 or higher)
+- pnpm (recommended) or yarn/npm
 
-Use Node.js 24 and pnpm 10.33.0. Run these commands in this directory.
-Sign in to Zephyr if prompted. The development servers can upload builds to Zephyr.
+## Getting Started
 
-```sh
-pnpm install --frozen-lockfile
-pnpm dev
-```
+1. **Install dependencies**
+   ```bash
+   pnpm install
+   ```
 
-Open the [host](http://localhost:7320) after all six servers start.
-Zephyr also resolves deployed remotes during development.
-On localhost, the host sets overrides in the current tab so that you can test local changes.
-Use the other links to run each remote without the host.
+2. **Start development servers**
+   ```bash
+   pnpm start
+   ```
+   
+   This starts both applications concurrently:
+   - **app1** (Host): http://localhost:3001
+   - **app2** (Remote): http://localhost:3002
+   
+   Or start them individually:
+   ```bash
+   cd app1 && pnpm start  # Host on port 3001
+   cd app2 && pnpm start  # Remote on port 3002
+   ```
 
-## Inspect the boundaries
+3. **Build for production**
+   ```bash
+   pnpm build
+   ```
 
-1. Select **Boundaries** to see the host and remote outlines. The tags identify the region, bundler and design system version.
-2. Select **Inspect Config**. Compare the five remote entries with the network requests in your browser.
-3. Select **See How Remotes Compose**. This enables the inspector and selects **Split**.
-4. Select **Manage channels** under **Account**. Change the catalog to **Canary**.
-5. Switch between **v1.4**, **Split** and **v2.0**. Check that the cart keeps its contents.
+## Project Structure
 
-The storefront starts with v1.4. In Split mode, Production uses v1.4. Canary and Preview use v2.0.
-The catalog and checkout start on Production. Product starts on Canary. Account starts on Preview.
-Channel changes affect only the current page. Both versions come from the same design system remote.
+This example consists of two federated applications:
 
-## Trace a purchase
+- **`app1/`** - Host application that consumes remotes
+- **`app2/`** - Remote application that exposes components
 
-Select **Edge Hoodie** in the catalog. Select size **L** and add the hoodie to the cart.
-The host updates the count from three to four. Checkout applies the 20% discount and updates the total from $160.00 to $230.40.
-Select **Proceed to Checkout** and place a demo order. The demo clears the cart without taking payment.
+## Zephyr Cloud Integration
 
-[App.js](host/src/App.js) uses React lazy imports for the store components.
-Each remote lists its exposed modules in its own `module-federation.config.js`.
-[webpack.config.js](webpack.config.js) reads the federation configuration from the app that runs the build.
-The six apps share React and React DOM as singletons. The plugin starts each app asynchronously so that Webpack can initialize shared modules.
-Webpack handles CSS and assets. Only JSX needs a loader (`esbuild-loader`).
+To use this example with Zephyr Cloud:
 
-To check failure recovery, stop the checkout remote and reload the host.
-The catalog and account remain available. Restart checkout and select **Reload page**.
-If the design system fails to load, the host uses built-in v1.4 components and tokens.
+1. Build and deploy `app2` to Zephyr Cloud
+2. Copy the deployment URL for the `remoteEntry.js` file
+3. Update the `app2Url` variable in `/app1/src/index.js` with the Zephyr Cloud URL
+4. Build and deploy `app1`
 
-## Test and deploy
+## Module Federation Configuration
 
-Stop any running development servers before the local tests. Playwright starts the six apps.
+Each application has its own `webpack.config.js` with Module Federation plugin configuration:
 
-```sh
-pnpm exec playwright install chromium --only-shell
-pnpm test
-```
+- **app1**: Configured as a host to consume remote modules
+- **app2**: Configured as a remote to expose components
 
-Run `pnpm build` with Zephyr credentials to deploy the five remotes and then the host.
-The host declares each remote under `zephyr:dependencies`.
-Zephyr resolves the remote entries for the host. To deploy one remote independently, run its build, for example `pnpm --filter webpack_store_product build`.
+## About Module Federation
 
-To test a deployment, run `STORE_URL=https://your-host.zephyrcloud.app pnpm test` with your host URL.
-The tests compare the Zephyr manifest with the scripts that Chromium loads.
-They check the inspector, shopping flows, failure recovery and standalone apps.
-They also reject localhost requests on the deployed site.
+Module Federation enables:
+- **Independent deployment**: Each micro-frontend can be deployed separately
+- **Runtime composition**: Applications are composed at runtime, not build time
+- **Shared dependencies**: Efficient sharing of common libraries
+- **Technology diversity**: Different teams can use different tech stacks
+
+## About Zephyr Cloud
+
+Zephyr Cloud is a micro-frontend deployment platform that provides:
+- **Auto-deployment**: Seamless deployment from your build process
+- **Live preview links**: Instant preview URLs for your applications
+- **SemVer versioning**: Semantic versioning for your frontend modules
+- **Rollback capabilities**: Easy rollback to previous versions
+- **Enterprise-scale orchestration**: Built for composable frontend systems
+
+## Learn More
+
+- [Module Federation Documentation](https://module-federation.io/)
+- [Webpack Module Federation](https://webpack.js.org/concepts/module-federation/)
+- [Module Federation Examples](https://github.com/module-federation/module-federation-examples)
+- [Zephyr Cloud Documentation](https://docs.zephyr-cloud.io)

@@ -1,0 +1,15 @@
+{
+  "name": "webpack_store_account",
+  "version": "1.0.0",
+  "license": "MIT",
+  "scripts": {
+    "dev": "webpack serve --config ../webpack.config.js --mode development",
+    "build": "webpack --config ../webpack.config.js --mode production"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zephyr-examples-storefront": "0.1.0"
+  },
+  "private": true
+}
