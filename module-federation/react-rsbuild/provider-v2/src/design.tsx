@@ -1,20 +1,4 @@
-import { Button, Card } from 'zephyr-examples-storefront/react';
-import './theme.css';
-import type { Kit } from '../../shared/contracts';
+import 'zephyr-examples-storefront/aurora.css';
+import { aurora } from 'zephyr-examples-storefront/react';
 
-const aurora: Kit = {
-  version: 'v2',
-  name: 'Aurora Precision v2.0',
-  Button: ({ children, ...props }) => (
-    <Button {...props}>
-      {children}
-      <span aria-hidden="true"> ↗</span>
-    </Button>
-  ),
-  Card: props => (
-    <div className="aurora-card">
-      <Card {...props} />
-    </div>
-  ),
-};
-export default aurora;
+export default { ...aurora, name: 'Aurora Precision v2.0' };

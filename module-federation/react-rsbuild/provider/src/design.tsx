@@ -1,5 +1,3 @@
-import { Button, Card } from 'zephyr-examples-storefront/react';
-import '../../shared/emerald.css';
-import type { Kit } from '../../shared/contracts';
+import { emerald } from 'zephyr-examples-storefront/react';
 
-export default { version: 'v1', name: 'Obsidian Emerald v1.4', Button, Card } satisfies Kit;
+export default { ...emerald, name: 'Obsidian Emerald v1.4' };

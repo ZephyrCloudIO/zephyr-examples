@@ -1,0 +1,70 @@
+<div class="page" id="top" [attr.data-ds]="kit().version" [style]="kit().tokens" [attr.data-inspect]="store.inspect() ? '' : null">
+  <header class="remote flush" data-region="host">
+    <span class="tag">host · {{ options.bundler }} · ds&#64;{{ kit().version === 'v1' ? '1.4' : '2.0' }}</span>
+    <store-toolbar [store]="store" [logo]="logo" [searchEnabled]="!!catalog()" [disabled]="!kits()"
+      (search)="search()" (config)="settings.showModal()" />
+    @if (kits() === null) {
+      <p class="none" role="alert">Design system unavailable. Using built-in v1.4 styles.</p>
+    }
+  </header>
+
+  <section class="hero flush" region="catalog" [storeRemote]="hero()" [store]="store" [ui]="kit('catalog')"></section>
+  <div class="body">
+    <main class="main">
+      <section #products id="products" region="catalog" [storeRemote]="catalog()" [store]="store" [ui]="kit('catalog')"></section>
+      <section class="recs" region="product" [storeRemote]="recommendations()" [store]="store" [ui]="kit('product')"></section>
+    </main>
+    <aside class="rail">
+      <section id="cart" class="panel" region="checkout" [storeRemote]="checkout()" [store]="store" [ui]="kit('checkout')"></section>
+      <section id="account" class="panel" region="account" [storeRemote]="account()" [store]="store" [ui]="kit('account')"></section>
+    </aside>
+  </div>
+  <section id="campaign" class="campaign" region="catalog" [storeRemote]="campaign()" [store]="store" [ui]="kit('catalog')"></section>
+
+  <footer class="remote flush" data-region="host">
+    <span class="tag">host · {{ options.bundler }} · ds&#64;{{ kit().version === 'v1' ? '1.4' : '2.0' }}</span>
+    <div class="cols">
+      <div>
+        <a class="logo" href="#top"><span><img [src]="logo" alt="" /></span>Zephyr Store</a>
+        <p>NEVER LOCALHOST · Drop 04</p>
+      </div>
+      <div>
+        <h3>Shop</h3>
+        @for (category of ['Apparel', 'Desk Hardware', 'Accessories']; track category) {
+          <a href="#products" (click)="store.category.set(category)">{{ category }}</a>
+        }
+      </div>
+      <div>
+        <h3>Collection</h3>
+        <a href="#campaign">Lookbook</a>
+        <a href="#cart">Your cart</a>
+        <a href="#account">Account</a>
+      </div>
+      <div>
+        <h3>Federation</h3>
+        <a href="#top" (click)="store.compose()">Boundary inspector</a>
+        <a href="#account">Release channels</a>
+        <a [href]="options.source">View source</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog #settings aria-labelledby="config-title">
+    <div class="row">
+      <h2 id="config-title">Federation config</h2>
+      <button class="close" aria-label="Close" (click)="settings.close()">×</button>
+    </div>
+    <p>Angular + {{ options.bundler }} · Active entries</p>
+    <pre>{{ config() }}</pre>
+    <p>Split uses v1.4 for Production and v2.0 for Canary and Preview. Manage these demo channels under Account.</p>
+  </dialog>
+  <dialog #productDialog aria-labelledby="detail-title" (close)="store.selected.set(null)">
+    <div class="row">
+      <h2 id="detail-title">{{ store.selected()?.name }}</h2>
+      <button class="close" aria-label="Close" (click)="productDialog.close()">×</button>
+    </div>
+    @if (store.selected()) {
+      <section region="product" [storeRemote]="detail()" [store]="store" [ui]="kit('product')"></section>
+    }
+  </dialog>
+</div>

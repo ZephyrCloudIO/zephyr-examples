@@ -51,3 +51,19 @@ test('toolbar renders the demo cart, channels and disabled controls during SSR',
   assert.match(html, /Boundary Inspector on/);
   assert.match(html, /Inspect Config/);
 });
+
+test('the shell renders the default collection and leaves release controls to SSR', () => {
+  const html = renderToStaticMarkup(createElement(views.Storefront, {
+    products, campaign, logo: '/logo.svg', source: '/example', bundler: 'Rspack',
+    views, providers: {}, inspector: null,
+  }));
+  assert.match(html, /Edge Hoodie/);
+  assert.match(html, /href="\/example"/);
+  assert.doesNotMatch(html, /href="#release"/);
+  const hero = renderToStaticMarkup(createElement(views.Hero, {
+    product: products[0], ui: views.emerald, compose() {},
+    shopLink: createElement('a', { href: '/products' }, 'Shop'),
+  }));
+  assert.match(hero, /href="\/products"/);
+  assert.doesNotMatch(hero, /href="#products"/);
+});

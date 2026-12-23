@@ -39,3 +39,16 @@ Angular hosts can import `StoreToolbar` from `zephyr-examples-storefront/angular
 Pass the host's `Store` and logo URL to `<store-toolbar>`. Handle its `search` and `config` events.
 
 The controls change the local preview. The host loads the remotes and selects the design system.
+
+## Shared hosts in 0.3.0
+
+React hosts pass lazy views and design providers to `Storefront` from `zephyr-examples-storefront/react`.
+The host owns the federation imports. Use `ProjectInspector` for project links and build commands.
+Import `renderRemote` from `zephyr-examples-storefront/react/standalone` only in browser entry points that use React DOM 19.
+The Aurora provider imports `zephyr-examples-storefront/aurora.css`.
+
+Angular hosts provide `STOREFRONT` with their `StoreOptions` and render `<store-front />`.
+The host supplies the remote loaders, app prefix, source URL, logo and bundler name.
+
+For browser tests, import the shopping checks from `zephyr-examples-storefront/testing`.
+Pass the page and expect function from the project's Playwright test runner.

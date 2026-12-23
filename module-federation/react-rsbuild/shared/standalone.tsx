@@ -10,11 +10,4 @@ export function render(content: ReactNode) {
   createRoot(document.getElementById('root')!).render(<StrictMode>{content}</StrictMode>);
 }
 
-export function renderRemote(title: string, content: ReactNode) {
-  render(
-    <main className="standalone remote" data-ds="v1">
-      <h1>{title}</h1>
-      {content}
-    </main>
-  );
-}
+export { renderRemote } from 'zephyr-examples-storefront/react/standalone';

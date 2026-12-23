@@ -13,7 +13,12 @@ export type CatalogProps = {
   category: string;
   setCategory: (category: string) => void;
 };
-export type HeroProps = { product: Product; compose: () => void; ui: Kit };
+export type HeroProps = {
+  shopLink?: import('react').ReactNode;
+  product: Product;
+  compose: () => void;
+  ui: Kit;
+};
 export type CampaignProps = { group: Photo; portrait: Photo };
 export type DetailProps = {
   product: Product;

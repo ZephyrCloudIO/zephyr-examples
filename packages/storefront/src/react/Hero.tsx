@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { HeroProps } from './contracts.js';
 
-export default function Hero({ product, compose, ui }: HeroProps) {
+export default function Hero({ product, compose, ui, shopLink }: HeroProps) {
   const [view, setView] = useState(0);
   const shot = product.looks[view];
   return (
@@ -23,9 +23,11 @@ export default function Hero({ product, compose, ui }: HeroProps) {
         </div>
         <p>{product.description}</p>
         <div className="acts">
-          <a className="btn main" href="#products">
-            Shop the Drop
-          </a>
+          {shopLink ?? (
+            <a className="btn main" href="#products">
+              Shop the Drop
+            </a>
+          )}
           <ui.Button onClick={compose}>See How Remotes Compose</ui.Button>
         </div>
       </div>

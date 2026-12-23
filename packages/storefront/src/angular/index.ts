@@ -10,3 +10,5 @@ export * from './Recommendations.js';
 export * from './Checkout.js';
 export * from './Account.js';
 export * from './StoreToolbar.js';
+export * from './options.js';
+export * from './Storefront.js';

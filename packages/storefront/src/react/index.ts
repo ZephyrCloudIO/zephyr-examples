@@ -10,3 +10,7 @@ export { default as Account } from './Account.js';
 export * from './hooks.js';
 export * from './StoreToolbar.js';
 export type { DesignMode } from '../state.js';
+export * from './themes.js';
+export * from './Storefront.js';
+export * from './StoreFooter.js';
+export * from './ProjectInspector.js';
