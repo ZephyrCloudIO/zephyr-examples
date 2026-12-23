@@ -3,6 +3,7 @@ import linker from '@angular/compiler-cli/linker/babel';
 import { transformAsync } from '@babel/core';
 import { defineConfig } from 'vite';
 import { withZephyr, type ModuleFederationOptions } from 'vite-plugin-zephyr';
+import pkg from './package.json';
 
 export function storefront(port: number, app: ModuleFederationOptions) {
   const mfConfig: ModuleFederationOptions = {
@@ -14,7 +15,10 @@ export function storefront(port: number, app: ModuleFederationOptions) {
       '@angular/core': { singleton: true, strictVersion: true },
       '@angular/common': { singleton: true, strictVersion: true },
       '@angular/platform-browser': { singleton: true, strictVersion: true },
-      'zephyr-examples-storefront/angular': { singleton: true, requiredVersion: '0.2.0' },
+      'zephyr-examples-storefront/angular': {
+        singleton: true,
+        requiredVersion: pkg.dependencies['zephyr-examples-storefront'],
+      },
       rxjs: { singleton: true },
     },
   };

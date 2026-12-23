@@ -1,6 +1,7 @@
 import { pluginModuleFederation, type ModuleFederationOptions } from '@module-federation/rsbuild-plugin';
 import { createConfig } from '@nx/angular-rsbuild';
 import { withZephyr } from 'zephyr-rsbuild-plugin';
+import pkg from './package.json';
 
 export function storefront(port: number, app: ModuleFederationOptions) {
   return createConfig({
@@ -23,7 +24,10 @@ export function storefront(port: number, app: ModuleFederationOptions) {
             '@angular/common': { singleton: true, strictVersion: true },
             '@angular/core': { singleton: true, strictVersion: true },
             '@angular/platform-browser': { singleton: true, strictVersion: true },
-            'zephyr-examples-storefront/angular': { singleton: true, requiredVersion: '0.2.0' },
+            'zephyr-examples-storefront/angular': {
+              singleton: true,
+              requiredVersion: pkg.dependencies['zephyr-examples-storefront'],
+            },
             rxjs: { singleton: true },
           },
         }, { environment: 'browser' }),
