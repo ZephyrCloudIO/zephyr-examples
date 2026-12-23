@@ -240,9 +240,6 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
     uniqueText: ["Checkout · Turborepo", "Your Cart", "ZEPHYR20"],
     required: true,
   },
-  "-mf-nx-rspack-host": {
-    uniqueText: ["Welcome host", "Remote1", "Remote2"],
-  },
   astro: {
     uniqueText: ["Astro", "Starter", "Zephyr Cloud"],
   },
@@ -304,15 +301,6 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
   },
   "vite-solid": {
     uniqueText: ["Solid", "Starter", "Zephyr Cloud"],
-  },
-  "turbo-host": {
-    uniqueText: ["Zephyr Cloud Starter", "Footer", "Documentation"],
-  },
-  "turbo-home": {
-    uniqueText: ["Zephyr Cloud Starter", "Footer", "Documentation"],
-  },
-  "turbo-settings": {
-    uniqueText: ["Zephyr Cloud Starter", "Footer", "Documentation"],
   },
   "tsdown-react-components": {
     uniqueText: ["tsdown", "Starter", "Zephyr Cloud"],

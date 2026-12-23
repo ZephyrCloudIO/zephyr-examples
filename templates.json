@@ -376,32 +376,6 @@
     "path": "build-systems/nx-rspack-mf"
   },
   {
-    "name": "Nx + Rspack Module Federation Storefront",
-    "slug": "build-systems/storefront-nx-rspack-mf",
-    "description": "NEVER LOCALHOST storefront with independent product, catalog, checkout, account and design system remotes",
-    "framework": "react",
-    "bundler": "rspack",
-    "features": [
-      "module-federation",
-      "monorepo"
-    ],
-    "complexity": "advanced",
-    "path": "build-systems/storefront-nx-rspack-mf"
-  },
-  {
-    "name": "Turborepo + Rspack Module Federation Storefront",
-    "slug": "build-systems/storefront-turborepo-rspack-mf",
-    "description": "NEVER LOCALHOST storefront with independent product, catalog, checkout, account and design system remotes",
-    "framework": "react",
-    "bundler": "rspack",
-    "features": [
-      "module-federation",
-      "monorepo"
-    ],
-    "complexity": "advanced",
-    "path": "build-systems/storefront-turborepo-rspack-mf"
-  },
-  {
     "name": "Turborepo + Rspack Module Federation",
     "slug": "build-systems/turborepo-rspack-mf",
     "description": "Turborepo monorepo with Rspack and Module Federation, deployed with Zephyr Cloud",

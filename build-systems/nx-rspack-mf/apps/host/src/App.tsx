@@ -1,11 +1,10 @@
-import { useCart } from '@repo/ui/cart';
-import { useChannels } from '@repo/ui/channels';
-import { Dialog, v1 as fallback, SearchIcon } from '@repo/ui/components';
-import type { Kit, Product, Region, Version } from '@repo/ui/contracts';
 import { lazy, useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router';
+import { Dialog, SearchIcon, v1 as fallback } from '@store/ui/components';
+import { useCart } from '@store/ui/cart';
+import { useChannels } from '@store/ui/channels';
+import type { Kit, Product, Region, Version } from '@store/ui/contracts';
+import { products, campaign } from 'zephyr-examples-storefront/catalog';
 import logo from 'zephyr-examples-storefront/assets/zephyr.svg';
-import { campaign, products } from 'zephyr-examples-storefront/catalog';
 import { Config } from './Config';
 import { InspectProject, Remote, Tag } from './Remote';
 
@@ -35,14 +34,7 @@ export default function App() {
   const [inspect, setInspect] = useState(false);
   const [config, setConfig] = useState<Region | 'host'>();
   const [mode, setMode] = useState<keyof typeof modes>('v1');
-  const [params, setParams] = useSearchParams();
-  const selected = products.find((item) => item.sku === params.get('product'));
-  function setSelected(item?: Product) {
-    const next = new URLSearchParams(params);
-    if (item) next.set('product', item.sku);
-    else next.delete('product');
-    setParams(next, { replace: !item });
-  }
+  const [selected, setSelected] = useState<Product>();
   const [category, setCategory] = useState('');
   const [kits, setKits] = useState<Record<Version, Kit> | null>();
   const cart = useCart();
@@ -212,7 +204,7 @@ export default function App() {
                 Boundary inspector
               </button>
               <a href="#account">Release channels</a>
-              <a href="https://github.com/ZephyrCloudIO/zephyr-examples/tree/main/build-systems/storefront-turborepo-rspack-mf">
+              <a href="https://github.com/ZephyrCloudIO/zephyr-examples/tree/main/build-systems/nx-rspack-mf">
                 View source
               </a>
             </div>

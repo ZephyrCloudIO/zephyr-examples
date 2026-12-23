@@ -1,78 +1,12 @@
-import { rspack } from "@rspack/core";
-import { ReactRefreshRspackPlugin } from "@rspack/plugin-react-refresh";
-import { withZephyr } from "zephyr-rspack-plugin";
-import { mfConfig } from "./module-federation.config";
+import { configure } from '@repo/rspack';
 
-const isDev = process.env.NODE_ENV === "development";
-
-// Target browsers, see: https://github.com/browserslist/browserslist
-const targets = ["chrome >= 87", "edge >= 88", "firefox >= 78", "safari >= 14"];
-
-export default withZephyr()({
-  context: __dirname,
-  devServer: {
-    port: 3000,
-    historyApiFallback: true,
+export default configure(7420, {
+  name: 'turbo_store_host',
+  remotes: {
+    remote_catalog: 'turbo_catalog@http://localhost:7421/remoteEntry.js',
+    remote_product: 'turbo_product@http://localhost:7422/remoteEntry.js',
+    remote_checkout: 'turbo_checkout@http://localhost:7423/remoteEntry.js',
+    remote_account: 'turbo_account@http://localhost:7424/remoteEntry.js',
+    remote_design: 'turbo_design@http://localhost:7425/remoteEntry.js',
   },
-  entry: {
-    main: "./src/main.tsx"
-  },
-  resolve: {
-    extensions: ["...", ".ts", ".tsx", ".jsx"]
-  },
-  module: {
-    rules: [
-      {
-        test: /\.css$/,
-        use: ["postcss-loader"],
-        type: "css"
-      },
-      {
-        test: /\.svg$/,
-        type: "asset"
-      },
-      {
-        test: /\.(jsx?|tsx?)$/,
-        use: [
-          {
-            loader: "builtin:swc-loader",
-            options: {
-              jsc: {
-                parser: {
-                  syntax: "typescript",
-                  tsx: true
-                },
-                transform: {
-                  react: {
-                    runtime: "automatic",
-                    development: isDev,
-                    refresh: isDev
-                  }
-                }
-              },
-              env: { targets }
-            }
-          }
-        ]
-      }
-    ]
-  },
-  plugins: [
-    new rspack.HtmlRspackPlugin({
-      template: "./index.html"
-    }),
-    isDev ? new ReactRefreshRspackPlugin() : null,
-    new rspack.container.ModuleFederationPlugin(mfConfig)
-  ].filter(Boolean),
-  optimization: {
-    minimizer: [
-      new rspack.SwcJsMinimizerRspackPlugin(),
-      new rspack.LightningCssMinimizerRspackPlugin({
-        minimizerOptions: { targets }
-      })
-    ]
-  },
-  experiments: {
-    css: true
-  }
 });

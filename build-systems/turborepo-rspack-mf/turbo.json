@@ -1,51 +1,46 @@
 {
   "$schema": "https://turbo.build/schema.json",
-  "ui": "tui",
+  "boundaries": {
+    "tags": {
+      "host": {
+        "dependencies": {
+          "allow": ["shared"]
+        }
+      },
+      "remote": {
+        "dependencies": {
+          "allow": ["shared"]
+        }
+      },
+      "shared": {
+        "dependencies": {
+          "deny": ["host", "remote"]
+        }
+      }
+    }
+  },
+  "ui": "stream",
   "tasks": {
     "build": {
-      "dependsOn": [],
-      "inputs": [
-        "$TURBO_DEFAULT$",
-        ".env*"
-      ],
-      "outputs": [
-        "dist/**"
-      ],
-      "env": [
-        "ZE_API",
-        "ZE_API_GATE",
-        "DEBUG",
-        "ZE_CI_TOKEN"
-      ]
+      "cache": false,
+      "passThroughEnv": ["ZE_*", "GITHUB_*", "CI"]
     },
-    "deploy": {
+    "turbo_store_host#build": {
       "dependsOn": [
-        "build"
+        "turbo_catalog#build",
+        "turbo_product#build",
+        "turbo_checkout#build",
+        "turbo_account#build",
+        "turbo_design#build"
       ],
-      "inputs": [
-        "$TURBO_DEFAULT$",
-        ".env*"
-      ],
-      "env": [
-        "ZE_API",
-        "ZE_API_GATE",
-        "DEBUG",
-        "ZE_CI_TOKEN"
-      ]
-    },
-    "lint": {
-      "dependsOn": [
-        "^lint"
-      ]
-    },
-    "check-types": {
-      "dependsOn": [
-        "^check-types"
-      ]
+      "cache": false,
+      "passThroughEnv": ["ZE_*", "GITHUB_*", "CI"]
     },
     "dev": {
       "cache": false,
-      "persistent": true
+      "persistent": true,
+      "passThroughEnv": ["ZE_*"]
     }
-  }
+  },
+  "globalPassThroughEnv": ["STORE_URL"]
 }
