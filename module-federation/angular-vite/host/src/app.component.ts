@@ -1,5 +1,5 @@
 import { Component, computed, effect, ElementRef, signal, viewChild, type Type } from '@angular/core';
-import { fallback, regions, type Kit, type Region, type Version, Store } from 'zephyr-examples-storefront/angular';
+import { fallback, StoreToolbar, type Kit, type Region, type Version, Store } from 'zephyr-examples-storefront/angular';
 import logo from 'zephyr-examples-storefront/assets/zephyr.svg';
 import { RemoteComponent } from './remote.component';
 
@@ -13,15 +13,12 @@ const exposes = {
 
 @Component({
   selector: 'app-root',
-  imports: [RemoteComponent],
+  imports: [RemoteComponent, StoreToolbar],
   templateUrl: './app.component.html',
 })
 export class AppComponent {
   readonly logo = logo;
   readonly store = new Store();
-  readonly regions = regions;
-  readonly modes = ['v1', 'split', 'v2'] as const;
-  readonly labels = { v1: 'v1.4', split: 'Split', v2: 'v2.0' };
   readonly kits = signal<Record<Version, Kit> | null | undefined>(undefined);
   readonly entries = signal<Record<string, string>>({});
   readonly config = computed(() => JSON.stringify({

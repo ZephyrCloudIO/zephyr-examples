@@ -16,6 +16,6 @@
   },
   "dependencies": {
     "@module-federation/runtime": "2.9.7",
-    "zephyr-examples-storefront": "0.1.0"
+    "zephyr-examples-storefront": "0.2.0"
   }
 }

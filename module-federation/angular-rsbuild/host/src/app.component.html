@@ -1,44 +1,8 @@
 <div class="page" id="top" [attr.data-ds]="kit().version" [style]="kit().tokens" [attr.data-inspect]="store.inspect() ? '' : null">
   <header class="remote flush" data-region="host">
     <span class="tag">host · Rsbuild · ds&#64;{{ kit().version === 'v1' ? '1.4' : '2.0' }}</span>
-    <div class="top">
-      <a class="logo" href="#top"><span><img [src]="logo" alt="" /></span>Zephyr Store</a>
-      <nav aria-label="Main">
-        <a href="#products">Shop</a>
-        <a href="#campaign">Lookbook</a>
-        <a href="#account">Account</a>
-      </nav>
-      <button class="pill find" [disabled]="!catalog()" (click)="search()">
-        <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" />
-        </svg>
-        Search gear
-      </button>
-      <a class="pill" href="#cart">
-        <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0" />
-        </svg>
-        Cart <span class="count">{{ store.count() }}</span>
-      </a>
-      <button class="pill switch" [attr.aria-pressed]="store.inspect()" (click)="store.inspect.set(!store.inspect())">
-        Boundaries <i></i>
-      </button>
-      <div class="pill ds" role="group" aria-label="Design system version">
-        DS
-        @for (mode of modes; track mode) {
-          <button [disabled]="!kits()" [attr.data-set]="mode" [attr.aria-pressed]="store.mode() === mode"
-            (click)="store.mode.set(mode)">{{ labels[mode] }}</button>
-        }
-      </div>
-      <button class="pill" (click)="settings.showModal()">Inspect Config</button>
-    </div>
-    <div class="inspectbar">
-      <b>Boundary Inspector on</b>
-      <span data-region="host">host</span>
-      @for (region of regions; track region) {
-        <span [attr.data-region]="region">{{ region }}</span>
-      }
-    </div>
+    <store-toolbar [store]="store" [logo]="logo" [searchEnabled]="!!catalog()" [disabled]="!kits()"
+      (search)="search()" (config)="settings.showModal()" />
     @if (kits() === null) {
       <p class="none" role="alert">Design system unavailable. Using built-in v1.4 styles.</p>
     }
