@@ -1,0 +1,56 @@
+<div class="head">
+  <h2>Your Cart</h2>
+  <span aria-live="polite">{{ store().count() }} {{ store().count() === 1 ? 'item' : 'items' }}</span>
+</div>
+@for (line of store().lines(); track line.product.sku + line.option) {
+  <div class="line">
+    <img [src]="line.product.image.src" alt="" />
+    <div>
+      <b>{{ line.product.name }}</b>
+      <small>{{ line.option.length <= 3 ? 'Size ' : '' }}{{ line.option }}</small>
+      <div class="step">
+        <button [attr.aria-label]="'Remove one ' + line.product.name + ' ' + line.option"
+          (click)="store().change(line, -1)">−</button>
+        <output>{{ line.quantity }}</output>
+        <button [attr.aria-label]="'Add one ' + line.product.name + ' ' + line.option"
+          (click)="store().change(line, 1)">+</button>
+      </div>
+    </div>
+    <b>{{ money(line.product.price * line.quantity) }}</b>
+  </div>
+} @empty {
+  <p>Your cart is empty.</p>
+}
+@if (store().count()) {
+  <div class="row promo"><code>ZEPHYR20</code><span class="good">20% off applied</span></div>
+  <div class="sum">
+    <div class="row"><span>Subtotal</span><span>{{ money(subtotal()) }}</span></div>
+    <div class="row"><span>Promo ZEPHYR20</span><span class="good">−{{ money(discount()) }}</span></div>
+    <div class="row"><span>Shipping</span><span>Free</span></div>
+    <div class="row total"><b>Total</b><b>{{ total() }}</b></div>
+  </div>
+  <ng-container *ngComponentOutlet="ui().Button; inputs: {
+    primary: true, label: 'Proceed to Checkout', action: review
+  }" />
+  <div class="sync">Cart state syncs across remotes</div>
+}
+<dialog #checkout aria-labelledby="order-title">
+  <div class="row">
+    <h2 id="order-title">{{ store().count() ? 'Review your order' : 'Demo order confirmed' }}</h2>
+    <button class="close" aria-label="Close" (click)="checkout.close()">×</button>
+  </div>
+  @if (store().count()) {
+    @for (line of store().lines(); track line.product.sku + line.option) {
+      <div class="row">
+        <span>{{ line.quantity }} × {{ line.product.name }} · {{ line.option }}</span>
+        <b>{{ money(line.quantity * line.product.price) }}</b>
+      </div>
+    }
+    <p>Demo checkout includes free shipping and 20% off. No payment is required.</p>
+    <ng-container *ngComponentOutlet="ui().Button; inputs: {
+      primary: true, label: 'Place demo order · ' + total(), action: complete
+    }" />
+  } @else {
+    <p>No payment was taken. Your demo cart is empty.</p>
+  }
+</dialog>

@@ -110,6 +110,18 @@
     "path": "module-federation/react-rsbuild"
   },
   {
+    "name": "React + Rsbuild Module Federation Storefront",
+    "slug": "module-federation/react-rsbuild-storefront",
+    "description": "NEVER LOCALHOST storefront with independent product, catalog, checkout, account and design system remotes",
+    "framework": "react",
+    "bundler": "rsbuild",
+    "features": [
+      "module-federation"
+    ],
+    "complexity": "intermediate",
+    "path": "module-federation/react-rsbuild-storefront"
+  },
+  {
     "name": "React Multi-Bundler Module Federation",
     "slug": "module-federation/react-vite-rspack-webpack",
     "description": "Module Federation across Vite, Rspack, and Webpack bundlers, deployed with Zephyr Cloud",

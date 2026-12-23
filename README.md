@@ -27,6 +27,7 @@ Micro-frontend architecture with Module Federation, Zephyr's core value proposit
 | [Angular + Rsbuild Module Federation](module-federation/angular-rsbuild) | angular | rsbuild | intermediate |
 | [Angular + Vite Module Federation](module-federation/angular-vite) | angular | vite | intermediate |
 | [React + Rsbuild Module Federation](module-federation/react-rsbuild) | react | rsbuild | intermediate |
+| [React + Rsbuild Module Federation Storefront](module-federation/react-rsbuild-storefront) | react | rsbuild | intermediate |
 | [React Multi-Bundler Module Federation](module-federation/react-vite-rspack-webpack) | react | webpack | advanced |
 | [React + Webpack Module Federation](module-federation/react-webpack) | react | webpack | intermediate |
 | [Server-Rendered Federated Remotes with Canary Releases](module-federation/ssr-runtime-remotes) | react | rsbuild | advanced |

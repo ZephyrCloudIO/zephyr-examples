@@ -1,11 +1,6 @@
 packages:
   - consumer
   - provider
-  - provider-v2
-  - catalog
-  - product
-  - checkout
-  - account
 
 # Fails if trusted package stops being trusted
 trustPolicy: no-downgrade

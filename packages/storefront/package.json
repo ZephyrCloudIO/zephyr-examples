@@ -1,0 +1,76 @@
+{
+  "name": "zephyr-examples-storefront",
+  "version": "0.1.0",
+  "description": "Shared storefront UI and catalog for Zephyr Module Federation examples",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ZephyrCloudIO/zephyr-examples.git",
+    "directory": "packages/storefront"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    "./catalog": {
+      "types": "./dist/catalog.d.ts",
+      "default": "./dist/catalog.js"
+    },
+    "./server-catalog": {
+      "types": "./dist/server-catalog.d.ts",
+      "default": "./dist/server-catalog.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "default": "./dist/react/index.js"
+    },
+    "./angular": {
+      "types": "./dist/angular/index.d.ts",
+      "default": "./dist/angular/index.js"
+    },
+    "./types": {
+      "types": "./dist/types.d.ts",
+      "default": "./dist/types.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./assets/*": "./dist/public/*",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "ngc -p tsconfig.json && node assets.mjs",
+    "prepack": "pnpm build",
+    "test": "node --test test.mjs"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "@angular/common": ">=20 <23",
+    "@angular/core": ">=20 <23"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "@angular/common": {
+      "optional": true
+    },
+    "@angular/core": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@angular/common": "20.3.36",
+    "@angular/compiler": "20.3.36",
+    "@angular/compiler-cli": "20.3.36",
+    "@angular/core": "20.3.36",
+    "@types/react": "19.2.14",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "rxjs": "7.8.2",
+    "typescript": "5.8.3"
+  },
+  "packageManager": "pnpm@10.33.0"
+}

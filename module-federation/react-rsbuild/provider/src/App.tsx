@@ -1,5 +1,11 @@
-import Preview from '../../shared/Preview';
-import { render } from '../../shared/standalone';
-import ui from './design';
+import LocalButton from './Button';
 
-render(<Preview ui={ui} />);
+const App = () => (
+  <div>
+    <h1>Basic Host-Remote</h1>
+    <h2>Remote</h2>
+    <LocalButton />
+  </div>
+);
+
+export default App;

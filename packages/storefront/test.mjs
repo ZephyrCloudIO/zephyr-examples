@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import * as views from 'zephyr-examples-storefront/react';
+import { products, campaign, gallery } from 'zephyr-examples-storefront/server-catalog';
+
+test('every catalog image resolves to the same file for the browser and server', () => {
+  const browser = readFileSync(new URL(import.meta.resolve('zephyr-examples-storefront/catalog')), 'utf8');
+  assert.equal(new Set(products.map(p => p.id)).size, 6);
+  assert.equal(new Set(gallery.map(p => p.src)).size, 12);
+  for (const photo of gallery) {
+    assert.ok(browser.includes('./public' + photo.src));
+    assert.ok(existsSync(new URL(import.meta.resolve('zephyr-examples-storefront/assets' + photo.src))));
+    assert.ok(photo.alt);
+  }
+  for (const product of products) {
+    assert.ok(product.image && product.options.length);
+  }
+});
+
+test('React remotes can render with no browser or Angular runtime', () => {
+  const product = products[0];
+  const ui = { version: 'v1', Button: views.Button, Card: views.Card };
+  const props = {
+    product, products, ui, category: '', group: campaign, portrait: product.looks[0],
+    channels: { catalog: 'Production' }, lines: [{ product, quantity: 1, option: product.options[0] }],
+  };
+  for (const name of ['Account', 'Campaign', 'Catalog', 'Checkout', 'Hero', 'ProductDetail', 'Recommendations']) {
+    assert.ok(renderToStaticMarkup(createElement(views[name], props)).length > 0, name);
+  }
+});
