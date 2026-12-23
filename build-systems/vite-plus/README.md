@@ -21,6 +21,7 @@ The Vite alias matches the exact `dependencies.vite` value in the installed `vit
 
 Use Node.js 24 and pnpm 10. Sign in to Zephyr when prompted.
 The [storefront package](https://www.npmjs.com/package/zephyr-examples-storefront) supplies the views, catalog, styles and photos.
+[The host](apps/host/src/App.tsx) uses `loadRemote` for the views and design providers it passes to `Storefront`.
 
 ```sh
 pnpm install --frozen-lockfile
