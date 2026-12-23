@@ -13,7 +13,7 @@ complexity: intermediate
 Each app declares its port and federation settings in `rsbuild.config.ts`.
 [The shared configuration](storefront.config.ts) applies `withZephyr()` and compiles entry points before the first visit.
 The Angular 20 adapter requires Rsbuild 1 and Angular SSR even for this browser build.
-Allow the Nx compiler postinstall script to patch Angular Build.
+Allow the Nx compiler postinstall script to patch Angular Build. An install with `--ignore-scripts` skips this required step.
 
 The host passes its store and design components to each remote.
 The apps share Angular and the storefront library as singletons to prevent duplicate component IDs.
@@ -29,6 +29,7 @@ pnpm dev
 ```
 
 Open [the host](http://localhost:7360) after all apps start.
+Zephyr stays active in development. A development build can replace the deployment at your branch URL.
 
 | Development app | Responsibilities or exposed modules |
 | --- | --- |
@@ -40,12 +41,13 @@ Open [the host](http://localhost:7360) after all apps start.
 | [`angular_rsbuild_design`](http://localhost:7365) | `v1` and `v2` with buttons, product cards and CSS tokens |
 
 Select **Boundaries** to see which app owns each region. **Inspect Config** shows the remote entries.
+The design remote exposes two themes in one deployment. The host includes the v1.4 fallback.
 Use **DS** to compare v1.4 and v2.0. In **Split**, change a region under **Account → Manage channels**.
 These settings affect only the current tab. They do not change Zephyr tags or deployments.
 
 ## Test and deploy
 
-Keep the development servers running and run the tests from a second terminal.
+Playwright starts the development servers when needed.
 
 ```sh
 pnpm exec playwright install chromium

@@ -7,13 +7,6 @@
     "dev": "vite",
     "build": "vite build"
   },
-  "zephyr:dependencies": {
-    "angular_vite_catalog": "workspace:*",
-    "angular_vite_product": "workspace:*",
-    "angular_vite_checkout": "workspace:*",
-    "angular_vite_account": "workspace:*",
-    "angular_vite_design": "workspace:*"
-  },
   "dependencies": {
     "@module-federation/runtime": "2.9.7",
     "zephyr-examples-storefront": "0.2.0"

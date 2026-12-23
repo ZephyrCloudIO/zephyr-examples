@@ -11,7 +11,7 @@
   <section class="hero flush" region="catalog" [storeRemote]="hero()" [store]="store" [ui]="kit('catalog')"></section>
   <div class="body">
     <main class="main">
-      <section id="products" region="catalog" [storeRemote]="catalog()" [store]="store" [ui]="kit('catalog')"></section>
+      <section #products id="products" region="catalog" [storeRemote]="catalog()" [store]="store" [ui]="kit('catalog')"></section>
       <section class="recs" region="product" [storeRemote]="recommendations()" [store]="store" [ui]="kit('product')"></section>
     </main>
     <aside class="rail">

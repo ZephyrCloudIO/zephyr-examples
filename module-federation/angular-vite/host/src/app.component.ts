@@ -1,7 +1,14 @@
+import { loadRemote } from '@module-federation/runtime';
 import { Component, computed, effect, ElementRef, signal, viewChild, type Type } from '@angular/core';
 import { fallback, StoreToolbar, type Kit, type Region, type Version, Store } from 'zephyr-examples-storefront/angular';
 import logo from 'zephyr-examples-storefront/assets/zephyr.svg';
 import { RemoteComponent } from './remote.component';
+
+async function load<T>(id: string) {
+  const remote = await loadRemote<T>(id);
+  if (!remote) throw new Error(`Cannot load ${id}`);
+  return remote;
+}
 
 const exposes = {
   catalog: ['Hero', 'Catalog', 'Campaign'],
@@ -31,17 +38,20 @@ export class AppComponent {
     })),
   }, null, 2));
 
-  readonly hero = this.view('catalog', import('angular_vite_catalog/Hero'), 'Hero');
-  readonly catalog = this.view('catalog', import('angular_vite_catalog/Catalog'), 'Catalog');
-  readonly campaign = this.view('catalog', import('angular_vite_catalog/Campaign'), 'Campaign');
-  readonly recommendations = this.view('product', import('angular_vite_product/Recommendations'), 'Recommendations');
-  readonly detail = this.view('product', import('angular_vite_product/ProductDetail'), 'ProductDetail');
-  readonly checkout = this.view('checkout', import('angular_vite_checkout/Checkout'), 'Checkout');
-  readonly account = this.view('account', import('angular_vite_account/Account'), 'Account');
+  readonly hero = this.view('catalog', 'Hero');
+  readonly catalog = this.view('catalog', 'Catalog');
+  readonly campaign = this.view('catalog', 'Campaign');
+  readonly recommendations = this.view('product', 'Recommendations');
+  readonly detail = this.view('product', 'ProductDetail');
+  readonly checkout = this.view('checkout', 'Checkout');
+  readonly account = this.view('account', 'Account');
   readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('productDialog');
 
   constructor() {
-    Promise.all([import('angular_vite_design/v1'), import('angular_vite_design/v2')])
+    Promise.all([
+      load<{ kit: Kit; entry: string }>('angular_vite_design/v1'),
+      load<{ kit: Kit; entry: string }>('angular_vite_design/v2'),
+    ])
       .then(([v1, v2]) => {
         this.record('design', v1.entry);
         this.kits.set({ v1: v1.kit, v2: v2.kit });
@@ -69,8 +79,11 @@ export class AppComponent {
     return this.kits()?.[version] ?? fallback;
   }
 
-  search() {
-    document.querySelector<HTMLInputElement>('#products input')?.focus();
+  private readonly products = viewChild.required('products', { read: ElementRef<HTMLElement> });
+
+  async search() {
+    const catalog = await load<{ focusSearch(region: HTMLElement): void }>('angular_vite_catalog/Catalog');
+    catalog.focusSearch(this.products().nativeElement);
   }
 
   private record(role: string, entry: string) {
@@ -79,11 +92,10 @@ export class AppComponent {
 
   private view<N extends string>(
     region: Region,
-    module: Promise<{ entry: string } & Record<N, Type<unknown>>>,
     name: N,
   ) {
     const view = signal<Type<unknown> | null | undefined>(undefined);
-    module.then(remote => {
+    load<{ entry: string } & Record<N, Type<unknown>>>(`angular_vite_${region}/${name}`).then(remote => {
       this.record(region, remote.entry);
       view.set(remote[name]);
     }).catch(() => {

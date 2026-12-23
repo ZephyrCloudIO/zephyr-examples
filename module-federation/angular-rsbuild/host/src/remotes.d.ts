@@ -4,6 +4,7 @@ declare module 'angular_rsbuild_catalog/Hero' {
 }
 
 declare module 'angular_rsbuild_catalog/Catalog' {
+  export function focusSearch(region: HTMLElement): void;
   export { Catalog } from 'zephyr-examples-storefront/angular';
   export const entry: string;
 }

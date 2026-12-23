@@ -69,8 +69,11 @@ export class AppComponent {
     return this.kits()?.[version] ?? fallback;
   }
 
-  search() {
-    document.querySelector<HTMLInputElement>('#products input')?.focus();
+  private readonly products = viewChild.required('products', { read: ElementRef<HTMLElement> });
+
+  async search() {
+    const catalog = await import('angular_rsbuild_catalog/Catalog');
+    catalog.focusSearch(this.products().nativeElement);
   }
 
   private record(role: string, entry: string) {

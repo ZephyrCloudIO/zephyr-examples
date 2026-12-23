@@ -14,7 +14,8 @@ Each app declares its port and federation settings in `vite.config.ts`.
 [The shared configuration](storefront.config.ts) uses Analog to compile Angular 22 and registers federation with `withZephyr({ mfConfig })`.
 The apps share Angular and the storefront library as singletons to prevent duplicate component IDs.
 
-The host registers remotes on demand. It uses [local entries](host/src/remotes.ts) during development and reads deployed URLs from `zephyr-manifest.json`.
+[The host](host/src/main.ts) registers all five [entries](host/src/entries.ts) before it loads the first view.
+The Zephyr runtime resolves deployed URLs. Development uses the local servers.
 
 ## Run the store
 
@@ -27,6 +28,7 @@ pnpm dev
 ```
 
 Open [the host](http://localhost:7370) after all apps start.
+Zephyr stays active in development. A development build can replace the deployment at your branch URL.
 
 | Development app | Responsibilities or exposed modules |
 | --- | --- |
@@ -38,12 +40,13 @@ Open [the host](http://localhost:7370) after all apps start.
 | [`angular_vite_design`](http://localhost:7375) | `v1` and `v2` with buttons, product cards and CSS tokens |
 
 Select **Boundaries** to see which app owns each region. **Inspect Config** shows the remote entries.
+The design remote exposes two themes in one deployment. The host includes the v1.4 fallback.
 Use **DS** to compare v1.4 and v2.0. In **Split**, change a region under **Account → Manage channels**.
 These settings affect only the current tab. They do not change Zephyr tags or deployments.
 
 ## Test and deploy
 
-Keep the development servers running and run the tests from a second terminal.
+Playwright starts the development servers when needed.
 
 ```sh
 pnpm exec playwright install chromium
