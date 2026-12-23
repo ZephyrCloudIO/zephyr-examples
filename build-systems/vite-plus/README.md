@@ -10,12 +10,12 @@ complexity: advanced
 
 # NEVER LOCALHOST · Vite+
 
-[Vite+](apps/host/vite.config.ts) builds the five remotes before the host. Run `pnpm exec vp run --dry-run vite-plus-host#build` to inspect the task graph.
+[Vite+](apps/host/vite.config.ts) builds the five remotes before the host. Run `pnpm exec vp run --dry-run vite-plus-host#deploy` to inspect the task graph.
 Each task skips caching so the Zephyr plugin runs on every build.
 
 [The federation settings](federation.ts) define module names and development ports.
-The [registration hook](apps/host/src/entries.ts) reads deployed entries from the Zephyr manifest.
-Keep the Vite alias aligned with the Vite+ engine and the federation runtime aligned with its Vite adapter.
+[The host](apps/host/src/main.tsx) registers every remote before the first request. The Zephyr runtime selects deployed entries and applies per-tab overrides.
+The Vite alias matches the exact `dependencies.vite` value in the installed `vite-plus` package. Update both together so the plugins use the same engine.
 
 ## Run the store
 
@@ -39,6 +39,7 @@ Open [the host](http://127.0.0.1:7440) after all apps start.
 | `apps/design`   | 7445       | Versioned buttons, cards and the v2.0 design tokens           |
 
 Select **Boundaries** to see which app owns each region. **Inspect Config** shows the remote entries.
+The design remote exposes two themes in one deployment. The host includes the v1.4 fallback.
 Use **DS** to compare v1.4 and v2.0. In **Split**, change a region under **Account → Manage channels**.
 These settings affect only the current tab. They do not change Zephyr tags or deployments.
 

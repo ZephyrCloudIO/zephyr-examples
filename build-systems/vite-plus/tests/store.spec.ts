@@ -39,6 +39,8 @@ test("loads the five federation entries and switches scoped components", async (
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("response", (r) => {
+    if (new URL(r.url()).pathname.endsWith("/remoteEntry.js"))
+      expect.soft(r.ok(), r.url()).toBe(true);
     if (r.ok()) loaded.add(r.url().split("?")[0]);
   });
   await shop(page);

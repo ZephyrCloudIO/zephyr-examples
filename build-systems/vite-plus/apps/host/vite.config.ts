@@ -1,23 +1,12 @@
 import { defineConfig } from "vite-plus";
 import react from "@vitejs/plugin-react";
 import { withZephyr } from "vite-plugin-zephyr";
-import { host, localEntry, remotes, shared } from "../../federation";
-
-const entries = Object.entries(remotes).map(([region, { name, port }]) => [
-  name,
-  {
-    name,
-    type: "module",
-    // Zephyr supplies the production URL. Never fall back to a local server.
-    entry:
-      process.env.NODE_ENV === "production" ? "/" + region + "/remoteEntry.js" : localEntry(port),
-  },
-]);
+import { host, entries, remotes, shared } from "../../federation";
 
 export default defineConfig({
   run: {
     tasks: {
-      build: {
+      deploy: {
         command: "vp build",
         dependsOn: Object.values(remotes).map(({ name }) => name + "#build"),
         cache: false,
@@ -32,7 +21,9 @@ export default defineConfig({
         filename: "remoteEntry.js",
         dts: false,
         shareStrategy: "loaded-first",
-        remotes: Object.fromEntries(entries),
+        remotes: Object.fromEntries(
+          entries(process.env.NODE_ENV === "development").map((remote) => [remote.name, remote]),
+        ),
         shared,
       },
     }),

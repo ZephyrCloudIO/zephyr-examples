@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vp run --filter \"./apps/*\" --parallel dev",
-    "build": "pnpm typecheck && vp run --concurrency-limit 2 vite-plus-host#build",
+    "build": "pnpm typecheck && vp run --concurrency-limit 2 vite-plus-host#deploy",
     "typecheck": "tsc --noEmit",
     "test": "playwright test"
   },

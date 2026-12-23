@@ -1,13 +1,20 @@
 import { host, remotes } from "../../../federation";
-import type { Entries } from "./entries";
+import { getInstance } from "@module-federation/runtime";
 
-export function Config({ entries }: { entries: Entries }) {
+export function Config() {
+  const entries = Object.fromEntries(
+    (getInstance()?.options.remotes ?? []).map((remote) => [
+      remote.name,
+      "entry" in remote ? remote.entry : undefined,
+    ]),
+  );
   return (
     <>
       <p>
         Vite+ builds five remotes before the host. The host owns navigation, layout, cart state and
-        release choices. The apps import shared types, styles and store data from{" "}
-        <code>@store/gear</code> at build time.
+        release choices. The apps import views, data and controls from{" "}
+        <code>zephyr-examples-storefront</code>. The <code>@store/gear</code> workspace supplies
+        local styles and standalone rendering.
       </p>
       <h3>{import.meta.env.DEV ? "Local development" : "Zephyr deployments"}</h3>
       <dl className="deployments">

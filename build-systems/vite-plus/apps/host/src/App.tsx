@@ -16,21 +16,32 @@ import {
 import { products, campaign } from "zephyr-examples-storefront/catalog";
 import logo from "zephyr-examples-storefront/assets/zephyr.svg";
 import { Config } from "./Config";
-import type { Entries } from "./entries";
+import { loadRemote } from "@module-federation/runtime";
+import type * as Store from "zephyr-examples-storefront/react";
 import { Remote, Tag } from "./Remote";
 
-const Hero = lazy(() => import("vite_plus_catalog/Hero"));
-const Catalog = lazy(() => import("vite_plus_catalog/Catalog"));
-const Campaign = lazy(() => import("vite_plus_catalog/Campaign"));
-const ProductDetail = lazy(() => import("vite_plus_product/ProductDetail"));
-const Recommendations = lazy(() => import("vite_plus_product/Recommendations"));
-const Checkout = lazy(() => import("vite_plus_checkout/Checkout"));
-const Account = lazy(() => import("vite_plus_account/Account"));
+async function load<T>(id: string) {
+  const remote = await loadRemote<{ default: T }>(id);
+  if (!remote) throw new Error(`Cannot load ${id}`);
+  return remote;
+}
+
+const Hero = lazy(() => load<typeof Store.Hero>("vite_plus_catalog/Hero"));
+const Catalog = lazy(() => load<typeof Store.Catalog>("vite_plus_catalog/Catalog"));
+const Campaign = lazy(() => load<typeof Store.Campaign>("vite_plus_catalog/Campaign"));
+const ProductDetail = lazy(() =>
+  load<typeof Store.ProductDetail>("vite_plus_product/ProductDetail"),
+);
+const Recommendations = lazy(() =>
+  load<typeof Store.Recommendations>("vite_plus_product/Recommendations"),
+);
+const Checkout = lazy(() => load<typeof Store.Checkout>("vite_plus_checkout/Checkout"));
+const Account = lazy(() => load<typeof Store.Account>("vite_plus_account/Account"));
 
 const defaultKit: Kit = { version: "v1", Button, Card };
 const recommended = [products[1], products[3], products[4], products[5]];
 
-export default function App({ entries }: { entries: Entries }) {
+export default function App() {
   const [inspect, setInspect] = useState(false);
   const [config, setConfig] = useState(false);
   const [mode, setMode] = useState<DesignMode>("v1");
@@ -41,7 +52,7 @@ export default function App({ entries }: { entries: Entries }) {
   const { channels, release } = useChannels();
 
   useEffect(() => {
-    Promise.all([import("vite_plus_design/v1"), import("vite_plus_design/v2")])
+    Promise.all([load<Kit>("vite_plus_design/v1"), load<Kit>("vite_plus_design/v2")])
       .then(([v1, v2]) => setKits({ v1: v1.default, v2: v2.default }))
       .catch(() => setKits(null));
   }, []);
@@ -153,7 +164,7 @@ export default function App({ entries }: { entries: Entries }) {
 
       {config && (
         <Dialog title="Federation config" close={() => setConfig(false)}>
-          <Config entries={entries} />
+          <Config />
           <p>
             Split uses v1.4 for Production and v2.0 for Canary and Preview. Manage these demo
             channels under Account.

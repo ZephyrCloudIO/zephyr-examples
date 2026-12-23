@@ -11,3 +11,11 @@ export const remotes = {
 export const shared = { react: { singleton: true }, "react-dom": { singleton: true } };
 export const origin = (port: number) => "http://127.0.0.1:" + port;
 export const localEntry = (port: number) => origin(port) + "/remoteEntry.js";
+
+export function entries(dev: boolean) {
+  return Object.values(remotes).map(({ name, port }) => ({
+    name,
+    type: "module" as const,
+    entry: dev ? localEntry(port) : `/${name}/remoteEntry.js`,
+  }));
+}
