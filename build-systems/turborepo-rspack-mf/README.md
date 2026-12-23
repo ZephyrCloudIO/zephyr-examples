@@ -25,6 +25,7 @@ The browser History API keeps product selection in the URL.
 
 Use Node.js 24 and pnpm 10. Sign in to Zephyr when prompted.
 The [storefront package](https://www.npmjs.com/package/zephyr-examples-storefront) supplies the views, catalog, styles and photos.
+[The host](apps/host/src/App.tsx) passes the remote views to `Storefront`. [Config](apps/host/src/Config.tsx) supplies the build commands and deployment links.
 
 ```sh
 pnpm install --frozen-lockfile

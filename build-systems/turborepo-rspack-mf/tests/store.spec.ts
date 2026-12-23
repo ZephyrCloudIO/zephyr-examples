@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
+import { checkCatalog, checkCheckout } from 'zephyr-examples-storefront/testing';
 
 async function visit(page: Page) {
   const entries = new Set<string>();
@@ -142,45 +143,14 @@ test('switches versions and release channels without resetting the cart', async 
 
 test('searches, sorts and resets the catalog', async ({ page }) => {
   const { errors, localRequests } = await visit(page);
-  const photo = page.locator('.photo');
-  const front = await photo.getAttribute('src');
-  await page.getByRole('button', { name: 'Back', exact: true }).click();
-  await expect(photo).not.toHaveAttribute('src', front ?? '');
-  await page.locator('#products').getByRole('button', { name: 'Apparel' }).click();
-  const cards = page.locator('#products .card');
-  await expect(cards).toHaveCount(3);
-  await page.getByLabel('Sort products').selectOption('1');
-  await expect(cards.first()).toContainText('Rolldown Studio Cap');
-  const search = page.getByRole('searchbox');
-  await search.fill('ZS-APP-007');
-  await expect(cards).toHaveCount(1);
-  await search.fill('nonexistent');
-  await page.getByText('Reset Filters').click();
-  await expect(cards).toHaveCount(6);
+  await checkCatalog(page, expect);
   expect(errors).toEqual([]);
   expect(localRequests).toEqual([]);
 });
 
 test('adds a size, updates quantities and completes demo checkout', async ({ page }) => {
   const { errors, localRequests } = await visit(page);
-  await page.locator('#products').getByText('Edge Hoodie').click();
-  const dialog = page.getByRole('dialog');
-  await dialog.getByText('Back', { exact: true }).click();
-  await expect(dialog.locator('img')).toHaveAttribute('alt', /plain back/);
-  await dialog.getByText('L', { exact: true }).click();
-  await dialog.getByText('Add to cart', { exact: false }).click();
-  await expect(page.locator('.count')).toHaveText('4');
-  await expect(page.locator('#cart .total')).toContainText('$230.40');
-  await page.getByLabel('Remove one Edge Hoodie L').click();
-  await page.getByLabel('Add one Edge Hoodie M').click();
-  await page.getByText('Proceed to Checkout').click();
-  await dialog.getByText('Place demo order · $230.40').click();
-  await expect(dialog).toContainText('Demo order confirmed');
-  await page.keyboard.press('Escape');
-  await expect(page.locator('.count')).toHaveText('0');
-  await page.locator('.recs').getByText('Snapshot Ceramic Mug').click();
-  await dialog.getByText('Add to cart', { exact: false }).click();
-  await expect(page.locator('#cart .total')).toContainText('$19.20');
+  await checkCheckout(page, expect);
   expect(errors).toEqual([]);
   expect(localRequests).toEqual([]);
 });

@@ -7,55 +7,8 @@
   font-display: swap;
 }
 
-:where([data-ds]) {
-  --bg: #09090b;
-  --deep: #010101;
-  --surface: #111114;
-  --raised: #18181b;
-  --line: #27272a;
-  --text: #fafafa;
-  --soft: #a1a1aa;
-  --accent: #10b981;
-  --accent-text: #34d399;
-  --action: #10b981;
-  --on-action: #04130d;
-  --tint: #10b9811a;
-  --card-r: 14px;
-  --btn-r: 8px;
-  --field-r: 8px;
-}
-
 .card h3 {
   overflow-wrap: anywhere;
-}
-.cols button {
-  padding: 0;
-  display: block;
-  color: var(--soft);
-  line-height: 26px;
-}
-@media (max-width: 860px) {
-  .cols button {
-    line-height: 32px;
-  }
-}
-.project {
-  border-top: 1px solid var(--line);
-  padding-block: 16px;
-  display: grid;
-  gap: 6px;
-  overflow-wrap: anywhere;
-}
-.project code {
-  color: var(--accent-text);
-  overflow-wrap: anywhere;
-}
-.project a {
-  overflow-wrap: anywhere;
-  text-decoration: underline;
-}
-.project p {
-  margin: 0;
 }
 @media (max-width: 480px) {
   dialog {
@@ -67,8 +20,4 @@
   .standalone h1 {
     font-size: 22px;
   }
-}
-
-.cols button:hover {
-  text-decoration: underline;
 }

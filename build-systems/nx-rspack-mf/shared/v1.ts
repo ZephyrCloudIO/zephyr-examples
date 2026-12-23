@@ -1,3 +1,1 @@
-import { Button, Card, type Kit } from 'zephyr-examples-storefront/react';
-
-export const v1: Kit = { version: 'v1', Button, Card };
+export { emerald as v1 } from 'zephyr-examples-storefront/react';

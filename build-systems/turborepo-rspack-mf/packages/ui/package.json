@@ -12,6 +12,6 @@
     "@fontsource/roboto-condensed": "^5.3.1",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "zephyr-examples-storefront": "0.2.0"
+    "zephyr-examples-storefront": "0.3.0"
   }
 }

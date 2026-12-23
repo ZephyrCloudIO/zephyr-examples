@@ -1,5 +1,4 @@
-import { useEffect, useState } from 'react';
-import { Dialog, type Region } from 'zephyr-examples-storefront/react';
+import { ProjectInspector, type Region } from 'zephyr-examples-storefront/react';
 
 const projects = {
   host: {
@@ -46,48 +45,14 @@ const projects = {
   },
 };
 
-type Project = keyof typeof projects;
-function ProjectDetails({ name }: { name: Project }) {
-  const project = projects[name];
-  const [url, setUrl] = useState<string | null>();
-  useEffect(() => {
-    project.url().then(setUrl, () => setUrl(null));
-  }, [project]);
-  return (
-    <section className="project" data-project={name}>
-      <h3>{project.name} · Rspack</h3>
-      <p>
-        {project.owner} owns apps/{name}.
-      </p>
-      <p>{project.scope}</p>
-      <code>{project.modules}</code>
-      <code>pnpm nx build {project.name}</code>
-      {url ? (
-        <a href={url} target="_blank" rel="noreferrer">
-          {url.startsWith('https:') ? 'Zephyr deployment' : 'Development server'} ↗ {url}
-        </a>
-      ) : (
-        <span>{url === null ? 'Unavailable' : 'Loading…'}</span>
-      )}
-    </section>
-  );
-}
-
 export function Config({ first, close }: { first: Region | 'host'; close: () => void }) {
-  const names = Object.keys(projects) as Project[];
   return (
-    <Dialog title="Federation config" close={close}>
-      <p>
-        Nx uses implicit project dependencies to build all five remotes before the host. Each remote
-        can deploy independently.
-      </p>
-      <p>
-        Split uses v1.4 for Production and v2.0 for Canary and Preview. Manage these demo channels
-        under Account.
-      </p>
-      {[first, ...names.filter((name) => name !== first)].map((name) => (
-        <ProjectDetails name={name} key={name} />
-      ))}
-    </Dialog>
+    <ProjectInspector
+      projects={projects}
+      first={first}
+      close={close}
+      description="Nx uses implicit project dependencies to build all five remotes before the host. Each remote can deploy independently."
+      command={name => 'pnpm nx build ' + name}
+    />
   );
 }
