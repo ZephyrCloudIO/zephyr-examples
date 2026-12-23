@@ -10,6 +10,11 @@ complexity: advanced
 
 # React Native + Metro (Zephyr)
 
+The three apps and the RNEF adapter use the same `zephyr-metro-plugin` canary.
+Version 1.11.1 passes bundle options to commands that expect a string array in
+`@module-federation/metro@0.18.4`. The adapter must translate those arguments
+and validate the platform before these packages can move to 1.11.1 together.
+
 1. run `pnpm i`
 2. run `pnpm build:ios:zephyr` to upload bundles to Zephyr
 3. run `pnpm pods` to install pods

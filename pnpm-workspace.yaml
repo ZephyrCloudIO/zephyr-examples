@@ -37,8 +37,7 @@ minimumReleaseAgeExclude:
   # Renovate security update: @babel/core@7.29.6
   - "@babel/core@7.29.6"
 
-# Keep transitive consumers on patched releases within their current major.
 overrides:
-  "js-yaml@>=3 <3.15.3": "3.15.3"
+  # @modern-js/runtime-utils 2.70.8 pins 6.30.3. Remove when it accepts 6.30.6 or later.
+  # @modern-js/plugin-ssg and @rspress/runtime also use the patched 6.x release.
   "react-router-dom@>=6 <6.30.6": "6.30.6"
-  "vitest@>=3 <3.2.7": "3.2.7"

@@ -49,6 +49,8 @@ For non-interactive deploys, set `ZE_SECRET_TOKEN` in your shell or CI environme
 
 Because the Zephyr preset targets a worker runtime, this example also configures Elysia with `CloudflareAdapter` before calling `app.compile()`.
 
+Elysia 1.4.34 requires `exact-mirror` as a peer dependency. The app declares it directly so a standalone install supplies that peer.
+
 ## Upstream Source
 
 - [Nitro elysia example](https://github.com/nitrojs/nitro/tree/main/examples/elysia)

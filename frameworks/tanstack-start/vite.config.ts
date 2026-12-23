@@ -17,8 +17,7 @@ const config = defineConfig({
   },
   plugins: [
     devtools(),
-    // Vitest supplies its own SSR environment for Node.
-    !process.env.VITEST && cloudflare({ viteEnvironment: { name: 'ssr' } }),
+    cloudflare({ viteEnvironment: { name: 'ssr' } }),
     // this is the plugin that enables path aliases
     viteTsConfigPaths({
       projects: ['./tsconfig.json'],

@@ -1,8 +1,8 @@
 {
   "compilerOptions": {
     "target": "esnext",
-    "jsx": "react",
-    "lib": ["es2023"],
+    "jsx": "react-jsx",
+    "lib": ["es2023", "dom"],
     "moduleDetection": "force",
     "module": "preserve",
     "moduleResolution": "bundler",

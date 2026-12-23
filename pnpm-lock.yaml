@@ -5,9 +5,7 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  js-yaml@>=3 <3.15.3: 3.15.3
   react-router-dom@>=6 <6.30.6: 6.30.6
-  vitest@>=3 <3.2.7: 3.2.7
 
 importers:
 
@@ -1404,7 +1402,7 @@ packages:
       tailwindcss: ^2.0.0 || ^3.0.0 || ^4.0.0
       tslib: ^2.3.0
       typescript: '>=5.8 <5.9'
-      vitest: 3.2.7
+      vitest: ^3.1.1
     peerDependenciesMeta:
       '@angular/core':
         optional: true
