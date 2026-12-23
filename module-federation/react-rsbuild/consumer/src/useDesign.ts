@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { fallback } from '../../shared/components';
+import { ui as fallback } from '../../shared/standalone';
 import type { Kit, Version } from '../../shared/contracts';
 
 const providers = {

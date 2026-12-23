@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Dialog } from './components';
+import { Dialog } from 'zephyr-examples-storefront/react';
+import { render } from './standalone';
 import type { Kit, Product } from './contracts';
 import { products } from 'zephyr-examples-storefront/catalog';
 import logo from 'zephyr-examples-storefront/assets/zephyr.svg';
@@ -32,4 +33,8 @@ export default function Preview({ ui }: { ui: Kit }) {
       )}
     </main>
   );
+}
+
+export function renderPreview(ui: Kit) {
+  render(<Preview ui={ui} />);
 }

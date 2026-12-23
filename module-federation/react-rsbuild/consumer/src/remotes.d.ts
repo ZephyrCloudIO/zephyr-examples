@@ -11,30 +11,23 @@ declare module 'rsbuild_aurora/design' {
 }
 
 declare module 'rsbuild_catalog/Catalog' {
-  const component: React.ComponentType<import('../../shared/contracts').CatalogProps>;
-  export default component;
+  export { Catalog as default } from 'zephyr-examples-storefront/react';
 }
 declare module 'rsbuild_catalog/Hero' {
-  const component: React.ComponentType<import('../../shared/contracts').HeroProps>;
-  export default component;
+  export { Hero as default } from 'zephyr-examples-storefront/react';
 }
 declare module 'rsbuild_catalog/Campaign' {
-  const component: React.ComponentType<import('../../shared/contracts').CampaignProps>;
-  export default component;
+  export { Campaign as default } from 'zephyr-examples-storefront/react';
 }
 declare module 'rsbuild_product/ProductDetail' {
-  const component: React.ComponentType<import('../../shared/contracts').DetailProps>;
-  export default component;
+  export { ProductDetail as default } from 'zephyr-examples-storefront/react';
 }
 declare module 'rsbuild_product/Recommendations' {
-  const component: React.ComponentType<import('../../shared/contracts').RecommendationsProps>;
-  export default component;
+  export { Recommendations as default } from 'zephyr-examples-storefront/react';
 }
 declare module 'rsbuild_checkout/Checkout' {
-  const component: React.ComponentType<import('../../shared/contracts').CheckoutProps>;
-  export default component;
+  export { Checkout as default } from 'zephyr-examples-storefront/react';
 }
 declare module 'rsbuild_account/Account' {
-  const component: React.ComponentType<import('../../shared/contracts').AccountProps>;
-  export default component;
+  export { Account as default } from 'zephyr-examples-storefront/react';
 }

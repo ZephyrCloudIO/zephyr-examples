@@ -1,5 +1,4 @@
-import Preview from '../../shared/Preview';
-import { render } from '../../shared/standalone';
+import { renderPreview } from '../../shared/Preview';
 import ui from './design';
 
-render(<Preview ui={ui} />);
+renderPreview(ui);
