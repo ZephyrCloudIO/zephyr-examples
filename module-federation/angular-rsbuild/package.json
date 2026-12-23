@@ -26,7 +26,7 @@
     "rxjs": "7.8.2",
     "tslib": "2.9.1",
     "zone.js": "0.15.1",
-    "zephyr-examples-storefront": "0.2.0"
+    "zephyr-examples-storefront": "0.3.0"
   },
   "devDependencies": {
     "@angular/compiler": "20.3.36",
