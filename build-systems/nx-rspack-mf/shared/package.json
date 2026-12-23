@@ -3,9 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "exports": {
-    "./cart": "./cart.ts",
     "./store.css": "./store.css",
-    "./channels": "./channels.ts",
     "./standalone": "./standalone.tsx",
     "./tokens": "./tokens.ts"
   },
@@ -15,6 +13,6 @@
     ]
   },
   "dependencies": {
-    "zephyr-examples-storefront": "0.1.0"
+    "zephyr-examples-storefront": "0.2.0"
   }
 }

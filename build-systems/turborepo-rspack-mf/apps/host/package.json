@@ -19,7 +19,7 @@
     "react": "catalog:",
     "react-dom": "catalog:",
     "react-router": "^8.5.5",
-    "zephyr-examples-storefront": "0.1.0"
+    "zephyr-examples-storefront": "0.2.0"
   },
   "devDependencies": {
     "@repo/rspack": "workspace:*"

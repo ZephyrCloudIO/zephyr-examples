@@ -11,7 +11,7 @@
     "@repo/ui": "workspace:*",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "zephyr-examples-storefront": "0.1.0"
+    "zephyr-examples-storefront": "0.2.0"
   },
   "devDependencies": {
     "@repo/rspack": "workspace:*"

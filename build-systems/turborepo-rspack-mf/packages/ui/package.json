@@ -3,8 +3,6 @@
   "private": true,
   "version": "1.0.0",
   "exports": {
-    "./cart": "./src/cart.ts",
-    "./channels": "./src/channels.ts",
     "./standalone": "./src/standalone.tsx",
     "./tokens": "./src/tokens.ts",
     "./store.css": "./src/store.css"
@@ -14,6 +12,6 @@
     "@fontsource/roboto-condensed": "^5.3.1",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "zephyr-examples-storefront": "0.1.0"
+    "zephyr-examples-storefront": "0.2.0"
   }
 }

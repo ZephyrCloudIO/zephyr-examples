@@ -1,15 +1,17 @@
-import { useCart } from '@repo/ui/cart';
-import { useChannels } from '@repo/ui/channels';
 import { v1 as fallback, type Kit } from '@repo/ui/tokens';
 import { lazy, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import logo from 'zephyr-examples-storefront/assets/zephyr.svg';
 import { campaign, products } from 'zephyr-examples-storefront/catalog';
 import {
+  type DesignMode,
   Dialog,
   type Product,
   type Region,
-  SearchIcon,
+  StoreLogo,
+  StoreToolbar,
+  useCart,
+  useChannels,
   type Version,
 } from 'zephyr-examples-storefront/react';
 import { Config } from './Config';
@@ -23,24 +25,12 @@ const Recommendations = lazy(() => import('remote_product/Recommendations'));
 const Checkout = lazy(() => import('remote_checkout/Checkout'));
 const Account = lazy(() => import('remote_account/Account'));
 
-const modes = { v1: 'v1.4', split: 'Split', v2: 'v2.0' };
 const recommended = [products[1], products[3], products[4], products[5]];
-
-function Logo() {
-  return (
-    <a className="logo" href="#top">
-      <span>
-        <img src={logo} alt="" />
-      </span>
-      Zephyr Store
-    </a>
-  );
-}
 
 export default function App() {
   const [inspect, setInspect] = useState(false);
   const [config, setConfig] = useState<Region | 'host'>();
-  const [mode, setMode] = useState<keyof typeof modes>('v1');
+  const [mode, setMode] = useState<DesignMode>('v1');
   const [params, setParams] = useSearchParams();
   const selected = products.find((item) => item.sku === params.get('product'));
   function setSelected(item?: Product) {
@@ -51,7 +41,7 @@ export default function App() {
   }
   const [category, setCategory] = useState('');
   const [kits, setKits] = useState<Record<Version, Kit> | null>();
-  const cart = useCart();
+  const cart = useCart(products);
   const { channels, release } = useChannels();
 
   useEffect(() => {
@@ -84,62 +74,16 @@ export default function App() {
       <InspectProject value={setConfig}>
         <header className="remote flush" data-region="host">
           <Tag name="host" version={host.version} />
-          <div className="top">
-            <Logo />
-            <nav aria-label="Main">
-              <a href="#products">Shop</a>
-              <a href="#campaign">Lookbook</a>
-              <a href="#account">Account</a>
-            </nav>
-            <button
-              type="button"
-              className="pill find"
-              onClick={() => document.querySelector<HTMLInputElement>('#products input')?.focus()}
-            >
-              <SearchIcon />
-              Search gear
-            </button>
-            <a className="pill" href="#cart">
-              <svg className="i" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0" />
-              </svg>
-              Cart <span className="count">{cart.count}</span>
-            </a>
-            <button
-              type="button"
-              className="pill switch"
-              aria-pressed={inspect}
-              onClick={() => setInspect(!inspect)}
-            >
-              Boundaries <i />
-            </button>
-            <fieldset className="pill ds" aria-label="Design system version">
-              DS
-              {(Object.keys(modes) as (keyof typeof modes)[]).map((value) => (
-                <button
-                  type="button"
-                  key={value}
-                  disabled={!kits}
-                  data-set={value}
-                  aria-pressed={mode === value}
-                  onClick={() => setMode(value)}
-                >
-                  {modes[value]}
-                </button>
-              ))}
-            </fieldset>
-            <button type="button" className="pill" onClick={() => setConfig('host')}>
-              Inspect Config
-            </button>
-          </div>
-          <div className="inspectbar">
-            <b>Boundary Inspector on</b>
-            {['host', ...Object.keys(channels)].map((name) => (
-              <span key={name} data-region={name}>
-                {name}
-              </span>
-            ))}
-          </div>
+          <StoreToolbar
+            logo={<StoreLogo src={logo} />}
+            count={cart.count}
+            inspect={inspect}
+            onInspect={setInspect}
+            mode={mode}
+            onMode={setMode}
+            onConfig={() => setConfig('host')}
+            disabled={!kits}
+          />
           {kits === null && (
             <p className="none" role="alert">
               Design system unavailable. Using built-in v1.4 styles.
@@ -188,7 +132,7 @@ export default function App() {
           <Tag name="host" version={host.version} />
           <div className="cols">
             <div>
-              <Logo />
+              <StoreLogo src={logo} />
               <p>NEVER LOCALHOST · Drop 04</p>
             </div>
             <div>

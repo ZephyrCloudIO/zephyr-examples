@@ -1,5 +1,5 @@
-import { useChannels } from '@repo/ui/channels';
 import { renderRemote, ui } from '@repo/ui/standalone';
+import { useChannels } from 'zephyr-examples-storefront/react';
 import Account from './Account';
 
 export default function App() {

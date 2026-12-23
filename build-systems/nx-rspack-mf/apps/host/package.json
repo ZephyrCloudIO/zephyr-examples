@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@store/ui": "workspace:*",
-    "zephyr-examples-storefront": "0.1.0"
+    "zephyr-examples-storefront": "0.2.0"
   },
   "scripts": {
     "build": "rspack build",
