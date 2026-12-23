@@ -1,0 +1,13 @@
+{
+  "name": "angular_rsbuild_checkout",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "rsbuild dev",
+    "build": "rsbuild build"
+  },
+  "dependencies": {
+    "zephyr-examples-storefront": "0.1.0"
+  }
+}

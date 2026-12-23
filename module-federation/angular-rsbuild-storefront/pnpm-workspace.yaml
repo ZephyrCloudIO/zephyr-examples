@@ -1,0 +1,18 @@
+packages:
+  - host
+  - catalog
+  - product
+  - checkout
+  - account
+  - design
+
+onlyBuiltDependencies:
+  - "@nx/angular-rspack-compiler"
+  - "@parcel/watcher"
+  - core-js
+  - esbuild
+  - lmdb
+  - msgpackr-extract
+
+# Nx patches @angular/build during postinstall. Cached Nx files omit that change.
+sideEffectsCache: false

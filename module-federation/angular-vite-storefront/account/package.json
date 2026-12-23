@@ -1,0 +1,13 @@
+{
+  "name": "angular_vite_account",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "zephyr-examples-storefront": "0.1.0"
+  }
+}

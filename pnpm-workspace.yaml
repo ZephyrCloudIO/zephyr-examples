@@ -1,9 +1,8 @@
 packages:
   - bundlers/**
   - module-federation/**
+  - "!module-federation/*-storefront/**"
   - "!module-federation/airbnb-clone/**"
-  - "!module-federation/angular-rsbuild/**"
-  - "!module-federation/angular-vite/**"
   - "!module-federation/react-vite-rspack-webpack/**"
   - "!module-federation/tanstack-router-rsbuild/**"
   - "!module-federation/ssr-runtime-remotes/**"
@@ -27,6 +26,7 @@ blockExoticSubdeps: true
 onlyBuiltDependencies:
   - "@parcel/watcher"
   - "@swc/core"
+  - "@nx/angular-rspack-compiler"
   - core-js
   - core-js-pure
   - esbuild

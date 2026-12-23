@@ -85,6 +85,19 @@
     "path": "module-federation/angular-rsbuild"
   },
   {
+    "name": "Angular + Rsbuild Module Federation Storefront",
+    "slug": "module-federation/angular-rsbuild-storefront",
+    "description": "NEVER LOCALHOST storefront with independent product, catalog, checkout, account and design system remotes",
+    "framework": "angular",
+    "bundler": "rsbuild",
+    "features": [
+      "module-federation",
+      "typescript"
+    ],
+    "complexity": "intermediate",
+    "path": "module-federation/angular-rsbuild-storefront"
+  },
+  {
     "name": "Angular + Vite Module Federation",
     "slug": "module-federation/angular-vite",
     "description": "Angular micro-frontends using Vite Module Federation, deployed with Zephyr Cloud",
@@ -96,6 +109,19 @@
     ],
     "complexity": "intermediate",
     "path": "module-federation/angular-vite"
+  },
+  {
+    "name": "Angular + Vite Module Federation Storefront",
+    "slug": "module-federation/angular-vite-storefront",
+    "description": "NEVER LOCALHOST storefront with independent product, catalog, checkout, account and design system remotes",
+    "framework": "angular",
+    "bundler": "vite",
+    "features": [
+      "module-federation",
+      "typescript"
+    ],
+    "complexity": "intermediate",
+    "path": "module-federation/angular-vite-storefront"
   },
   {
     "name": "React + Rsbuild Module Federation",

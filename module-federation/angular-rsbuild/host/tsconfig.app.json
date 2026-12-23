@@ -1,4 +1,9 @@
 {
-  "extends": "../tsconfig.json",
-  "include": ["src/**/*.ts", "../shared/assets.d.ts"]
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./dist/out-tsc/app",
+    "types": []
+  },
+  "include": ["src/**/*.ts"]
 }
+

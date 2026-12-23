@@ -1,0 +1,44 @@
+{
+  "name": "mf-angular-rsbuild-storefront",
+  "version": "1.0.0",
+  "description": "Angular Module Federation example with Rsbuild and Zephyr",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm -r --parallel run dev",
+    "build": "pnpm typecheck && pnpm --filter \"./*\" --filter \"!./host\" --workspace-concurrency=1 run build && pnpm -C host build",
+    "typecheck": "tsc --noEmit && pnpm -r exec ngc -p tsconfig.app.json --noEmit",
+    "test": "playwright test"
+  },
+  "keywords": [
+    "angular",
+    "rsbuild",
+    "module-federation",
+    "zephyr"
+  ],
+  "license": "MIT",
+  "packageManager": "pnpm@10.33.0",
+  "dependencies": {
+    "@angular/common": "20.3.36",
+    "@angular/core": "20.3.36",
+    "@angular/platform-browser": "20.3.36",
+    "@fontsource-variable/inter": "5.3.2",
+    "@fontsource/roboto-condensed": "5.3.1",
+    "rxjs": "7.8.2",
+    "tslib": "2.9.1",
+    "zone.js": "0.15.1",
+    "zephyr-examples-storefront": "0.1.0"
+  },
+  "devDependencies": {
+    "@angular/compiler": "20.3.36",
+    "@angular/compiler-cli": "20.3.36",
+    "@angular/router": "20.3.36",
+    "@angular/ssr": "20.3.43",
+    "@module-federation/rsbuild-plugin": "2.9.7",
+    "@nx/angular-rsbuild": "21.2.0",
+    "@playwright/test": "1.66.1",
+    "@rsbuild/core": "1.7.6",
+    "@types/node": "24.19.5",
+    "typescript": "5.8.3",
+    "zephyr-rsbuild-plugin": "latest"
+  }
+}

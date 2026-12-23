@@ -92,35 +92,18 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
   },
   "angular-vite-host": {
     uniqueText: [
-      "Zephyr Store",
-      "NEVER LOCALHOST",
-      "Sub-ms Mechanical Keyboard",
-      "Frequently Federated Together",
-      "Your Cart",
-      "Release channels",
-      "Inspect Config",
+      "Angular + Vite",
+      "Remote loaded by the host",
+      "Federated starter card",
+      "angular_vite_remote",
     ],
-    required: true,
   },
-  "angular-vite-catalog": {
-    uniqueText: ["Catalog · Vite", "Edge Hoodie", "Sub-ms Mechanical Keyboard"],
-    required: true,
-  },
-  "angular-vite-product": {
-    uniqueText: ["Product · Vite", "Edge Hoodie", "Frequently Federated Together"],
-    required: true,
-  },
-  "angular-vite-checkout": {
-    uniqueText: ["Checkout · Vite", "Your Cart", "ZEPHYR20", "Proceed to Checkout"],
-    required: true,
-  },
-  "angular-vite-account": {
-    uniqueText: ["Account · Vite", "Ada Park", "Release channels", "Manage channels"],
-    required: true,
-  },
-  "angular-vite-design": {
-    uniqueText: ["Design system · Vite", "Obsidian Emerald v1.4", "Aurora Precision v2.0"],
-    required: true,
+  "angular-vite-remote": {
+    uniqueText: [
+      "Federated starter card",
+      "angular_vite_remote",
+      "./PromoCard",
+    ],
   },
 
   // Airbnb clone microfrontends
@@ -221,7 +204,39 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
   "mf-react-rsbuild-provider": {
     uniqueText: ["Basic Host-Remote", "Provider button"],
   },
-  "angular-rsbuild-host": {
+  "angular-vite-store-host": {
+    uniqueText: [
+      "Zephyr Store",
+      "NEVER LOCALHOST",
+      "Sub-ms Mechanical Keyboard",
+      "Frequently Federated Together",
+      "Your Cart",
+      "Release channels",
+      "Inspect Config",
+    ],
+    required: true,
+  },
+  "angular-vite-catalog": {
+    uniqueText: ["Catalog · Vite", "Edge Hoodie", "Sub-ms Mechanical Keyboard"],
+    required: true,
+  },
+  "angular-vite-product": {
+    uniqueText: ["Product · Vite", "Edge Hoodie", "Frequently Federated Together"],
+    required: true,
+  },
+  "angular-vite-checkout": {
+    uniqueText: ["Checkout · Vite", "Your Cart", "ZEPHYR20", "Proceed to Checkout"],
+    required: true,
+  },
+  "angular-vite-account": {
+    uniqueText: ["Account · Vite", "Ada Park", "Release channels", "Manage channels"],
+    required: true,
+  },
+  "angular-vite-design": {
+    uniqueText: ["Design system · Vite", "Obsidian Emerald v1.4", "Aurora Precision v2.0"],
+    required: true,
+  },
+  "angular-rsbuild-store-host": {
     uniqueText: [
       "Zephyr Store",
       "NEVER LOCALHOST",
@@ -251,6 +266,14 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
   },
   "angular-rsbuild-design": {
     uniqueText: ["Design system · Rsbuild", "Obsidian Emerald v1.4", "Aurora Precision v2.0"],
+    required: true,
+  },
+  "angular-rsbuild-host": {
+    uniqueText: ["Angular + Rsbuild", "Remote loaded by the host"],
+    required: true,
+  },
+  "angular-rsbuild-remote": {
+    uniqueText: ["Federated starter card", "angular_rsbuild_remote"],
     required: true,
   },
   "tanstack-router-rsbuild-host": {

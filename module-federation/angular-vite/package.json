@@ -4,31 +4,13 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "pnpm -r --parallel run dev",
-    "build": "pnpm typecheck && pnpm --filter \"./*\" --filter \"!./host\" --workspace-concurrency=1 run build && pnpm -C host build",
-    "typecheck": "tsc --noEmit && pnpm -r exec ngc -p tsconfig.app.json --noEmit",
-    "test": "playwright test"
+    "dev": "pnpm --parallel --filter angular_vite_host --filter angular_vite_remote dev",
+    "build": "pnpm build-remote && pnpm build-host",
+    "build-host": "pnpm --filter angular_vite_host build",
+    "build-remote": "pnpm --filter angular_vite_remote build"
   },
   "devDependencies": {
-    "@analogjs/vite-plugin-angular": "3.2.0",
-    "@angular/build": "22.1.9",
-    "@angular/compiler": "22.1.8",
-    "@angular/compiler-cli": "22.1.8",
-    "@module-federation/vite": "1.26.2",
-    "@playwright/test": "1.66.1",
-    "@types/node": "24.19.5",
-    "typescript": "6.0.3",
-    "vite": "8.4.5",
+    "@module-federation/vite": "1.15.1",
     "vite-plugin-zephyr": "latest"
-  },
-  "packageManager": "pnpm@10.33.0",
-  "dependencies": {
-    "@angular/common": "22.1.8",
-    "@angular/core": "22.1.8",
-    "@angular/platform-browser": "22.1.8",
-    "@fontsource-variable/inter": "5.3.2",
-    "@fontsource/roboto-condensed": "5.3.1",
-    "rxjs": "7.8.2",
-    "tslib": "2.9.1"
   }
 }

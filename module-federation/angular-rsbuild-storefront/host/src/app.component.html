@@ -1,0 +1,106 @@
+<div class="page" id="top" [attr.data-ds]="kit().version" [style]="kit().tokens" [attr.data-inspect]="store.inspect() ? '' : null">
+  <header class="remote flush" data-region="host">
+    <span class="tag">host · Rsbuild · ds&#64;{{ kit().version === 'v1' ? '1.4' : '2.0' }}</span>
+    <div class="top">
+      <a class="logo" href="#top"><span><img [src]="logo" alt="" /></span>Zephyr Store</a>
+      <nav aria-label="Main">
+        <a href="#products">Shop</a>
+        <a href="#campaign">Lookbook</a>
+        <a href="#account">Account</a>
+      </nav>
+      <button class="pill find" [disabled]="!catalog()" (click)="search()">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" />
+        </svg>
+        Search gear
+      </button>
+      <a class="pill" href="#cart">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0" />
+        </svg>
+        Cart <span class="count">{{ store.count() }}</span>
+      </a>
+      <button class="pill switch" [attr.aria-pressed]="store.inspect()" (click)="store.inspect.set(!store.inspect())">
+        Boundaries <i></i>
+      </button>
+      <div class="pill ds" role="group" aria-label="Design system version">
+        DS
+        @for (mode of modes; track mode) {
+          <button [disabled]="!kits()" [attr.data-set]="mode" [attr.aria-pressed]="store.mode() === mode"
+            (click)="store.mode.set(mode)">{{ labels[mode] }}</button>
+        }
+      </div>
+      <button class="pill" (click)="settings.showModal()">Inspect Config</button>
+    </div>
+    <div class="inspectbar">
+      <b>Boundary Inspector on</b>
+      <span data-region="host">host</span>
+      @for (region of regions; track region) {
+        <span [attr.data-region]="region">{{ region }}</span>
+      }
+    </div>
+    @if (kits() === null) {
+      <p class="none" role="alert">Design system unavailable. Using built-in v1.4 styles.</p>
+    }
+  </header>
+
+  <section class="hero flush" region="catalog" [storeRemote]="hero()" [store]="store" [ui]="kit('catalog')"></section>
+  <div class="body">
+    <main class="main">
+      <section id="products" region="catalog" [storeRemote]="catalog()" [store]="store" [ui]="kit('catalog')"></section>
+      <section class="recs" region="product" [storeRemote]="recommendations()" [store]="store" [ui]="kit('product')"></section>
+    </main>
+    <aside class="rail">
+      <section id="cart" class="panel" region="checkout" [storeRemote]="checkout()" [store]="store" [ui]="kit('checkout')"></section>
+      <section id="account" class="panel" region="account" [storeRemote]="account()" [store]="store" [ui]="kit('account')"></section>
+    </aside>
+  </div>
+  <section id="campaign" class="campaign" region="catalog" [storeRemote]="campaign()" [store]="store" [ui]="kit('catalog')"></section>
+
+  <footer class="remote flush" data-region="host">
+    <span class="tag">host · Rsbuild · ds&#64;{{ kit().version === 'v1' ? '1.4' : '2.0' }}</span>
+    <div class="cols">
+      <div>
+        <a class="logo" href="#top"><span><img [src]="logo" alt="" /></span>Zephyr Store</a>
+        <p>NEVER LOCALHOST · Drop 04</p>
+      </div>
+      <div>
+        <h3>Shop</h3>
+        @for (category of ['Apparel', 'Desk Hardware', 'Accessories']; track category) {
+          <a href="#products" (click)="store.category.set(category)">{{ category }}</a>
+        }
+      </div>
+      <div>
+        <h3>Collection</h3>
+        <a href="#campaign">Lookbook</a>
+        <a href="#cart">Your cart</a>
+        <a href="#account">Account</a>
+      </div>
+      <div>
+        <h3>Federation</h3>
+        <a href="#top" (click)="store.compose()">Boundary inspector</a>
+        <a href="#account">Release channels</a>
+        <a href="https://github.com/ZephyrCloudIO/zephyr-examples/tree/main/module-federation/angular-rsbuild-storefront">View source</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog #settings aria-labelledby="config-title">
+    <div class="row">
+      <h2 id="config-title">Federation config</h2>
+      <button class="close" aria-label="Close" (click)="settings.close()">×</button>
+    </div>
+    <p>Angular + Rsbuild · Active entries</p>
+    <pre>{{ config() }}</pre>
+    <p>Split uses v1.4 for Production and v2.0 for Canary and Preview. Manage these demo channels under Account.</p>
+  </dialog>
+  <dialog #productDialog aria-labelledby="detail-title" (close)="store.selected.set(null)">
+    <div class="row">
+      <h2 id="detail-title">{{ store.selected()?.name }}</h2>
+      <button class="close" aria-label="Close" (click)="productDialog.close()">×</button>
+    </div>
+    @if (store.selected()) {
+      <section region="product" [storeRemote]="detail()" [store]="store" [ui]="kit('product')"></section>
+    }
+  </dialog>
+</div>

@@ -10,68 +10,59 @@ complexity: intermediate
 
 # Angular + Vite Module Federation
 
-NEVER LOCALHOST uses a native Angular host and five independently deployed remotes.
-Each remote also runs as a standalone Angular app.
+> Angular micro-frontends using Vite Module Federation, deployed with Zephyr Cloud.
 
-The channel controls simulate design changes in this tab. They do not change Zephyr tags, environments or deployments.
+## Tech Stack
 
-## Run the store
+- Angular 21
+- Vite 8
+- Angular zoneless change detection
+- `@analogjs/vite-plugin-angular`
+- `@module-federation/vite` through `vite-plugin-zephyr`
+- TypeScript
 
-Use the local links in this guide or the Zephyr URLs from your own `pnpm build` output.
-
-Use Node.js 24 and pnpm 10.33.0.
+## Quick Start
 
 ```bash
 npx degit ZephyrCloudIO/zephyr-examples/module-federation/angular-vite my-app
 cd my-app
-pnpm install --frozen-lockfile
+pnpm install
 pnpm dev
 ```
 
-| Development app | Responsibilities or exposed modules |
-| --- | --- |
-| [`angular_vite_host`](http://localhost:7370) | Navigation, layout, footer, cart state and release settings |
-| [`angular_vite_catalog`](http://localhost:7371) | `Hero`, `Catalog` and `Campaign` |
-| [`angular_vite_product`](http://localhost:7372) | `ProductDetail` and `Recommendations` |
-| [`angular_vite_checkout`](http://localhost:7373) | `Checkout` with cart quantities, discounts and demo orders |
-| [`angular_vite_account`](http://localhost:7374) | `Account` with profile and release controls |
-| [`angular_vite_design`](http://localhost:7375) | `v1` and `v2` with buttons, product cards and CSS tokens |
+## What's Inside
 
-## Inspect the boundaries
+- `remote/` exposes `PromoCardComponent` as `angular_vite_remote/PromoCard`
+- `host/` imports the remote component at runtime and renders it with `NgComponentOutlet`
+- Both apps use Vite, standalone Angular components, zoneless change detection, and shared Module Federation config
+- Vite runs `@module-federation/vite` directly and `vite-plugin-zephyr` alongside it
+- The host declares `zephyr:dependencies` so Zephyr can resolve `angular_vite_remote` during deployment
 
-Select **Boundaries** to show each region and its design system version.
-**Inspect Config** lists the bundler, module names, exposed modules and active entry URLs.
+## Why Analog's Vite Plugin?
 
-The store starts with **v1.4**. **See How Remotes Compose** turns on the inspector and selects **Split**.
-Production uses v1.4 for catalog and checkout. Canary uses v2.0 for product. Preview uses v2.0 for account.
-Use **Manage channels** under Account to preview a design without resetting the cart.
-Changes apply to the current page. Checkout takes no payment.
+Angular's official `application` builder is the default for new Angular apps and uses Vite for the development server. The Vite layer is encapsulated by the Angular CLI and cannot be directly configured, so it cannot receive `@module-federation/vite` plugins.
 
-## How federation works
+Angular's custom build pipeline docs call out tightly-coupled Module Federation as a niche reason to use a custom pipeline, and list the AnalogJS Vite plugin as the supported community option for building Angular through Vite directly.
 
-Analog compiles Angular 22 with Vite 8 and TypeScript 6.
-`withZephyr({ mfConfig })` registers the federation plugin.
-Vite registers lazy remotes one at a time. The host reads `zephyr-manifest.json` and assigns each deployed entry during registration.
-In development, the host uses the local entries in `host/src/remotes.ts`.
+Development ports:
 
-Each app declares its port and federation boundary in `vite.config.ts`.
-The workspace shares build settings in `storefront.config.ts` and compiler settings in `tsconfig.json`.
-The host uses `NgComponentOutlet` to pass one store and the selected design system to each region.
-If a remote fails, other regions stay available. A built-in v1.4 kit covers a design system outage.
+- Host: `http://localhost:5173`
+- Remote: `http://localhost:5174`
+- Remote entry: `http://localhost:5174/remoteEntry.js`
 
-## Test and deploy
-
-Run these checks in a second terminal while the development servers run.
+## Deploy
 
 ```bash
-pnpm typecheck
-pnpm exec playwright install chromium
-pnpm test
+pnpm build
 ```
 
-Set `HOST_URL` to the deployed host to test Zephyr instead.
-The tests cover remote entries, standalone apps, failure isolation, release changes, shopping and responsive layout.
+`pnpm build` builds the remote first, then the host. Zephyr Cloud deploys during each Vite build when `ZE_SERVER_TOKEN` is configured.
 
-Sign in to Zephyr or set `ZE_SERVER_TOKEN` in your build environment.
-Run `pnpm build` to check types and deploy the five remotes before the host.
-To deploy only the product remote, run `pnpm --filter angular_vite_product build`.
+## Learn More
+
+- [Angular Documentation](https://angular.dev)
+- [Angular application build system](https://angular.dev/tools/cli/build-system-migration)
+- [Angular custom build pipeline](https://angular.dev/ecosystem/custom-build-pipeline)
+- [Vite Documentation](https://vite.dev)
+- [Module Federation Documentation](https://module-federation.io)
+- [Zephyr Cloud Docs](https://docs.zephyr-cloud.io)

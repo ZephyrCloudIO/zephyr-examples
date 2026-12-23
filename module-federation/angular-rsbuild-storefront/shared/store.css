@@ -1,0 +1,44 @@
+@import '@fontsource/roboto-condensed/latin-700-italic.css';
+@import 'zephyr-examples-storefront/styles.css';
+@font-face {
+  font-family: Inter;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+.inspectbar b {
+  color: #fafafa;
+  margin: 0 auto 0 188px;
+}
+.campaign store-campaign > img {
+  height: 460px;
+}
+/* Boundary inspector: outlines stay inside the layout and never move content. */
+@media (max-width: 1240px) {
+  [data-inspect] .body,
+  [data-inspect] .rail {
+    row-gap: 48px;
+  }
+}
+@media (max-width: 860px) {
+  .campaign store-campaign > img,
+  .campaign figure img {
+    height: auto;
+  }
+}
+dialog pre {
+  font-size: 12px;
+  overflow: auto;
+  max-height: 52vh;
+  background: var(--deep);
+  padding: 12px;
+}
+
+/* Angular component hosts must not add grid or flex items to a remote. */
+store-hero, store-campaign, store-button, store-card {
+  display: contents;
+}
+dialog pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

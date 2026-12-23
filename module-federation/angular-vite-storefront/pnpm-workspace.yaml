@@ -1,0 +1,7 @@
+packages:
+  - host
+  - catalog
+  - product
+  - checkout
+  - account
+  - design
