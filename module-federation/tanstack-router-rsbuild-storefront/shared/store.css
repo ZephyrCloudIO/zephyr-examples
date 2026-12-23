@@ -1,0 +1,106 @@
+@import '@fontsource/roboto-condensed/latin-700-italic.css';
+@import 'zephyr-examples-storefront/styles.css';
+@font-face {
+  font-family: Inter;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* v1.4 obsidian + emerald. Any [data-ds="v2"] subtree resolves the v2.0 tokens instead. */
+[data-ds] {
+  --bg: #09090b;
+  --deep: #010101;
+  --surface: #111114;
+  --raised: #18181b;
+  --line: #27272a;
+  --hair: #ffffff14;
+  --text: #fafafa;
+  --soft: #a1a1aa;
+  --accent: #10b981;
+  --accent-text: #34d399;
+  --action: #10b981;
+  --on-action: #04130d;
+  --tint: #10b9811a;
+  --card-r: 14px;
+  --btn-r: 8px;
+  --field-r: 8px;
+}
+.inspectbar b {
+  color: #fafafa;
+  margin: 0 auto 0 188px;
+}
+/* Boundary inspector: outlines stay inside the layout and never move content. */
+@media (max-width: 1240px) {
+  [data-inspect] .body,
+  [data-inspect] .rail {
+    row-gap: 48px;
+  }
+}
+
+.route {
+  color: var(--text);
+  padding: 48px 32px;
+  min-height: 62vh;
+}
+.route .display {
+  font-size: clamp(36px, 5vw, 68px);
+  margin-bottom: 24px;
+}
+.single {
+  max-width: 660px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.single a,
+.entries a {
+  color: var(--accent-text);
+}
+.entries {
+  max-height: 52vh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  background: var(--deep);
+  border-radius: var(--field-r);
+  padding: 16px;
+}
+.entries div {
+  margin-top: 16px;
+}
+.entries code,
+.entries a {
+  display: block;
+  font-size: 12px;
+}
+.entries code {
+  color: var(--soft);
+}
+@media (max-width: 860px) {
+  .route {
+    padding-inline: 16px;
+  }
+}
+@media (max-width: 480px) {
+  .standalone {
+    padding: 16px;
+  }
+  .standalone .route {
+    padding-inline: 0;
+  }
+  .standalone .grid > div {
+    min-width: 0;
+  }
+  .standalone h2 {
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 360px) {
+  .step button {
+    width: 26px;
+  }
+  .line {
+    grid-template-columns: 48px 1fr auto;
+  }
+}

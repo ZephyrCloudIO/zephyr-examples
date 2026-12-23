@@ -161,6 +161,19 @@
     "path": "module-federation/tanstack-router-rsbuild"
   },
   {
+    "name": "TanStack Router + Rsbuild Module Federation Storefront",
+    "slug": "module-federation/tanstack-router-rsbuild-storefront",
+    "description": "NEVER LOCALHOST storefront with independent product, catalog, checkout, account and design system remotes",
+    "framework": "tanstack",
+    "bundler": "rsbuild",
+    "features": [
+      "module-federation",
+      "typescript"
+    ],
+    "complexity": "intermediate",
+    "path": "module-federation/tanstack-router-rsbuild-storefront"
+  },
+  {
     "name": "Tractor Store (Module Federation)",
     "slug": "module-federation/tractor-sample",
     "description": "Tractor Store micro-frontend sample with Rspack and Module Federation",

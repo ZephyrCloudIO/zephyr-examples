@@ -1,15 +1,15 @@
-import { mount } from '../../shared/mount';
-import { lazy } from 'react';
-import { createStoreRouter } from '../../shared/router';
-import App, { Catalog, Checkout } from './App';
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import { RouterProvider } from '@tanstack/react-router';
+import { router } from './router';
+import './styles.css';
 
-// The layout keeps the landing page mounted behind product dialogs.
-const router = createStoreRouter({
-  Layout: App,
-  Home: () => null,
-  Catalog,
-  ProductDetail: lazy(() => import('router_product/ProductDetail')),
-  Checkout,
-});
+const container = document.getElementById('root');
 
-mount(router);
+if (container) {
+  createRoot(container).render(
+    <React.StrictMode>
+      <RouterProvider router={router} />
+    </React.StrictMode>,
+  );
+}

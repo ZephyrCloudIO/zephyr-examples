@@ -31,6 +31,7 @@ Micro-frontend architecture with Module Federation, Zephyr's core value proposit
 | [React + Webpack Module Federation](module-federation/react-webpack) | react | webpack | intermediate |
 | [Server-Rendered Federated Remotes with Canary Releases](module-federation/ssr-runtime-remotes) | react | rsbuild | advanced |
 | [TanStack Router + Rsbuild Module Federation](module-federation/tanstack-router-rsbuild) | tanstack | rsbuild | intermediate |
+| [TanStack Router + Rsbuild Module Federation Storefront](module-federation/tanstack-router-rsbuild-storefront) | tanstack | rsbuild | intermediate |
 | [Tractor Store (Module Federation)](module-federation/tractor-sample) | react | rspack | advanced |
 
 ## Frameworks

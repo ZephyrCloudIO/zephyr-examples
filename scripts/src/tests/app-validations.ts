@@ -236,6 +236,14 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
     uniqueText: ["Design system · Rsbuild", "Obsidian Emerald", "Aurora Precision"],
     required: true,
   },
+  "tanstack-router-rsbuild-host": {
+    uniqueText: ["TanStack Router + Rsbuild", "Zephyr Shop"],
+    required: true,
+  },
+  "tanstack-router-rsbuild-catalog": {
+    uniqueText: ["Catalog remote", "Edge Hoodie"],
+    required: true,
+  },
   "ssr-runtime-remotes-host": {
     uniqueText: ["Zephyr SSR Runtime Remotes", "Trail running shoe"],
     required: true,
