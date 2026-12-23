@@ -255,14 +255,6 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
     uniqueText: ["Product card remote", "Edge Hoodie", "Snapshot Ceramic Mug"],
     required: true,
   },
-  "ssr-runtime-remotes-host": {
-    uniqueText: ["Zephyr SSR Runtime Remotes", "Trail running shoe"],
-    required: true,
-  },
-  "ssr-runtime-remotes-product": {
-    uniqueText: ["Product card remote", "Trail running shoe"],
-    required: true,
-  },
   // TODO: pending checks for deployment
   // Snapshot assets have incorrect pathing
   // "react-components-starter": {

@@ -6,18 +6,6 @@
   font-weight: 100 900;
   font-display: swap;
 }
-.inspectbar b {
-  color: #fafafa;
-  margin: 0 auto 0 172px;
-}
-/* Boundary inspector: outlines stay inside the layout and never move content. */
-dialog pre {
-  font-size: 12px;
-  overflow: auto;
-  max-height: 52vh;
-  background: var(--deep);
-  padding: 12px;
-}
 
 .card[data-build='candidate'] {
   display: flex;
@@ -90,10 +78,6 @@ dialog pre {
 #release form .btn:not(.main) {
   background: var(--raised);
   color: var(--text);
-}
-dialog pre {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
 }
 
 @media (max-width: 860px) {

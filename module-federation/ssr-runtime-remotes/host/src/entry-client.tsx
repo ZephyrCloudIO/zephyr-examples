@@ -1,61 +1,70 @@
-import { createInstance } from '@module-federation/runtime';
 import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
+import { fixedOrigins, names, type RemoteName } from '../../shared/remotes';
 import { App } from './App';
-import { HOST_NAME, sharedReact, type ProductCardModule } from './federation';
+import { createStoreRuntime, loadContainer, type Modules } from './federation';
 import { RENDER_INFO_ID, type RenderInfo } from './render-info';
-// Styles are imported here, not in App.tsx, so server code never imports CSS.
-import './index.css';
+import { cohortFor, rolloutPercent } from './rollout';
+import '../../shared/store.css';
 
-declare const __PRODUCT_REMOTE_URL__: string;
+declare const __BUILDS__: Record<RemoteName, { url: string }> & { candidate?: { url: string } };
 
-const root = document.getElementById('root')!;
-const serialized = document.getElementById(RENDER_INFO_ID)?.textContent;
-
-/** Loads `product/ProductCard` from the browser build of one exact remote build. */
-async function loadProductCard(remoteOrigin: string) {
-  const federation = createInstance({
-    name: HOST_NAME,
-    remotes: [{ name: 'product', entry: `${remoteOrigin}/mf-manifest.json` }],
-    shared: sharedReact,
-  });
-  const module = await federation.loadRemote<ProductCardModule>('product/ProductCard');
-  if (!module) throw new Error(`product/ProductCard is missing from ${remoteOrigin}`);
-  return module.default;
+// The browser demo can select only the two product builds pinned by Vite.
+function browserInfo(): RenderInfo {
+  const query = new URLSearchParams(location.search);
+  const builds = __BUILDS__;
+  const requested = query.get('bucket');
+  const bucket = requested && /^\d{1,2}$/.test(requested) ? Number(requested) : 12;
+  const percent = builds.candidate ? rolloutPercent(query.get('percent')) : 0;
+  const preview = !!builds.candidate && query.get('preview') === 'candidate';
+  const cohort = cohortFor(bucket, percent, preview);
+  return {
+    runtime: 'Browser only',
+    hostOrigin: location.origin,
+    origins: fixedOrigins(builds),
+    unavailable: [],
+    cohort,
+    bucket,
+    percent,
+    preview,
+    release: import.meta.env.DEV ? 'development build' : `${cohort} build`,
+    remoteOrigin: cohort === 'candidate' ? builds.candidate!.url : builds.product.url,
+  };
 }
 
 async function start() {
-  if (serialized) {
-    // Served by our SSR server: load the product card build the server rendered,
-    // then adopt the existing markup.
-    const info = JSON.parse(serialized) as RenderInfo;
-    const ProductCard = info.remoteOrigin ? await loadProductCard(info.remoteOrigin) : null;
-    hydrateRoot(
-      root,
-      <StrictMode>
-        <App info={info} ProductCard={ProductCard} />
-      </StrictMode>
-    );
-  } else {
-    // Opened straight from the Zephyr URL: render in the browser, with the product
-    // card build this host was built with.
-    const info: RenderInfo = {
-      runtime: 'Browser only (no server render)',
-      cohort: null,
-      release: 'build-time version',
-      remoteOrigin: __PRODUCT_REMOTE_URL__,
-      renderedAt: new Date().toISOString(),
-      path: location.pathname,
-    };
-    const ProductCard = await loadProductCard(__PRODUCT_REMOTE_URL__);
-    createRoot(root).render(
-      <StrictMode>
-        <App info={info} ProductCard={ProductCard} />
-      </StrictMode>
-    );
-  }
+  const root = document.getElementById('root')!;
+  const serialized = document.getElementById(RENDER_INFO_ID)?.textContent;
+  const info: RenderInfo = serialized ? JSON.parse(serialized) : browserInfo();
+  const runtime = createStoreRuntime();
+  const entries = await Promise.all(
+    names.map(async key => {
+      const origin = key === 'product' ? info.remoteOrigin : info.origins[key];
+      if (!origin || info.unavailable.includes(key)) return [key, undefined];
+      try {
+        return [key, await loadContainer(runtime, key, origin)];
+      } catch (error) {
+        console.warn(`Cannot load ${key}:`, error);
+        return [key, undefined];
+      }
+    })
+  );
+  const modules = Object.fromEntries(entries) as Partial<Modules>;
+  const missing = names.filter(key => !modules[key]);
+  // Never hydrate different markup if a remote failed between SSR and startup.
+  const clientFallback = !!serialized && missing.length !== info.unavailable.length;
+  const app = (
+    <StrictMode>
+      <App
+        info={{ ...info, unavailable: missing, clientFallback }}
+        modules={modules}
+        browserDemo={!serialized}
+      />
+    </StrictMode>
+  );
+
+  if (serialized && !clientFallback) hydrateRoot(root, app);
+  else createRoot(root).render(app);
 }
 
-// If the remote can't load, the server-rendered page stays as it is, just not
-// interactive.
-start().catch((error: unknown) => console.error('Could not start the page:', error));
+void start();

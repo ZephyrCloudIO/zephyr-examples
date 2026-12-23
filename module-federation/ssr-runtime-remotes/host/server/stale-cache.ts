@@ -1,24 +1,11 @@
-/**
- * Keeps answers from Zephyr for a few seconds, and keeps the last good answer for
- * as long as Zephyr can't be reached, so an outage doesn't take pages down:
- *
- * - A value is fresh for `ttlMs`. After that, the next request starts one refresh
- *   in the background, and every request keeps getting the cached value meanwhile.
- * - A failed refresh logs a warning, keeps the last good value, and tries again
- *   `ttlMs` later.
- * - Only a request with nothing cached waits for Zephyr, so only it can fail. A
- *   server that starts during an outage has nothing to fall back to.
- *
- * These are HTTP's `stale-while-revalidate` and `stale-if-error`, done in memory.
- */
+// Only the stable and candidate selectors use this cache. After the TTL, serve
+// the last working build while a single request refreshes the selector.
 export class StaleCache<T> {
   readonly #entries = new Map<string, Entry<T>>();
   readonly #ttlMs: number;
-  readonly #maxEntries: number;
 
-  constructor(ttlMs: number, maxEntries = 100) {
+  constructor(ttlMs: number) {
     this.#ttlMs = ttlMs;
-    this.#maxEntries = maxEntries;
   }
 
   get(key: string, load: () => Promise<T>): Promise<T> {
@@ -26,10 +13,6 @@ export class StaleCache<T> {
     if (!entry) {
       entry = { expiresAt: 0 };
       this.#entries.set(key, entry);
-      // Keys can come from requests, so keep memory bounded: drop the oldest key.
-      if (this.#entries.size > this.#maxEntries) {
-        this.#entries.delete(this.#entries.keys().next().value!);
-      }
     }
 
     if (!entry.pending && entry.expiresAt <= Date.now()) {

@@ -148,20 +148,6 @@
     "path": "module-federation/ssr-runtime-remotes"
   },
   {
-    "name": "Server-Rendered Federated Remotes with Canary Releases Storefront",
-    "slug": "module-federation/ssr-runtime-remotes-storefront",
-    "description": "NEVER LOCALHOST storefront with independent product, catalog, checkout, account and design system remotes",
-    "framework": "react",
-    "bundler": "rsbuild",
-    "features": [
-      "module-federation",
-      "ssr",
-      "typescript"
-    ],
-    "complexity": "advanced",
-    "path": "module-federation/ssr-runtime-remotes-storefront"
-  },
-  {
     "name": "TanStack Router + Rsbuild Module Federation",
     "slug": "module-federation/tanstack-router-rsbuild",
     "description": "Type-safe TanStack Router host lazy-loading federated route components with Rsbuild, deployed with Zephyr Cloud",
