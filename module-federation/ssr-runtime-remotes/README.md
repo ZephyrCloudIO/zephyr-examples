@@ -11,6 +11,7 @@ complexity: advanced
 # Server-Rendered Federated Remotes with Canary Releases
 
 The host and remotes import shared views, styles and product photos from [zephyr-examples-storefront](https://www.npmjs.com/package/zephyr-examples-storefront).
+[The host](host/src/App.tsx) uses the shared footer. Fastify still selects the product remote for each request.
 
 The NEVER LOCALHOST store loads five independent Module Federation remotes from Zephyr.
 Fastify chooses a product release for each visitor and renders the store on the server.

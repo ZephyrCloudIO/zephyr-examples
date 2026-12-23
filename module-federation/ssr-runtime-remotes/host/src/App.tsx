@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   Dialog,
   StoreToolbar,
+  StoreFooter,
   useChannels,
   type DesignMode,
   StoreLogo,
@@ -133,40 +134,14 @@ export function App({
       <Remote name="catalog" id="campaign" className="campaign" ui={catalog}>
         {listing && <listing.Campaign group={campaign} portrait={products[2].looks[0]} />}
       </Remote>
-      <footer className="remote flush" data-region="host">
-        <Tag name="host" version={host.version} />
-        <div className="cols">
-          <div>
-            <StoreLogo src="/zephyr.svg" />
-            <p>NEVER LOCALHOST · Drop 04</p>
-          </div>
-          <div>
-            <h3>Shop</h3>
-            {['Apparel', 'Desk Hardware', 'Accessories'].map(item => (
-              <a href="#products" key={item} onClick={() => setCategory(item)}>
-                {item}
-              </a>
-            ))}
-          </div>
-          <div>
-            <h3>Collection</h3>
-            <a href="#campaign">Lookbook</a>
-            <a href="#cart">Your cart</a>
-            <a href="#account">Account</a>
-          </div>
-          <div>
-            <h3>Federation</h3>
-            <a href="#top" onClick={compose}>
-              Boundary inspector
-            </a>
-            <a href="#account">Release channels</a>
-            <a href="#release">Product card release</a>
-            <a href="https://github.com/ZephyrCloudIO/zephyr-examples/tree/main/module-federation/ssr-runtime-remotes">
-              View source
-            </a>
-          </div>
-        </div>
-      </footer>
+      <StoreFooter
+        tag={<Tag name="host" version={host.version} />}
+        logo={<StoreLogo src="/zephyr.svg" />}
+        source="https://github.com/ZephyrCloudIO/zephyr-examples/tree/main/module-federation/ssr-runtime-remotes"
+        compose={compose}
+        setCategory={setCategory}
+        releaseLink
+      />
 
       {config && (
         <Dialog title="Federation config" close={() => setConfig(false)}>

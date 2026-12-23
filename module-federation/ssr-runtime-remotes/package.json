@@ -28,7 +28,7 @@
     "@fontsource/roboto-condensed": "^5.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "zephyr-examples-storefront": "0.2.0"
+    "zephyr-examples-storefront": "0.3.0"
   },
   "devDependencies": {
     "@module-federation/rsbuild-plugin": "^2.9.7",
