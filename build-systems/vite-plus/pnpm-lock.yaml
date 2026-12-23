@@ -50,6 +50,9 @@ importers:
       react-dom:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
+      zephyr-examples-storefront:
+        specifier: 0.1.0
+        version: 0.1.0(react@19.3.1)
 
   apps/catalog:
     dependencies:
@@ -62,6 +65,9 @@ importers:
       react-dom:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
+      zephyr-examples-storefront:
+        specifier: 0.1.0
+        version: 0.1.0(react@19.3.1)
 
   apps/checkout:
     dependencies:
@@ -74,6 +80,9 @@ importers:
       react-dom:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
+      zephyr-examples-storefront:
+        specifier: 0.1.0
+        version: 0.1.0(react@19.3.1)
 
   apps/design:
     dependencies:
@@ -86,6 +95,9 @@ importers:
       react-dom:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
+      zephyr-examples-storefront:
+        specifier: 0.1.0
+        version: 0.1.0(react@19.3.1)
 
   apps/host:
     dependencies:
@@ -101,6 +113,9 @@ importers:
       react-dom:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
+      zephyr-examples-storefront:
+        specifier: 0.1.0
+        version: 0.1.0(react@19.3.1)
 
   apps/product:
     dependencies:
@@ -113,6 +128,9 @@ importers:
       react-dom:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
+      zephyr-examples-storefront:
+        specifier: 0.1.0
+        version: 0.1.0(react@19.3.1)
 
   packages/gear:
     dependencies:
@@ -128,6 +146,9 @@ importers:
       react-dom:
         specifier: ^19.0.0
         version: 19.3.1(react@19.3.1)
+      zephyr-examples-storefront:
+        specifier: 0.1.0
+        version: 0.1.0(react@19.3.1)
 
 packages:
 
@@ -1664,6 +1685,20 @@ packages:
   zephyr-edge-contract@1.11.1:
     resolution: {integrity: sha512-zm751TI/D/Ojf6ki3L+ZhJT+vesYh6KKv2NbQq7ulgRpZjrLtTJxTDm/bnIAcBD9plDJEYy/UiEe09A4tVrx/Q==}
 
+  zephyr-examples-storefront@0.1.0:
+    resolution: {integrity: sha512-wnoVLIQomK/1fCgqBBTkz4hK5puRPsX/k2/4AfzkS/0YgbBqnm3tnji+YUNZFdezMiPxv8Tex7FWd9ub0hseCQ==}
+    peerDependencies:
+      '@angular/common': '>=20 <23'
+      '@angular/core': '>=20 <23'
+      react: ^19.0.0
+    peerDependenciesMeta:
+      '@angular/common':
+        optional: true
+      '@angular/core':
+        optional: true
+      react:
+        optional: true
+
 snapshots:
 
   '@babel/code-frame@7.29.20':
@@ -2842,3 +2877,7 @@ snapshots:
       - supports-color
 
   zephyr-edge-contract@1.11.1: {}
+
+  zephyr-examples-storefront@0.1.0(react@19.3.1):
+    optionalDependencies:
+      react: 19.3.1

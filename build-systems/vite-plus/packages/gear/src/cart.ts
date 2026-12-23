@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { Line, Product } from "./contracts";
-import { products } from "./products";
+import { products } from "zephyr-examples-storefront/catalog";
 
 const initial: Line[] = [
   { product: products[0], option: "M", quantity: 2 },

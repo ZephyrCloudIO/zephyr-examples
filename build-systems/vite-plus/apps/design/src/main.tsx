@@ -1,5 +1,5 @@
 import { renderRemote } from "@store/gear/standalone";
-import { products } from "@store/gear/products";
+import { products } from "zephyr-examples-storefront/catalog";
 import v1 from "./v1";
 import v2 from "./v2";
 

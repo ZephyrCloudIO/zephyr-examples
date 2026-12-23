@@ -170,7 +170,7 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
     uniqueText: ["The Model Store", "Tractor"],
   },
 
-  // Vite+ workspace
+  // Other
   "vite-plus-host": {
     uniqueText: ["Zephyr Store", "Sub-ms Mechanical Keyboard", "Frequently Federated Together", "Your Cart", "Release channels"],
     required: true,
@@ -195,8 +195,6 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
     uniqueText: ["Design system · Vite+", "Obsidian Emerald", "Aurora Precision"],
     required: true,
   },
-
-  // Other
   "vite-host": {
     uniqueText: ["Zephyr Store", "Edge Hoodie", "Frequently Federated Together", "Your Cart", "Release channels"],
   },

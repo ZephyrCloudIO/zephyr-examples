@@ -10,6 +10,8 @@ complexity: advanced
 
 # NEVER LOCALHOST · Vite+ and Module Federation
 
+The storefront imports its views, catalog, styles and photos from [zephyr-examples-storefront](https://www.npmjs.com/package/zephyr-examples-storefront). The project runs on its own after you copy this directory.
+
 > Use Vite+ to build and deploy five independent React remotes before their storefront host with Zephyr Cloud.
 
 The channel controls simulate design changes in this tab. They do not change Zephyr tags, environments or deployments.
@@ -43,7 +45,7 @@ Vite+ runs the apps in parallel during development. Each app has its own Vite co
 | `apps/account`  | 7444       | Profile and release channels                                  |
 | `apps/design`   | 7445       | Versioned buttons, cards and the v2.0 design tokens           |
 
-The apps import TypeScript contracts, photos, product data and fallback styles from the local `@store/gear` package at build time.
+The apps import project configuration, cart helpers and fallback styles from the local `@store/gear` package at build time.
 The host loads the five remotes at runtime. Each remote also has a standalone page.
 The [federation definitions](federation.ts) supply the module names and ports to the build, inspector and tests.
 

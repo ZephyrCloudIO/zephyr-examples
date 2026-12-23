@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { products } from "@store/gear/products";
+import { products } from "zephyr-examples-storefront/catalog";
 import { renderRemote, ui } from "@store/gear/standalone";
 import Catalog from "./Catalog";
 
