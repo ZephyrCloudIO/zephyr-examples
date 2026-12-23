@@ -5,18 +5,26 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && vite build --config vite.server.config.ts",
+    "dev:server": "tsx watch --env-file-if-exists=.env server/fastify.ts",
+    "build": "pnpm build:client && tsc --noEmit && pnpm build:server",
+    "build:client": "vite build",
+    "build:server": "vite build --config vite.server.config.ts",
     "start": "node --env-file-if-exists=.env dist-server/server.mjs"
   },
   "dependencies": {
-    "@module-federation/runtime": "^2.9.7",
-    "fastify": "^5.12.10",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "@module-federation/runtime": "^2.9.2",
+    "fastify": "^5.12.6",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^6.3.1",
-    "vite": "^8.4.5",
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "@vitejs/plugin-react": "^5.1.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.1.12",
     "vite-plugin-zephyr": "latest"
   }
 }

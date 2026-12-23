@@ -220,7 +220,7 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
     uniqueText: ["Catalog remote", "Edge Hoodie"],
     required: true,
   },
-  "ssr-runtime-remotes-host": {
+  "ssr-store-host": {
     uniqueText: [
       "Browser only",
       "See How Remotes Compose",
@@ -235,24 +235,32 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
     ],
     required: true,
   },
-  "ssr-runtime-remotes-catalog": {
+  "ssr-store-catalog": {
     uniqueText: ["Catalog · Rsbuild", "Edge Hoodie", "Federation Field Jacket"],
     required: true,
   },
-  "ssr-runtime-remotes-account": {
+  "ssr-store-account": {
     uniqueText: ["Account · Rsbuild", "Ada Park", "Release channels"],
     required: true,
   },
-  "ssr-runtime-remotes-checkout": {
+  "ssr-store-checkout": {
     uniqueText: ["Checkout · Rsbuild", "Your Cart", "Proceed to Checkout"],
     required: true,
   },
-  "ssr-runtime-remotes-design-system": {
+  "ssr-store-design-system": {
     uniqueText: ["Design system · Rsbuild", "Obsidian Emerald", "Aurora Precision"],
     required: true,
   },
-  "ssr-runtime-remotes-product": {
+  "ssr-store-product": {
     uniqueText: ["Product card remote", "Edge Hoodie", "Snapshot Ceramic Mug"],
+    required: true,
+  },
+  "ssr-runtime-remotes-host": {
+    uniqueText: ["Zephyr SSR Runtime Remotes", "Trail running shoe"],
+    required: true,
+  },
+  "ssr-runtime-remotes-product": {
+    uniqueText: ["Product card remote", "Trail running shoe"],
     required: true,
   },
   // TODO: pending checks for deployment

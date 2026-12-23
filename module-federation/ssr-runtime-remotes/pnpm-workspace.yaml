@@ -1,9 +1,5 @@
 packages:
-  - catalog
-  - product
-  - checkout
-  - account
-  - design-system
+  - remote
   - host
 
 # Fails if trusted package stops being trusted
@@ -14,3 +10,7 @@ trustPolicyIgnoreAfter: 10080
 minimumReleaseAge: 1440
 # no git/tarball dependencies, only from trusted registry
 blockExoticSubdeps: true
+
+# Vite and tsx need esbuild's install script, which pnpm 11 blocks by default.
+allowBuilds:
+  esbuild: true

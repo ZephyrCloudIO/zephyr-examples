@@ -1,0 +1,114 @@
+@import '@fontsource/roboto-condensed/latin-700-italic.css';
+@import 'zephyr-examples-storefront/styles.css';
+@font-face {
+  font-family: Inter;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+.inspectbar b {
+  color: #fafafa;
+  margin: 0 auto 0 172px;
+}
+/* Boundary inspector: outlines stay inside the layout and never move content. */
+dialog pre {
+  font-size: 12px;
+  overflow: auto;
+  max-height: 52vh;
+  background: var(--deep);
+  padding: 12px;
+}
+
+.card[data-build='candidate'] {
+  display: flex;
+  flex-direction: column;
+}
+.card[data-build='candidate'] img {
+  aspect-ratio: 4 / 3;
+}
+.quick {
+  position: relative;
+  margin: auto 10px 10px;
+  padding: 10px 4px;
+  border-radius: var(--btn-r);
+  background: var(--tint);
+  color: var(--accent-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+.quick:hover {
+  background: var(--action);
+  color: var(--on-action);
+}
+.standalone .recs {
+  margin-top: 32px;
+}
+@media (max-width: 680px) {
+  .standalone > .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+#release {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 32px 48px;
+}
+#release p {
+  margin: 4px 0;
+}
+#release form,
+#release label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+}
+#release form .btn {
+  width: auto;
+}
+#release label {
+  color: var(--soft);
+}
+#release input {
+  width: 64px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  background: var(--deep);
+  color: var(--text);
+  border-radius: var(--field-r);
+}
+#release a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 13px;
+}
+#release form .btn:not(.main) {
+  background: var(--raised);
+  color: var(--text);
+}
+dialog pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 860px) {
+  #release {
+    margin-inline: 20px;
+  }
+  [data-inspect] .body {
+    padding-bottom: 48px;
+  }
+  #release form .btn {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 480px) {
+  #release {
+    margin-inline: 16px;
+  }
+}
