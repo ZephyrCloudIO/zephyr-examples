@@ -7,9 +7,11 @@ type Props = {
   children: ReactNode;
   id?: string;
   className?: string;
+  route?: boolean;
+  retry?: () => Promise<void> | undefined;
 };
 
-class Boundary extends Component<Pick<Props, 'name' | 'children'>> {
+class Boundary extends Component<Pick<Props, 'name' | 'children' | 'retry'>> {
   state = { failed: false };
   static getDerivedStateFromError() {
     return { failed: true };
@@ -19,7 +21,14 @@ class Boundary extends Component<Pick<Props, 'name' | 'children'>> {
       return (
         <div className="none" role="alert">
           The {this.props.name} remote is unavailable.{' '}
-          <button onClick={() => window.location.reload()}>Reload page</button>
+          <button
+            onClick={async () => {
+              await this.props.retry?.();
+              this.setState({ failed: false });
+            }}
+          >
+            Retry
+          </button>
         </div>
       );
     return this.props.children;
@@ -34,13 +43,17 @@ export function Tag({ name, version }: { name: Region | 'host'; version: Version
   );
 }
 
-export function Remote({ name, version, id, className = '', children }: Props) {
+export function Remote({ name, version, id, className = '', route, retry, children }: Props) {
   return (
     <section id={id} data-region={name} data-ds={version} className={'remote ' + className}>
       <Tag name={name} version={version} />
-      <Boundary name={name}>
-        <Suspense fallback={<p role="status">Loading {name}…</p>}>{children}</Suspense>
-      </Boundary>
+      {route ? (
+        children
+      ) : (
+        <Boundary name={name} retry={retry}>
+          <Suspense fallback={<p role="status">Loading {name}…</p>}>{children}</Suspense>
+        </Boundary>
+      )}
     </section>
   );
 }

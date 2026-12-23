@@ -10,7 +10,6 @@ import {
   type RouteComponent,
 } from '@tanstack/react-router';
 import { createContext, use, type ComponentType } from 'react';
-import type { useCart } from 'zephyr-examples-storefront/react';
 import {
   Button,
   Card,
@@ -20,6 +19,7 @@ import {
   type Kit,
   type RecommendationsProps as CatalogProps,
   type Region,
+  type useCart,
 } from 'zephyr-examples-storefront/react';
 import { products } from 'zephyr-examples-storefront/catalog';
 import { Remote } from './Remote';
@@ -28,12 +28,14 @@ export const v1: Kit = { version: 'v1', Button, Card };
 export const CartContext = createContext<ReturnType<typeof useCart> | null>(null);
 export const KitContext = createContext<(region: Region) => Kit>(() => v1);
 
+type View<Props> = ComponentType<Props> & { preload?: () => Promise<void> | undefined };
+
 type Routes = {
   Layout: RouteComponent;
   Home: RouteComponent;
-  Catalog: ComponentType<CatalogProps>;
-  ProductDetail: ComponentType<DetailProps>;
-  Checkout: ComponentType<CheckoutProps>;
+  Catalog: View<CatalogProps>;
+  ProductDetail: View<DetailProps>;
+  Checkout: View<CheckoutProps>;
 };
 
 export function createStoreRouter(
@@ -61,12 +63,15 @@ export function createStoreRouter(
   const list = createRoute({
     getParentRoute: () => root,
     path: '/products',
+    loader: async () => {
+      await Catalog.preload?.();
+    },
     component: function ProductsRoute() {
       const ui = use(KitContext)('catalog');
       const navigate = list.useNavigate();
       return (
         <main className="route">
-          <Remote name="catalog" id="products" version={ui.version}>
+          <Remote route name="catalog" id="products" version={ui.version}>
             <h1 className="display">Shop the Drop</h1>
             <Catalog
               ui={ui}
@@ -88,6 +93,9 @@ export function createStoreRouter(
       if (!product) throw notFound();
       return { product };
     },
+    loader: async () => {
+      await ProductDetail.preload?.();
+    },
     component: function DetailRoute() {
       const { product } = detail.useRouteContext();
       const cart = use(CartContext)!;
@@ -96,7 +104,7 @@ export function createStoreRouter(
       const router = useRouter();
       const quickView = useLocation({ select: location => location.state.quickView });
       const content = (
-        <Remote name="product" version={ui.version}>
+        <Remote route name="product" version={ui.version}>
           <ProductDetail
             key={product.id}
             product={product}
@@ -115,9 +123,12 @@ export function createStoreRouter(
       // Landing-page clicks open a route-backed dialog. Direct links render a full page.
       if (quickView)
         return (
-          <Dialog title={product.name} close={() => router.history.back()}>
-            {content}
-          </Dialog>
+          <>
+            <Home />
+            <Dialog title={product.name} close={() => router.history.back()}>
+              {content}
+            </Dialog>
+          </>
         );
       return (
         <main className="route single">
@@ -131,12 +142,15 @@ export function createStoreRouter(
   const checkout = createRoute({
     getParentRoute: () => root,
     path: '/checkout',
+    loader: async () => {
+      await Checkout.preload?.();
+    },
     component: function CheckoutRoute() {
       const cart = use(CartContext)!;
       const ui = use(KitContext)('checkout');
       return (
         <main className="route single">
-          <Remote name="checkout" id="cart" className="panel" version={ui.version}>
+          <Remote route name="checkout" id="cart" className="panel" version={ui.version}>
             <Checkout {...cart} ui={ui} />
           </Remote>
           <Link to="/products">Continue shopping →</Link>
@@ -149,6 +163,22 @@ export function createStoreRouter(
     routeTree: root.addChildren([home, list, detail, checkout]),
     history,
     scrollRestoration: true,
+    defaultPreload: 'intent',
+    defaultPendingComponent: () => <p role="status">Loading page…</p>,
+    defaultErrorComponent: function RouteError({ reset }) {
+      const path = useLocation({ select: location => location.pathname });
+      async function retry() {
+        const view =
+          path === '/checkout' ? Checkout : path === '/products' ? Catalog : ProductDetail;
+        await view.preload?.();
+        reset();
+      }
+      return (
+        <div role="alert">
+          Page unavailable. <button onClick={retry}>Retry</button>
+        </div>
+      );
+    },
   });
 }
 

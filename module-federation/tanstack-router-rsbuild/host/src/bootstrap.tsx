@@ -1,14 +1,16 @@
+import { retryable } from './remote';
 import { mount } from '../../shared/mount';
-import { lazy } from 'react';
+import { lazyRouteComponent } from '@tanstack/react-router';
 import { createStoreRouter } from '../../shared/router';
-import App, { Catalog, Checkout } from './App';
+import App, { Catalog, Checkout, Home } from './App';
 
-// The layout keeps the landing page mounted behind product dialogs.
 const router = createStoreRouter({
   Layout: App,
-  Home: () => null,
+  Home,
   Catalog,
-  ProductDetail: lazy(() => import('router_product/ProductDetail')),
+  ProductDetail: lazyRouteComponent(
+    retryable('router_product/ProductDetail', () => import('router_product/ProductDetail'))
+  ),
   Checkout,
 });
 

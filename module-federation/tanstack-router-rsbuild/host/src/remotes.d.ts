@@ -1,9 +1,9 @@
 declare module 'router_catalog/Catalog' {
-  const component: React.ComponentType<import('zephyr-examples-storefront/react').RecommendationsProps>;
+  const component: React.FC<import('zephyr-examples-storefront/react').RecommendationsProps>;
   export default component;
 }
 declare module 'router_catalog/Hero' {
-  const component: React.ComponentType<import('zephyr-examples-storefront/react').HeroProps>;
+  const component: React.FC<import('zephyr-examples-storefront/react').HeroProps>;
   export default component;
 }
 declare module 'router_catalog/Campaign' {

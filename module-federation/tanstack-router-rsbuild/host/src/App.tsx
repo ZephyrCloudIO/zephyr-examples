@@ -1,4 +1,5 @@
-import { lazy, use, useEffect, useState } from 'react';
+import { retryable } from './remote';
+import { createContext, use, useEffect, useState } from 'react';
 import {
   Dialog,
   StoreToolbar,
@@ -9,19 +10,31 @@ import {
   type Region,
   type Version,
 } from 'zephyr-examples-storefront/react';
-import { Link, Outlet, useLocation, useNavigate } from '@tanstack/react-router';
+import { lazyRouteComponent, Link, Outlet, useNavigate } from '@tanstack/react-router';
 import { CartContext, KitContext, v1 } from '../../shared/router';
 import { products, campaign } from 'zephyr-examples-storefront/catalog';
 import logo from 'zephyr-examples-storefront/assets/zephyr.svg';
 import { FederationConfig } from './FederationConfig';
 import { Remote, Tag } from '../../shared/Remote';
 
-const Hero = lazy(() => import('router_catalog/Hero'));
-export const Catalog = lazy(() => import('router_catalog/Catalog'));
-const Campaign = lazy(() => import('router_catalog/Campaign'));
-const Recommendations = lazy(() => import('router_product/Recommendations'));
-export const Checkout = lazy(() => import('router_checkout/Checkout'));
-const Account = lazy(() => import('router_account/Account'));
+const Hero = lazyRouteComponent(
+  retryable('router_catalog/Hero', () => import('router_catalog/Hero'))
+);
+export const Catalog = lazyRouteComponent(
+  retryable('router_catalog/Catalog', () => import('router_catalog/Catalog'))
+);
+const Campaign = lazyRouteComponent(
+  retryable('router_catalog/Campaign', () => import('router_catalog/Campaign'))
+);
+const Recommendations = lazyRouteComponent(
+  retryable('router_product/Recommendations', () => import('router_product/Recommendations'))
+);
+export const Checkout = lazyRouteComponent(
+  retryable('router_checkout/Checkout', () => import('router_checkout/Checkout'))
+);
+const Account = lazyRouteComponent(
+  retryable('router_account/Account', () => import('router_account/Account'))
+);
 
 const recommended = [products[1], products[3], products[4], products[5]];
 
@@ -41,16 +54,6 @@ export default function App() {
   const [config, setConfig] = useState(false);
   const [mode, setMode] = useState<DesignMode>('v1');
   const navigate = useNavigate();
-  const landing = useLocation({ select: loc => loc.pathname === '/' || loc.state.quickView });
-  function open(item: Product) {
-    void navigate({
-      to: '/products/$productId',
-      params: { productId: item.id },
-      state: { quickView: true },
-      search: true,
-      resetScroll: false,
-    });
-  }
   const [kits, setKits] = useState<Record<Version, Kit> | null>();
   const cart = use(CartContext)!;
   const { channels, release } = useChannels();
@@ -66,10 +69,10 @@ export default function App() {
     return kits?.[version] ?? v1;
   }
   const host = kit().version;
-  const catalog = kit('catalog'),
-    product = kit('product'),
-    checkout = kit('checkout'),
-    account = kit('account');
+  function changeChannel(...args: Parameters<typeof release>) {
+    release(...args);
+    setMode('split');
+  }
   function compose() {
     setInspect(true);
     setMode('split');
@@ -90,11 +93,19 @@ export default function App() {
           navigation={
             <>
               <Link to="/products">Shop</Link>
-              <Link to="/" hash="campaign">Lookbook</Link>
-              <Link to="/" hash="account">Account</Link>
+              <Link to="/" hash="campaign">
+                Lookbook
+              </Link>
+              <Link to="/" hash="account">
+                Account
+              </Link>
             </>
           }
-          cartLink={content => <Link className="pill" to="/checkout">{content}</Link>}
+          cartLink={content => (
+            <Link className="pill" to="/checkout">
+              {content}
+            </Link>
+          )}
           onSearch={() => {
             const input = document.querySelector<HTMLInputElement>('#products input');
             if (input) input.focus();
@@ -108,43 +119,10 @@ export default function App() {
         )}
       </header>
 
-      {landing && (
-        <>
-          <Remote name="catalog" className="hero flush" version={catalog.version}>
-            <Hero product={products[0]} compose={compose} ui={catalog} />
-          </Remote>
-          <div className="body">
-            <main className="main">
-              <Remote name="catalog" id="products" version={catalog.version}>
-                <Catalog products={products} open={open} ui={catalog} />
-              </Remote>
-              <Remote name="product" className="recs" version={product.version}>
-                <Recommendations products={recommended} open={open} ui={product} />
-              </Remote>
-            </main>
-            <aside className="rail">
-              <Remote name="checkout" id="cart" className="panel" version={checkout.version}>
-                <Checkout {...cart} ui={checkout} />
-              </Remote>
-              <Remote name="account" id="account" className="panel" version={account.version}>
-                <Account
-                  channels={channels}
-                  ui={account}
-                  release={(name, channel) => {
-                    release(name, channel);
-                    setMode('split');
-                  }}
-                />
-              </Remote>
-            </aside>
-          </div>
-          <Remote name="catalog" id="campaign" className="campaign" version={catalog.version}>
-            <Campaign group={campaign} portrait={products[2].looks[0]} />
-          </Remote>
-        </>
-      )}
       <KitContext value={kit}>
-        <Outlet />
+        <HomeContext value={{ compose, channels, release: changeChannel }}>
+          <Outlet />
+        </HomeContext>
       </KitContext>
       <footer className="remote flush" data-region="host">
         <Tag name="host" version={host} />
@@ -196,5 +174,74 @@ export default function App() {
         </Dialog>
       )}
     </div>
+  );
+}
+
+const HomeContext = createContext<
+  (ReturnType<typeof useChannels> & { compose: () => void }) | null
+>(null);
+
+export function Home() {
+  const { compose, channels, release } = use(HomeContext)!;
+  const kit = use(KitContext);
+  const cart = use(CartContext)!;
+  const navigate = useNavigate();
+  function open(item: Product) {
+    void navigate({
+      to: '/products/$productId',
+      params: { productId: item.id },
+      state: { quickView: true },
+      search: true,
+      resetScroll: false,
+    });
+  }
+  const catalog = kit('catalog'),
+    product = kit('product'),
+    checkout = kit('checkout'),
+    account = kit('account');
+  return (
+    <>
+      <Remote retry={Hero.preload} name="catalog" className="hero flush" version={catalog.version}>
+        <Hero product={products[0]} compose={compose} ui={catalog} />
+      </Remote>
+      <div className="body">
+        <main className="main">
+          <Remote retry={Catalog.preload} name="catalog" id="products" version={catalog.version}>
+            <Catalog products={products} open={open} ui={catalog} />
+          </Remote>
+          <Remote
+            retry={Recommendations.preload}
+            name="product"
+            className="recs"
+            version={product.version}
+          >
+            <Recommendations products={recommended} open={open} ui={product} />
+          </Remote>
+        </main>
+        <aside className="rail">
+          <Remote
+            retry={Checkout.preload}
+            name="checkout"
+            id="cart"
+            className="panel"
+            version={checkout.version}
+          >
+            <Checkout {...cart} ui={checkout} />
+          </Remote>
+          <Remote name="account" id="account" className="panel" version={account.version}>
+            <Account channels={channels} ui={account} release={release} />
+          </Remote>
+        </aside>
+      </div>
+      <Remote
+        retry={Campaign.preload}
+        name="catalog"
+        id="campaign"
+        className="campaign"
+        version={catalog.version}
+      >
+        <Campaign group={campaign} portrait={products[2].looks[0]} />
+      </Remote>
+    </>
   );
 }

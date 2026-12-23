@@ -5,12 +5,28 @@ type Manifest = {
   remotes: { alias: string; moduleName: string; entry: string }[];
 };
 
+function isManifest(value: unknown): value is Manifest {
+  if (!value || typeof value !== 'object' || !('name' in value) || typeof value.name !== 'string')
+    return false;
+  return (
+    'remotes' in value &&
+    Array.isArray(value.remotes) &&
+    value.remotes.every(
+      remote =>
+        typeof remote?.alias === 'string' &&
+        typeof remote.moduleName === 'string' &&
+        typeof remote.entry === 'string' &&
+        /^https?:\/\//.test(remote.entry)
+    )
+  );
+}
+
 export function FederationConfig() {
   const [manifest, setManifest] = useState<Manifest | null>();
   useEffect(() => {
     fetch('/mf-manifest.json')
-      .then(response => response.json())
-      .then(setManifest)
+      .then(response => (response.ok ? response.json() : null))
+      .then(value => setManifest(isManifest(value) ? value : null))
       .catch(() => setManifest(null));
   }, []);
 

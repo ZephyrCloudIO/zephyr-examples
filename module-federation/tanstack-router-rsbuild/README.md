@@ -16,7 +16,9 @@ On `/products`, search by SKU or change the sort order. Reload to check the save
 
 Open [Edge Hoodie](http://localhost:7280/products/edge-hoodie) directly for the full product page.
 Select a size and add it to the cart to open `/checkout`.
-The host loads remote route components on demand.
+The host preloads lazy route components on link intent. Select **Retry** after a remote recovers. The router keeps the current page and cart.
+The standalone catalog instantiates the same route tree with hash history and package views. It imports no other app's source.
+[The host config](host/zephyr.config.ts) selects workspace deployments for builds and local servers for development.
 
 ## Run the store
 
@@ -40,6 +42,7 @@ Open [the host](http://localhost:7280) after all apps start.
 | Design system | [7285](http://localhost:7285) | Versioned cards, buttons and color tokens |
 
 Select **Boundaries** to see which app owns each region. **Inspect Config** shows the remote entries.
+The design remote exposes two themes in one deployment. The host includes the v1.4 fallback.
 Use **DS** to compare v1.4 and v2.0. In **Split**, change a region under **Account → Manage channels**.
 These settings affect only the current tab. They do not change Zephyr tags or deployments.
 

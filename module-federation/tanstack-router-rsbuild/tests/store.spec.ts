@@ -179,6 +179,10 @@ test('checkout failure leaves the catalog and account available', async ({ page 
   await page.getByRole('button', { name: 'Accessories' }).click();
   await expect(page.locator('#products .card')).toHaveCount(2);
   await expect(page.locator('#account')).toContainText('Release channels');
+  await page.unroute(origins.router_checkout + '/remoteEntry.js*');
+  await page.locator('#cart').getByRole('button', { name: 'Retry' }).click();
+  await expect(page.locator('#cart .total')).toContainText('$160.00');
+  await expect(page.locator('#products .card')).toHaveCount(2);
 });
 
 for (const region of ['catalog', 'account', 'product']) {
@@ -284,8 +288,12 @@ test('recovers after a checkout outage', async ({ page }) => {
   await page.goto('/checkout');
   await expect(page.getByRole('alert')).toContainText('unavailable');
   await page.unroute(entry);
-  await page.getByText('Reload page').click();
+  await page.evaluate(() => {
+    document.body.dataset.retry = 'pending';
+  });
+  await page.getByRole('button', { name: 'Retry' }).click();
   await expect(page.locator('.total')).toContainText('$160.00');
+  await expect(page.locator('body')).toHaveAttribute('data-retry', 'pending');
 });
 
 test('standalone remotes work without the host', async ({ page }) => {
@@ -300,4 +308,13 @@ test('standalone remotes work without the host', async ({ page }) => {
   await page.goto(origins.router_checkout);
   await page.getByText('Add Edge Hoodie').click();
   await expect(page.locator('.total')).toContainText('$230.40');
+});
+
+test('a malformed manifest does not crash the inspector', async ({ page }) => {
+  await shop(page);
+  await page.route('**/mf-manifest.json', route => route.fulfill({ json: { name: 'host' } }));
+  await page.getByText('Inspect Config').click();
+  await expect(page.getByRole('alert')).toContainText('Federation manifest unavailable');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#products .card')).toHaveCount(6);
 });
