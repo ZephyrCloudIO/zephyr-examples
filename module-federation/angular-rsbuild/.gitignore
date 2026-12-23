@@ -2,4 +2,7 @@ node_modules
 dist
 .zephyr
 test-results
+.env
+.env.*
+playwright-report/
 .impeccable/

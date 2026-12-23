@@ -3,4 +3,6 @@ dist
 .env
 .zephyr
 test-results
+.env.*
+playwright-report/
 .impeccable/

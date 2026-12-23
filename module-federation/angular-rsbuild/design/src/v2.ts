@@ -19,7 +19,6 @@ const tokens = {
   '--surface': '#0f172a',
   '--raised': '#17213a',
   '--line': '#38bdf84d',
-  '--hair': '#38bdf840',
   '--soft': '#a3b1c6',
   '--accent': '#38bdf8',
   '--accent-text': '#38bdf8',
