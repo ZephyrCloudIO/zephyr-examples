@@ -24,6 +24,7 @@ The standalone catalog instantiates the same route tree with hash history and pa
 
 Use Node.js 24 and pnpm 10. Sign in to Zephyr when prompted.
 The [storefront package](https://www.npmjs.com/package/zephyr-examples-storefront) supplies the views, catalog, styles and photos.
+[The host](host/src/App.tsx) keeps the TanStack Router links and route loaders. The shared hero accepts the shop link.
 
 ```sh
 pnpm install --frozen-lockfile
