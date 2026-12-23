@@ -126,6 +126,9 @@ jobs:
             build-systems/nx-rspack-mf
             build-systems/turborepo-rspack-mf
             module-federation/airbnb-clone
+            module-federation/angular-rsbuild
+            module-federation/angular-vite
+            module-federation/react-rsbuild
             module-federation/react-vite-rspack-webpack
             module-federation/ssr-runtime-remotes
             module-federation/tanstack-router-rsbuild
