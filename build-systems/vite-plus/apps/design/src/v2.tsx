@@ -1,6 +1,5 @@
 import "./v2.css";
-import { Button, Card } from "@store/gear/components";
-import type { Kit } from "@store/gear/contracts";
+import { Button, Card, type Kit } from "zephyr-examples-storefront/react";
 
 const aurora: Kit = {
   version: "v2",

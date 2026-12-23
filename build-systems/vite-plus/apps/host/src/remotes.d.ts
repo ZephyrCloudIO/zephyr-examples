@@ -1,36 +1,29 @@
 declare module "vite_plus_catalog/Catalog" {
-  const component: React.ComponentType<import("@store/gear/contracts").CatalogProps>;
-  export default component;
+  export { Catalog as default } from "zephyr-examples-storefront/react";
 }
 declare module "vite_plus_catalog/Hero" {
-  const component: React.ComponentType<import("@store/gear/contracts").HeroProps>;
-  export default component;
+  export { Hero as default } from "zephyr-examples-storefront/react";
 }
 declare module "vite_plus_catalog/Campaign" {
-  const component: React.ComponentType<import("@store/gear/contracts").CampaignProps>;
-  export default component;
+  export { Campaign as default } from "zephyr-examples-storefront/react";
 }
 declare module "vite_plus_product/ProductDetail" {
-  const component: React.ComponentType<import("@store/gear/contracts").DetailProps>;
-  export default component;
+  export { ProductDetail as default } from "zephyr-examples-storefront/react";
 }
 declare module "vite_plus_product/Recommendations" {
-  const component: React.ComponentType<import("@store/gear/contracts").RecommendationsProps>;
-  export default component;
+  export { Recommendations as default } from "zephyr-examples-storefront/react";
 }
 declare module "vite_plus_checkout/Checkout" {
-  const component: React.ComponentType<import("@store/gear/contracts").CheckoutProps>;
-  export default component;
+  export { Checkout as default } from "zephyr-examples-storefront/react";
 }
 declare module "vite_plus_account/Account" {
-  const component: React.ComponentType<import("@store/gear/contracts").AccountProps>;
-  export default component;
+  export { Account as default } from "zephyr-examples-storefront/react";
 }
 declare module "vite_plus_design/v1" {
-  const kit: import("@store/gear/contracts").Kit;
+  const kit: import("zephyr-examples-storefront/react").Kit;
   export default kit;
 }
 declare module "vite_plus_design/v2" {
-  const kit: import("@store/gear/contracts").Kit;
+  const kit: import("zephyr-examples-storefront/react").Kit;
   export default kit;
 }

@@ -1,5 +1,5 @@
 import { Component, Suspense, type ReactNode } from "react";
-import type { Region, Version } from "@store/gear/contracts";
+import type { Region, Version } from "zephyr-examples-storefront/react";
 
 type Props = {
   name: Region;

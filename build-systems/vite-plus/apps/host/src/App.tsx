@@ -1,8 +1,16 @@
 import { lazy, useEffect, useState } from "react";
-import { defaultKit, Dialog, SearchIcon } from "@store/gear/components";
+import {
+  Button,
+  Card,
+  Dialog,
+  SearchIcon,
+  type Kit,
+  type Product,
+  type Region,
+  type Version,
+} from "zephyr-examples-storefront/react";
 import { useCart } from "@store/gear/cart";
 import { useChannels } from "@store/gear/channels";
-import type { Kit, Product, Region, Version } from "@store/gear/contracts";
 import { products, campaign } from "zephyr-examples-storefront/catalog";
 import logo from "zephyr-examples-storefront/assets/zephyr.svg";
 import { Config } from "./Config";
@@ -18,6 +26,7 @@ const Checkout = lazy(() => import("vite_plus_checkout/Checkout"));
 const Account = lazy(() => import("vite_plus_account/Account"));
 
 const modes = { v1: "v1.4", split: "Split", v2: "v2.0" };
+const defaultKit: Kit = { version: "v1", Button, Card };
 const recommended = [products[1], products[3], products[4], products[5]];
 
 function Logo() {
