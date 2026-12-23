@@ -28,18 +28,18 @@ function observe(page: Page, local = false) {
 async function checkLayout(page: Page) {
   if (await page.locator('#campaign').count())
     await page.locator('#campaign').scrollIntoViewIfNeeded();
-  await page.evaluate(async () => {
+  // Standalone pages do not use the hero font. Request both web fonts explicitly.
+  const loaded = await page.evaluate(async () => {
+    const fonts = await Promise.all([
+      document.fonts.load('italic 700 64px "Roboto Condensed"'),
+      document.fonts.load('14px Inter'),
+    ]);
     await document.fonts.ready;
     await Promise.all([...document.images].map(image => image.decode()));
+    return fonts.map(faces => faces.some(face => face.status === 'loaded'));
   });
+  expect(loaded).toEqual([true, true]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  expect(
-    await page.evaluate(
-      () =>
-        document.fonts.check('italic 700 64px "Roboto Condensed"') &&
-        document.fonts.check('14px Inter')
-    )
-  ).toBe(true);
 }
 
 for (const width of [1440, 390]) {
