@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { useState } from 'react';
-import type { HeroProps } from '../../shared/contracts';
+import type { HeroProps } from 'zephyr-examples-storefront/react';
 
 export default function Hero({ product, compose, ui }: HeroProps) {
   const [view, setView] = useState(0);

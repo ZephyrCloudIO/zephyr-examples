@@ -27,8 +27,7 @@
   --field-r: 8px;
 }
 @media (max-width: 1240px) {
-  [data-inspect] .body,
-  [data-inspect] .rail {
+  [data-inspect] .body {
     row-gap: 48px;
   }
 }

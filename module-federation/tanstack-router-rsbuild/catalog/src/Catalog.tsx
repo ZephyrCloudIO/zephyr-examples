@@ -1,6 +1,5 @@
 import { useLocation, useNavigate, useSearch } from '@tanstack/react-router';
-import { SearchIcon } from '../../shared/components';
-import type { CatalogProps } from '../../shared/contracts';
+import { SearchIcon, type RecommendationsProps as CatalogProps } from 'zephyr-examples-storefront/react';
 
 export default function Catalog({ products, open, ui }: CatalogProps) {
   const { category = '', q: query = '', sort = 0 } = useSearch({ from: '__root__' });

@@ -11,11 +11,20 @@ import {
 } from '@tanstack/react-router';
 import { createContext, use, type ComponentType } from 'react';
 import type { useCart } from './cart';
-import type { CatalogProps, CheckoutProps, DetailProps, Kit, Region } from './contracts';
-import { Dialog, v1 } from './components';
+import {
+  Button,
+  Card,
+  Dialog,
+  type CheckoutProps,
+  type DetailProps,
+  type Kit,
+  type RecommendationsProps as CatalogProps,
+  type Region,
+} from 'zephyr-examples-storefront/react';
 import { products } from 'zephyr-examples-storefront/catalog';
 import { Remote } from './Remote';
 
+export const v1: Kit = { version: 'v1', Button, Card };
 export const CartContext = createContext<ReturnType<typeof useCart> | null>(null);
 export const KitContext = createContext<(region: Region) => Kit>(() => v1);
 

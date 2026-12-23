@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { Line, Product } from './contracts';
+import type { Line, Product } from 'zephyr-examples-storefront/react';
 import { products } from 'zephyr-examples-storefront/catalog';
 
 const key = 'zephyr-store:router:cart';

@@ -1,6 +1,5 @@
 import './aurora.css';
-import { Button, Card } from '../../shared/components';
-import type { Kit } from '../../shared/contracts';
+import { Button, Card, type Kit } from 'zephyr-examples-storefront/react';
 
 const aurora: Kit = {
   version: 'v2',

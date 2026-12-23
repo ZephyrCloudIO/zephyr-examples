@@ -1,9 +1,8 @@
 import { lazy, use, useEffect, useState } from 'react';
-import { Dialog, SearchIcon, v1 } from '../../shared/components';
+import { Dialog, SearchIcon, type Kit, type Product, type Region, type Version } from 'zephyr-examples-storefront/react';
 import { Link, Outlet, useLocation, useNavigate } from '@tanstack/react-router';
-import { CartContext, KitContext } from '../../shared/router';
+import { CartContext, KitContext, v1 } from '../../shared/router';
 import { useChannels } from '../../shared/channels';
-import type { Kit, Product, Region, Version } from '../../shared/contracts';
 import { products, campaign } from 'zephyr-examples-storefront/catalog';
 import logo from 'zephyr-examples-storefront/assets/zephyr.svg';
 import { FederationConfig } from './FederationConfig';

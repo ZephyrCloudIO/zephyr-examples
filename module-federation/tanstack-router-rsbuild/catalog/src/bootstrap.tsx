@@ -1,7 +1,6 @@
 import { createHashHistory, Link, Outlet, useNavigate } from '@tanstack/react-router';
 import { mount } from '../../shared/mount';
-import { createStoreRouter } from '../../shared/router';
-import { v1 as ui } from '../../shared/components';
+import { createStoreRouter, v1 as ui } from '../../shared/router';
 import { products } from 'zephyr-examples-storefront/catalog';
 import Catalog from './Catalog';
 import { ProductDetail, Checkout } from 'zephyr-examples-storefront/react';
