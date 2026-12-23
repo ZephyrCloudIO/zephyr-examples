@@ -1,20 +1,15 @@
 import { useState } from 'react';
-import { Dialog } from 'zephyr-examples-storefront/react';
+import { Dialog, StoreLogo } from 'zephyr-examples-storefront/react';
 import { render } from './standalone';
 import type { Kit, Product } from './contracts';
 import { products } from 'zephyr-examples-storefront/catalog';
 import logo from 'zephyr-examples-storefront/assets/zephyr.svg';
 
-export default function Preview({ ui }: { ui: Kit }) {
+function Preview({ ui }: { ui: Kit }) {
   const [selected, select] = useState<Product>();
   return (
     <main className="standalone remote" data-ds={ui.version}>
-      <div className="logo">
-        <span>
-          <img src={logo} alt="" />
-        </span>
-        Zephyr Store
-      </div>
+      <StoreLogo src={logo} />
       <h1>Design system · Rsbuild</h1>
       <h2>{ui.name}</h2>
       <div className="grid">

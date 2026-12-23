@@ -90,6 +90,9 @@ importers:
 
   consumer:
     dependencies:
+      '@module-federation/runtime':
+        specifier: 2.9.7
+        version: 2.9.7
       react:
         specifier: ^19.3.1
         version: 19.3.1
