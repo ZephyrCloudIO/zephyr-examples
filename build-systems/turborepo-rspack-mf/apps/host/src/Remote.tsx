@@ -1,5 +1,6 @@
-import type { Kit, Region, Version } from '@repo/ui/contracts';
+import type { Kit } from '@repo/ui/tokens';
 import { Component, createContext, type ReactNode, Suspense, useContext } from 'react';
+import type { Region, Version } from 'zephyr-examples-storefront/react';
 
 export const InspectProject = createContext<(name: Region | 'host') => void>(() => undefined);
 type Props = {

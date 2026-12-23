@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { Region } from '@store/ui/contracts';
-import { Dialog } from '@store/ui/components';
+import { Dialog, type Region } from 'zephyr-examples-storefront/react';
 
 const projects = {
   host: {

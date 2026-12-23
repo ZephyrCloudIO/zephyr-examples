@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { Line, Product } from './contracts';
+import type { Line, Product } from 'zephyr-examples-storefront/react';
 import { products } from 'zephyr-examples-storefront/catalog';
 
 const initial: Line[] = [

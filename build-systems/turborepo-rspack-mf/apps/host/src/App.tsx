@@ -1,11 +1,17 @@
 import { useCart } from '@repo/ui/cart';
 import { useChannels } from '@repo/ui/channels';
-import { Dialog, v1 as fallback, SearchIcon } from '@repo/ui/components';
-import type { Kit, Product, Region, Version } from '@repo/ui/contracts';
+import { v1 as fallback, type Kit } from '@repo/ui/tokens';
 import { lazy, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import logo from 'zephyr-examples-storefront/assets/zephyr.svg';
 import { campaign, products } from 'zephyr-examples-storefront/catalog';
+import {
+  Dialog,
+  type Product,
+  type Region,
+  SearchIcon,
+  type Version,
+} from 'zephyr-examples-storefront/react';
 import { Config } from './Config';
 import { InspectProject, Remote, Tag } from './Remote';
 

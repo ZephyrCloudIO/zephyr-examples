@@ -3,9 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "exports": {
-    "./components": "./components.tsx",
     "./cart": "./cart.ts",
-    "./contracts": "./contracts.ts",
     "./store.css": "./store.css",
     "./channels": "./channels.ts",
     "./standalone": "./standalone.tsx",

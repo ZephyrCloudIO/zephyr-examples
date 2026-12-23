@@ -1,5 +1,4 @@
-import { Dialog } from '@store/ui/components';
-import type { Product } from '@store/ui/contracts';
+import { Dialog, type Product } from 'zephyr-examples-storefront/react';
 import { useState } from 'react';
 import { products } from 'zephyr-examples-storefront/catalog';
 import { renderRemote, ui } from '@store/ui/standalone';

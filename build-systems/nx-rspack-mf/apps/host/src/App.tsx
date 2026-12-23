@@ -1,8 +1,8 @@
 import { lazy, useEffect, useState } from 'react';
-import { Dialog, SearchIcon, v1 as fallback } from '@store/ui/components';
 import { useCart } from '@store/ui/cart';
 import { useChannels } from '@store/ui/channels';
-import type { Kit, Product, Region, Version } from '@store/ui/contracts';
+import { type Kit, v1 as fallback } from '@store/ui/tokens';
+import { Dialog, SearchIcon, type Product, type Region, type Version } from 'zephyr-examples-storefront/react';
 import { products, campaign } from 'zephyr-examples-storefront/catalog';
 import logo from 'zephyr-examples-storefront/assets/zephyr.svg';
 import { Config } from './Config';

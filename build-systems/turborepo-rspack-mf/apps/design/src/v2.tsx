@@ -1,6 +1,5 @@
-import { Button, Card } from '@repo/ui/components';
-import type { Kit } from '@repo/ui/contracts';
-import { emerald } from '@repo/ui/tokens';
+import { emerald, type Kit } from '@repo/ui/tokens';
+import { Button, Card } from 'zephyr-examples-storefront/react';
 
 const aurora: Kit = {
   version: 'v2',

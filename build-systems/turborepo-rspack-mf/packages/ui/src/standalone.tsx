@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { v1 as ui } from './components';
+import { v1 as ui } from './tokens';
 import './store.css';
 
 export { ui };

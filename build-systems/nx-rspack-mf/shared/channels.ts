@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { Channels, Region, Channel } from './contracts';
+import type { Channels, Region, Channel } from 'zephyr-examples-storefront/react';
 
 export function useChannels() {
   const [channels, setChannels] = useState<Channels>({
