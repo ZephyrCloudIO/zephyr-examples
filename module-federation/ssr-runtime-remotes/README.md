@@ -128,7 +128,7 @@ The preview header overrides the bucket only when `ALLOW_PREVIEW=true`.
 
 Leave `REMOTE_SELECTOR` and `CANDIDATE_SELECTOR` empty to use the stable and candidate pins.
 To release a compatible card independently, set either selector to a Zephyr environment, tag, or version range.
-Both selectors refer to the same remote application. The latest build after `pnpm build` is the candidate.
+Both selectors refer to the same remote application. `pnpm build` deploys the stable product last.
 
 The server requests the immutable version URL from the Zephyr resolver.
 
