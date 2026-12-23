@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client';
-import { Button, Card } from './components';
+import { Button, Card } from 'zephyr-examples-storefront/react';
 import './store.css';
 
 export const ui = { version: 'v1', Button, Card };

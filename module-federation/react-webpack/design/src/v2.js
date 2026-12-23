@@ -1,5 +1,5 @@
 import './v2.css';
-import { Button, Card } from '../../shared/components';
+import { Button, Card } from 'zephyr-examples-storefront/react';
 
 const aurora = {
   version: 'v2',

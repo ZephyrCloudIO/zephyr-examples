@@ -1,5 +1,5 @@
 import { lazy, useEffect, useState } from 'react';
-import { Button, Card, Dialog, SearchIcon } from '../../shared/components';
+import { Button, Card, Dialog, SearchIcon } from 'zephyr-examples-storefront/react';
 import { useCart } from '../../shared/cart';
 import { useChannels } from '../../shared/channels';
 import { products, campaign } from 'zephyr-examples-storefront/catalog';
