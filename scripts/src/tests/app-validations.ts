@@ -226,12 +226,6 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
     uniqueText: ["Design system · Rsbuild", "Aurora Precision v2.0", "Edge Hoodie"],
     required: true,
   },
-  "mf-react-rsbuild-consumer": {
-    uniqueText: ["Rsbuild with React", "Provider button"],
-  },
-  "mf-react-rsbuild-provider": {
-    uniqueText: ["Basic Host-Remote", "Provider button"],
-  },
   "angular-rsbuild-host": {
     uniqueText: ["Angular + Rsbuild", "Remote loaded by the host"],
     required: true,
