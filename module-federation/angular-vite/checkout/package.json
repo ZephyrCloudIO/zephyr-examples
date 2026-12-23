@@ -8,6 +8,6 @@
     "build": "vite build"
   },
   "dependencies": {
-    "zephyr-examples-storefront": "0.3.0"
+    "zephyr-examples-storefront": "0.3.1"
   }
 }

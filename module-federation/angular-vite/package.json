@@ -31,6 +31,6 @@
     "@fontsource/roboto-condensed": "5.3.1",
     "rxjs": "7.8.2",
     "tslib": "2.9.1",
-    "zephyr-examples-storefront": "0.3.0"
+    "zephyr-examples-storefront": "0.3.1"
   }
 }

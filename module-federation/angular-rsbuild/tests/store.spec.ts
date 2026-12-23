@@ -91,7 +91,9 @@ for (const width of [1440, 390]) {
       await expect(page.locator('.recs .aurora-card')).toHaveCount(4);
       await expect(page.locator('#cart')).toHaveAttribute('data-ds', 'v1');
       await expect(page.locator('#account')).toHaveAttribute('data-ds', 'v2');
+      await expect(page.locator('#account')).toContainText('Zephyr deployments stay unchanged.');
       await page.getByText('Manage channels').click();
+      await expect(page.getByRole('dialog', { name: 'Preview themes' })).toBeVisible();
       const dialog = page.getByRole('dialog');
       for (const [region, channel] of Object.entries({
         catalog: 'Canary', product: 'Production', checkout: 'Preview', account: 'Production',
