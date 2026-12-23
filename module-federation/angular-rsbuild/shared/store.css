@@ -6,14 +6,9 @@
   font-weight: 100 900;
   font-display: swap;
 }
-.inspectbar b {
-  color: #fafafa;
-  margin: 0 auto 0 188px;
-}
 .campaign store-campaign > img {
   height: 460px;
 }
-/* Boundary inspector: outlines stay inside the layout and never move content. */
 @media (max-width: 1240px) {
   [data-inspect] .body,
   [data-inspect] .rail {
@@ -26,19 +21,8 @@
     height: auto;
   }
 }
-dialog pre {
-  font-size: 12px;
-  overflow: auto;
-  max-height: 52vh;
-  background: var(--deep);
-  padding: 12px;
-}
 
 /* Angular component hosts must not add grid or flex items to a remote. */
 store-hero, store-campaign, store-button, store-card {
   display: contents;
-}
-dialog pre {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
 }

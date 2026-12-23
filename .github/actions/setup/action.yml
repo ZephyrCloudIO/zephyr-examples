@@ -43,11 +43,13 @@ runs:
         standalone=(
           build-systems/nx-rspack-mf
           build-systems/turborepo-rspack-mf
-          build-systems/vite-plus
           module-federation/airbnb-clone
+          module-federation/angular-rsbuild
+          module-federation/angular-vite
+          module-federation/react-rsbuild
           module-federation/react-vite-rspack-webpack
         )
-        for example in "${standalone[@]}" build-systems/storefront-* module-federation/*-storefront; do
+        for example in "${standalone[@]}"; do
           if [ -f "${example}/package.json" ]; then
             echo "Installing dependencies for ${example}"
             cd "$example"

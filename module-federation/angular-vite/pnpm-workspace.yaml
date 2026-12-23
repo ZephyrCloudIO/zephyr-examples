@@ -1,4 +1,7 @@
 packages:
-  - "host"
-  - "remote"
-
+  - host
+  - catalog
+  - product
+  - checkout
+  - account
+  - design

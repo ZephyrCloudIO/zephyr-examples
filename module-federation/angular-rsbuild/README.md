@@ -8,56 +8,51 @@ features: [module-federation, typescript]
 complexity: intermediate
 ---
 
-# Angular + Rsbuild Module Federation
+# NEVER LOCALHOST · Angular and Rsbuild
 
-> Angular micro-frontends using Rsbuild Module Federation, deployed with Zephyr Cloud.
+Each app declares its port and federation settings in `rsbuild.config.ts`.
+[The shared configuration](storefront.config.ts) applies `withZephyr()` and compiles entry points before the first visit.
+The Angular 20 adapter requires Rsbuild 1 and Angular SSR even for this browser build.
+Allow the Nx compiler postinstall script to patch Angular Build.
 
-## Tech Stack
+The host passes its store and design components to each remote.
+The apps share Angular and the storefront library as singletons to prevent duplicate component IDs.
 
-- Angular 20
-- Rsbuild 1
-- Rspack-powered Angular compilation through `@nx/angular-rsbuild`
-- Module Federation through `@module-federation/rsbuild-plugin`
-- Zephyr Cloud through `zephyr-rsbuild-plugin`
-- TypeScript
+## Run the store
 
-## Quick Start
+Use Node.js 24 and pnpm 10. Sign in to Zephyr when prompted.
+The [storefront package](https://www.npmjs.com/package/zephyr-examples-storefront) supplies the views, catalog, styles and photos.
 
-```bash
-npx degit ZephyrCloudIO/zephyr-examples/module-federation/angular-rsbuild my-app
-cd my-app
-pnpm install
+```sh
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-## What's Inside
+Open [the host](http://localhost:7360) after all apps start.
 
-- `remote/` exposes `PromoCardComponent` as `angular_rsbuild_remote/PromoCard`
-- `host/` imports the remote component at runtime and renders it with `NgComponentOutlet`
-- Both apps use standalone Angular components, zoneless change detection, Rsbuild, and Module Federation
-- Rsbuild runs the Module Federation plugin and the Zephyr plugin as separate plugins
-- The host declares `zephyr:dependencies` so Zephyr can resolve `angular_rsbuild_remote` during deployment
+| Development app | Responsibilities or exposed modules |
+| --- | --- |
+| [`angular_rsbuild_store_host`](http://localhost:7360) | Navigation, layout, footer, cart state and release settings |
+| [`angular_rsbuild_catalog`](http://localhost:7361) | `Hero`, `Catalog` and `Campaign` |
+| [`angular_rsbuild_product`](http://localhost:7362) | `ProductDetail` and `Recommendations` |
+| [`angular_rsbuild_checkout`](http://localhost:7363) | `Checkout` with cart quantities, discounts and demo orders |
+| [`angular_rsbuild_account`](http://localhost:7364) | `Account` with profile and release controls |
+| [`angular_rsbuild_design`](http://localhost:7365) | `v1` and `v2` with buttons, product cards and CSS tokens |
 
-Angular 20 is used because the current Angular Rsbuild adapters support Angular `>=19 <21`.
+Select **Boundaries** to see which app owns each region. **Inspect Config** shows the remote entries.
+Use **DS** to compare v1.4 and v2.0. In **Split**, change a region under **Account → Manage channels**.
+These settings affect only the current tab. They do not change Zephyr tags or deployments.
 
-Development ports:
+## Test and deploy
 
-- Host: `http://localhost:4200`
-- Remote: `http://localhost:4201`
-- Remote manifest: `http://localhost:4201/mf-manifest.json`
+Keep the development servers running and run the tests from a second terminal.
 
-## Deploy
-
-```bash
-pnpm build
+```sh
+pnpm exec playwright install chromium
+pnpm test
 ```
 
-`pnpm build` builds the remote first, then the host. Zephyr Cloud deploys during each Rsbuild production build when `ZE_SERVER_TOKEN` is configured.
-
-## Learn More
-
-- [Angular Documentation](https://angular.dev)
-- [Rsbuild Documentation](https://rsbuild.rs)
-- [Rspack Documentation](https://rspack.dev)
-- [Module Federation Documentation](https://module-federation.io)
-- [Zephyr Cloud Docs](https://docs.zephyr-cloud.io)
+Set `HOST_URL` to the deployed host URL to test a deployment.
+Stop the development servers before you deploy. Run `pnpm build` in a Git repository with a remote.
+The build deploys the remotes before the host. Use the URLs in the build log.
+To deploy a single remote, run `pnpm --filter angular_rsbuild_product build`.

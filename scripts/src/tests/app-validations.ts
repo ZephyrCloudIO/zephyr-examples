@@ -90,21 +90,6 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
   remote2: {
     uniqueText: ["Remote 2", "Module Federation"],
   },
-  "angular-vite-host": {
-    uniqueText: [
-      "Angular + Vite",
-      "Remote loaded by the host",
-      "Federated starter card",
-      "angular_vite_remote",
-    ],
-  },
-  "angular-vite-remote": {
-    uniqueText: [
-      "Federated starter card",
-      "angular_vite_remote",
-      "./PromoCard",
-    ],
-  },
 
   // Airbnb clone microfrontends
   "airbnb-react-host": {
@@ -266,14 +251,6 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
   },
   "angular-rsbuild-design": {
     uniqueText: ["Design system · Rsbuild", "Obsidian Emerald v1.4", "Aurora Precision v2.0"],
-    required: true,
-  },
-  "angular-rsbuild-host": {
-    uniqueText: ["Angular + Rsbuild", "Remote loaded by the host"],
-    required: true,
-  },
-  "angular-rsbuild-remote": {
-    uniqueText: ["Federated starter card", "angular_rsbuild_remote"],
     required: true,
   },
   "tanstack-router-rsbuild-host": {
