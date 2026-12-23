@@ -1,6 +1,10 @@
+import { createProjectGraphAsync } from '@nx/devkit';
 import nx from '@nx/eslint-plugin';
 import ts from 'typescript-eslint';
 import { remotes as deployments } from './apps/host/zephyr.config.ts';
+
+// The ESLint rule skips a fresh checkout if Nx has no cached project graph.
+await createProjectGraphAsync();
 
 // Only the host resolves these module IDs through federation at runtime.
 const remotes = Object.keys(deployments).map((name) => `${name}/*`);

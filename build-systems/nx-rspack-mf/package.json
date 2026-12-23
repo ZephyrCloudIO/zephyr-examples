@@ -21,6 +21,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@module-federation/runtime-tools": "^2.9.7",
+    "@nx/devkit": "24.1.1",
     "@nx/eslint-plugin": "24.1.1",
     "@playwright/test": "^1.66.1",
     "@rspack/cli": "^2.3.7",

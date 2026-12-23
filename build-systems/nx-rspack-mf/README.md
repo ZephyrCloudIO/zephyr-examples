@@ -16,7 +16,7 @@ The host declares five implicit dependencies in [its project settings](apps/host
 The `^build` rule in [nx.json](nx.json) builds remotes first. Run `pnpm nx graph` to inspect the graph.
 Each app calls `withZephyr()` in `rspack.config.ts` and uses [the Rspack factory](tools/rspack/index.ts).
 
-`pnpm boundaries` checks project tags with `@nx/enforce-module-boundaries`.
+`pnpm boundaries` builds the Nx project graph and checks project tags with `@nx/enforce-module-boundaries`.
 The host selects workspace builds through [its Zephyr configuration](apps/host/zephyr.config.ts). Development uses local servers.
 Apps can import shared libraries. Shared libraries cannot import apps.
 The host loads `remote_catalog/Hero` through federation. An import from the catalog source would violate the boundary.
