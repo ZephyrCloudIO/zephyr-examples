@@ -1,9 +1,10 @@
+import { products } from "zephyr-examples-storefront/catalog";
 import { renderRemote, ui } from "@store/gear/standalone";
-import { useCart } from "@store/gear/cart";
+import { useCart } from "zephyr-examples-storefront/react";
 import Checkout from "./Checkout";
 
 function App() {
-  const cart = useCart();
+  const cart = useCart(products);
   return (
     <section className="panel">
       <Checkout ui={ui} {...cart} />
