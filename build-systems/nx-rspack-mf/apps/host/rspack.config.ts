@@ -1,12 +1,19 @@
-import { configure } from '@store/rspack';
+import { configure, withZephyr } from '@store/rspack';
 
-export default configure(7400, {
+function entry(name: string, port: number) {
+  const base = process.env.NODE_ENV === 'development' ? `http://localhost:${port}` : `/${name}`;
+  return `${name}@${base}/remoteEntry.js`;
+}
+
+const config = configure(7400, {
   name: 'nx_store_host',
   remotes: {
-    remote_catalog: 'nx_catalog@http://localhost:7401/remoteEntry.js',
-    remote_product: 'nx_product@http://localhost:7402/remoteEntry.js',
-    remote_checkout: 'nx_checkout@http://localhost:7403/remoteEntry.js',
-    remote_account: 'nx_account@http://localhost:7404/remoteEntry.js',
-    remote_design: 'nx_design@http://localhost:7405/remoteEntry.js',
+    remote_catalog: entry('nx_catalog', 7401),
+    remote_product: entry('nx_product', 7402),
+    remote_checkout: entry('nx_checkout', 7403),
+    remote_account: entry('nx_account', 7404),
+    remote_design: entry('nx_design', 7405),
   },
 });
+
+export default withZephyr()(config);

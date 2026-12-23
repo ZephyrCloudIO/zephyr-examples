@@ -1,8 +1,10 @@
-import { configure } from '@repo/rspack';
+import { configure, withZephyr } from '@repo/rspack';
 
-export default configure(7423, {
+const config = configure(7423, {
   name: 'turbo_checkout',
   exposes: {
     './Checkout': './src/Checkout.tsx',
   },
 });
+
+export default withZephyr()(config);

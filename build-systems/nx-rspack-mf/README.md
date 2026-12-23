@@ -10,11 +10,14 @@ complexity: advanced
 
 # NEVER LOCALHOST · Nx and Rspack
 
+This example targets Nx 24.1.1. The Nx CLI and ESLint plugin use the same exact version.
+Nx runs the tasks and enforces import boundaries. Rspack configures federation directly.
 The host declares five implicit dependencies in [its project settings](apps/host/package.json).
 The `^build` rule in [nx.json](nx.json) builds remotes first. Run `pnpm nx graph` to inspect the graph.
-Each app declares its modules in `rspack.config.ts` and uses [the Rspack factory](tools/rspack/index.ts).
+Each app calls `withZephyr()` in `rspack.config.ts` and uses [the Rspack factory](tools/rspack/index.ts).
 
 `pnpm boundaries` checks project tags with `@nx/enforce-module-boundaries`.
+The host selects workspace builds through [its Zephyr configuration](apps/host/zephyr.config.ts). Development uses local servers.
 Apps can import shared libraries. Shared libraries cannot import apps.
 The host loads `remote_catalog/Hero` through federation. An import from the catalog source would violate the boundary.
 
@@ -40,6 +43,7 @@ Open [the host](http://localhost:7400) after all apps start.
 | `nx_design` | Design systems | Versioned buttons, cards and color tokens | [7405](http://localhost:7405) |
 
 Select **Boundaries** to see which app owns each region. **Inspect Config** shows the remote entries.
+The design remote exposes two themes in one deployment. The host includes the v1.4 fallback.
 Use **DS** to compare v1.4 and v2.0. In **Split**, change a region under **Account → Manage channels**.
 These settings affect only the current tab. They do not change Zephyr tags or deployments.
 

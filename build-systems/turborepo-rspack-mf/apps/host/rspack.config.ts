@@ -1,12 +1,19 @@
-import { configure } from '@repo/rspack';
+import { configure, withZephyr } from '@repo/rspack';
 
-export default configure(7420, {
+function entry(name: string, port: number) {
+  const base = process.env.NODE_ENV === 'development' ? `http://localhost:${port}` : `/${name}`;
+  return `${name}@${base}/remoteEntry.js`;
+}
+
+const config = configure(7420, {
   name: 'turbo_store_host',
   remotes: {
-    remote_catalog: 'turbo_catalog@http://localhost:7421/remoteEntry.js',
-    remote_product: 'turbo_product@http://localhost:7422/remoteEntry.js',
-    remote_checkout: 'turbo_checkout@http://localhost:7423/remoteEntry.js',
-    remote_account: 'turbo_account@http://localhost:7424/remoteEntry.js',
-    remote_design: 'turbo_design@http://localhost:7425/remoteEntry.js',
+    remote_catalog: entry('turbo_catalog', 7421),
+    remote_product: entry('turbo_product', 7422),
+    remote_checkout: entry('turbo_checkout', 7423),
+    remote_account: entry('turbo_account', 7424),
+    remote_design: entry('turbo_design', 7425),
   },
 });
+
+export default withZephyr()(config);

@@ -1,8 +1,10 @@
-import { configure } from '@repo/rspack';
+import { configure, withZephyr } from '@repo/rspack';
 
-export default configure(7424, {
+const config = configure(7424, {
   name: 'turbo_account',
   exposes: {
     './Account': './src/Account.tsx',
   },
 });
+
+export default withZephyr()(config);

@@ -23,6 +23,9 @@ async function visit(page: Page) {
   await expect(page.getByRole('button', { name: 'Split' })).toBeEnabled();
   await expect(page.locator('#account .chan')).toHaveCount(4);
   expect(entries.size).toBe(5);
+  if (!process.env.STORE_URL) {
+    for (const origin of entries) expect(new URL(origin).hostname).toBe('localhost');
+  }
   expect(entries.has(new URL(page.url()).origin)).toBe(false);
   return { entries, errors, localRequests };
 }

@@ -28,7 +28,7 @@ importers:
         specifier: ^2.9.7
         version: 2.9.7
       '@nx/eslint-plugin':
-        specifier: ^24.1.1
+        specifier: 24.1.1
         version: 24.1.1(@babel/traverse@7.29.20)(@eslint/js@10.0.1(eslint@10.17.0(jiti@2.7.0)))(@swc-node/register@1.12.1(@swc/core@1.16.32(@swc/helpers@0.5.24))(@swc/types@0.1.28)(typescript@6.0.3))(@swc/cli@0.6.0(@swc/core@1.16.32(@swc/helpers@0.5.24))(bare-buffer@3.7.4)(chokidar@4.0.3))(@swc/core@1.16.32(@swc/helpers@0.5.24))(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(eslint-config-prettier@10.2.0(eslint@10.17.0(jiti@2.7.0)))(eslint@10.17.0(jiti@2.7.0))(nx@24.1.1(@swc-node/register@1.12.1(@swc/core@1.16.32(@swc/helpers@0.5.24))(@swc/types@0.1.28)(typescript@6.0.3))(@swc/core@1.16.32(@swc/helpers@0.5.24))(typescript@6.0.3))(typescript-eslint@8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(typescript@6.0.3)
       '@playwright/test':
         specifier: ^1.66.1
@@ -58,7 +58,7 @@ importers:
         specifier: ^10.17.0
         version: 10.17.0(jiti@2.7.0)
       nx:
-        specifier: ^24.1.1
+        specifier: 24.1.1
         version: 24.1.1(@swc-node/register@1.12.1(@swc/core@1.16.32(@swc/helpers@0.5.24))(@swc/types@0.1.28)(typescript@6.0.3))(@swc/core@1.16.32(@swc/helpers@0.5.24))(typescript@6.0.3)
       react-refresh:
         specifier: ^0.19.0
@@ -75,6 +75,12 @@ importers:
       '@store/ui':
         specifier: workspace:*
         version: link:../../shared
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
       zephyr-examples-storefront:
         specifier: 0.2.0
         version: 0.2.0(react@19.3.1)
@@ -88,6 +94,12 @@ importers:
       '@store/ui':
         specifier: workspace:*
         version: link:../../shared
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
       zephyr-examples-storefront:
         specifier: 0.2.0
         version: 0.2.0(react@19.3.1)
@@ -101,6 +113,12 @@ importers:
       '@store/ui':
         specifier: workspace:*
         version: link:../../shared
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
       zephyr-examples-storefront:
         specifier: 0.2.0
         version: 0.2.0(react@19.3.1)
@@ -114,6 +132,12 @@ importers:
       '@store/ui':
         specifier: workspace:*
         version: link:../../shared
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
       zephyr-examples-storefront:
         specifier: 0.2.0
         version: 0.2.0(react@19.3.1)
@@ -127,6 +151,12 @@ importers:
       '@store/ui':
         specifier: workspace:*
         version: link:../../shared
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
       zephyr-examples-storefront:
         specifier: 0.2.0
         version: 0.2.0(react@19.3.1)
@@ -140,6 +170,12 @@ importers:
       '@store/ui':
         specifier: workspace:*
         version: link:../../shared
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
       zephyr-examples-storefront:
         specifier: 0.2.0
         version: 0.2.0(react@19.3.1)
@@ -150,6 +186,12 @@ importers:
 
   shared:
     dependencies:
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
       zephyr-examples-storefront:
         specifier: 0.2.0
         version: 0.2.0(react@19.3.1)

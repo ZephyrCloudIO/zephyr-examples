@@ -23,6 +23,9 @@ async function visit(page: Page) {
   await expect(page.getByRole('button', { name: 'Split' })).toBeEnabled();
   await expect(page.locator('#account .chan')).toHaveCount(4);
   expect(entries.size).toBe(5);
+  if (!process.env.STORE_URL) {
+    for (const origin of entries) expect(new URL(origin).hostname).toBe('localhost');
+  }
   expect(entries.has(new URL(page.url()).origin)).toBe(false);
   return { entries, errors, localRequests };
 }
@@ -239,3 +242,15 @@ for (const name of remotes) {
     expect(localRequests).toEqual([]);
   });
 }
+
+test('restores the selected product from its URL', async ({ page }) => {
+  const { errors, localRequests } = await visit(page);
+  await page.locator('#products').getByText('Edge Hoodie').click();
+  await expect(page).toHaveURL(/product=ZS-APP-001/);
+  await page.reload();
+  await expect(page.getByRole('dialog', { name: 'Edge Hoodie' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page).not.toHaveURL(/product=/);
+  expect(errors).toEqual([]);
+  expect(localRequests).toEqual([]);
+});

@@ -7,18 +7,10 @@
     "build": "rspack build",
     "dev": "rspack dev"
   },
-  "zephyr:dependencies": {
-    "remote_catalog": "turbo_catalog@*",
-    "remote_product": "turbo_product@*",
-    "remote_checkout": "turbo_checkout@*",
-    "remote_account": "turbo_account@*",
-    "remote_design": "turbo_design@*"
-  },
   "dependencies": {
     "@repo/ui": "workspace:*",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "react-router": "^8.5.5",
     "zephyr-examples-storefront": "0.2.0"
   },
   "devDependencies": {

@@ -1,6 +1,6 @@
-import { configure } from '@repo/rspack';
+import { configure, withZephyr } from '@repo/rspack';
 
-export default configure(7421, {
+const config = configure(7421, {
   name: 'turbo_catalog',
   exposes: {
     './Hero': './src/Hero.tsx',
@@ -8,3 +8,5 @@ export default configure(7421, {
     './Campaign': './src/Campaign.tsx',
   },
 });
+
+export default withZephyr()(config);

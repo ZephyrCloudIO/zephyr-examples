@@ -13,12 +13,13 @@ complexity: advanced
 
 [The host task](turbo.json) depends on all five remote builds.
 Run `pnpm turbo run build --dry` to inspect the task graph.
-Each app declares its modules in `rspack.config.ts` and uses [the Rspack factory](packages/rspack/index.ts).
+Each app calls `withZephyr()` in `rspack.config.ts` and uses [the Rspack factory](packages/rspack/index.ts).
 
 `pnpm boundaries` checks package tags with `turbo boundaries`.
+The host selects workspace builds through [its Zephyr configuration](apps/host/zephyr.config.ts). Development uses local servers.
 Apps can import shared packages. Shared packages cannot import apps.
 The host loads `remote_catalog/Hero` through federation. An import from the catalog source would violate the boundary.
-React Router keeps product selection in the URL.
+The browser History API keeps product selection in the URL.
 
 ## Run the store
 
@@ -42,6 +43,7 @@ Open [the host](http://localhost:7420) after all apps start.
 | `turbo_design`     | Design systems     | Versioned buttons, cards and color tokens        | [7425](http://localhost:7425) |
 
 Select **Boundaries** to see which app owns each region. **Inspect Config** shows the remote entries.
+The design remote exposes two themes in one deployment. The host includes the v1.4 fallback.
 Use **DS** to compare v1.4 and v2.0. In **Split**, change a region under **Account → Manage channels**.
 These settings affect only the current tab. They do not change Zephyr tags or deployments.
 

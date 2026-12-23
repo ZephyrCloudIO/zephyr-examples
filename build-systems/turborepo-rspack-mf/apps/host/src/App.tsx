@@ -1,6 +1,5 @@
 import { v1 as fallback, type Kit } from '@repo/ui/tokens';
 import { lazy, useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router';
 import logo from 'zephyr-examples-storefront/assets/zephyr.svg';
 import { campaign, products } from 'zephyr-examples-storefront/catalog';
 import {
@@ -27,17 +26,28 @@ const Account = lazy(() => import('remote_account/Account'));
 
 const recommended = [products[1], products[3], products[4], products[5]];
 
+function selectedProduct() {
+  const sku = new URLSearchParams(location.search).get('product');
+  return products.find((item) => item.sku === sku);
+}
+
 export default function App() {
   const [inspect, setInspect] = useState(false);
   const [config, setConfig] = useState<Region | 'host'>();
   const [mode, setMode] = useState<DesignMode>('v1');
-  const [params, setParams] = useSearchParams();
-  const selected = products.find((item) => item.sku === params.get('product'));
+  const [selected, select] = useState(selectedProduct);
+  useEffect(() => {
+    const sync = () => select(selectedProduct());
+    window.addEventListener('popstate', sync);
+    return () => window.removeEventListener('popstate', sync);
+  }, []);
   function setSelected(item?: Product) {
-    const next = new URLSearchParams(params);
-    if (item) next.set('product', item.sku);
-    else next.delete('product');
-    setParams(next, { replace: !item });
+    const url = new URL(location.href);
+    if (item) url.searchParams.set('product', item.sku);
+    else url.searchParams.delete('product');
+    if (item) history.pushState(null, '', url);
+    else history.replaceState(null, '', url);
+    select(item);
   }
   const [category, setCategory] = useState('');
   const [kits, setKits] = useState<Record<Version, Kit> | null>();

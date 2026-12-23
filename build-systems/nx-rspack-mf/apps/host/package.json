@@ -3,16 +3,11 @@
   "version": "0.0.1",
   "private": true,
   "type": "module",
-  "zephyr:dependencies": {
-    "remote_catalog": "nx_catalog@*",
-    "remote_product": "nx_product@*",
-    "remote_checkout": "nx_checkout@*",
-    "remote_account": "nx_account@*",
-    "remote_design": "nx_design@*"
-  },
   "dependencies": {
     "@store/ui": "workspace:*",
-    "zephyr-examples-storefront": "0.2.0"
+    "zephyr-examples-storefront": "0.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "scripts": {
     "build": "rspack build",

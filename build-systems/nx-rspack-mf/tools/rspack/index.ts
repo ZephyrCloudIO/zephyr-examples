@@ -1,11 +1,11 @@
-import { type ModuleFederationPluginOptions, rspack } from '@rspack/core';
+import { type Configuration, type ModuleFederationPluginOptions, rspack } from '@rspack/core';
 import { ReactRefreshRspackPlugin } from '@rspack/plugin-react-refresh';
-import { withZephyr } from 'zephyr-rspack-plugin';
+export { withZephyr } from 'zephyr-rspack-plugin';
 
 const isDev = process.env.NODE_ENV === 'development';
 
-export function configure(port: number, federation: ModuleFederationPluginOptions) {
-  return withZephyr()({
+export function configure(port: number, federation: ModuleFederationPluginOptions): Configuration {
+  return {
     entry: './src/main.ts',
     devtool: isDev ? 'eval-cheap-module-source-map' : false,
     output: { uniqueName: federation.name, publicPath: 'auto' },
@@ -42,5 +42,5 @@ export function configure(port: number, federation: ModuleFederationPluginOption
         },
       }),
     ],
-  });
+  };
 }

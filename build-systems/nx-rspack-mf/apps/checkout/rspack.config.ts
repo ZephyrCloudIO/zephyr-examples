@@ -1,8 +1,10 @@
-import { configure } from '@store/rspack';
+import { configure, withZephyr } from '@store/rspack';
 
-export default configure(7403, {
+const config = configure(7403, {
   name: 'nx_checkout',
   exposes: {
     './Checkout': './src/Checkout.tsx',
   },
 });
+
+export default withZephyr()(config);

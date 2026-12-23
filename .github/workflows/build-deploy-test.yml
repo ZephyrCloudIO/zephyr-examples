@@ -160,8 +160,11 @@ jobs:
 
       - name: Check storefront package boundaries
         run: |
-          pnpm -C build-systems/nx-rspack-mf run boundaries
-          pnpm -C build-systems/turborepo-rspack-mf run boundaries
+          for example in build-systems/{nx,turborepo}-rspack-mf; do
+            pnpm -C "$example" typecheck
+            pnpm -C "$example" lint
+            pnpm -C "$example" boundaries
+          done
 
       - name: Build all examples
         run: |

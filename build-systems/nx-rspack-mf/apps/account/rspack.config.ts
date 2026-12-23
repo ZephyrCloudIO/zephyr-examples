@@ -1,8 +1,10 @@
-import { configure } from '@store/rspack';
+import { configure, withZephyr } from '@store/rspack';
 
-export default configure(7404, {
+const config = configure(7404, {
   name: 'nx_account',
   exposes: {
     './Account': './src/Account.tsx',
   },
 });
+
+export default withZephyr()(config);

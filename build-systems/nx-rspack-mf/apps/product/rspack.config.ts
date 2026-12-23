@@ -1,9 +1,11 @@
-import { configure } from '@store/rspack';
+import { configure, withZephyr } from '@store/rspack';
 
-export default configure(7402, {
+const config = configure(7402, {
   name: 'nx_product',
   exposes: {
     './Recommendations': './src/Recommendations.tsx',
     './ProductDetail': './src/ProductDetail.tsx',
   },
 });
+
+export default withZephyr()(config);

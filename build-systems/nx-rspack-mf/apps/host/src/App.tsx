@@ -26,11 +26,29 @@ const Account = lazy(() => import('remote_account/Account'));
 
 const recommended = [products[1], products[3], products[4], products[5]];
 
+function selectedProduct() {
+  const sku = new URLSearchParams(location.search).get('product');
+  return products.find(item => item.sku === sku);
+}
+
 export default function App() {
   const [inspect, setInspect] = useState(false);
   const [config, setConfig] = useState<Region | 'host'>();
   const [mode, setMode] = useState<DesignMode>('v1');
-  const [selected, setSelected] = useState<Product>();
+  const [selected, select] = useState(selectedProduct);
+  useEffect(() => {
+    const sync = () => select(selectedProduct());
+    window.addEventListener('popstate', sync);
+    return () => window.removeEventListener('popstate', sync);
+  }, []);
+  function setSelected(item?: Product) {
+    const url = new URL(location.href);
+    if (item) url.searchParams.set('product', item.sku);
+    else url.searchParams.delete('product');
+    if (item) history.pushState(null, '', url);
+    else history.replaceState(null, '', url);
+    select(item);
+  }
   const [category, setCategory] = useState('');
   const [kits, setKits] = useState<Record<Version, Kit> | null>();
   const cart = useCart(products);

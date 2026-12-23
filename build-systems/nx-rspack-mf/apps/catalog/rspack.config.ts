@@ -1,6 +1,6 @@
-import { configure } from '@store/rspack';
+import { configure, withZephyr } from '@store/rspack';
 
-export default configure(7401, {
+const config = configure(7401, {
   name: 'nx_catalog',
   exposes: {
     './Hero': './src/Hero.tsx',
@@ -8,3 +8,5 @@ export default configure(7401, {
     './Campaign': './src/Campaign.tsx',
   },
 });
+
+export default withZephyr()(config);
