@@ -1,1 +1,1 @@
-export type * from 'zephyr-examples-storefront/react';
+export type * from "zephyr-examples-storefront/react";

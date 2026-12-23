@@ -1,1 +1,1 @@
-export { Checkout as default } from 'zephyr-examples-storefront/react';
+export { Checkout as default } from "zephyr-examples-storefront/react";

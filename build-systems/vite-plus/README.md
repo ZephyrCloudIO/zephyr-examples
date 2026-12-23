@@ -8,33 +8,26 @@ features: [module-federation, monorepo, typescript]
 complexity: advanced
 ---
 
-# NEVER LOCALHOST · Vite+ and Module Federation
+# NEVER LOCALHOST · Vite+
 
-The storefront imports its views, catalog, styles and photos from [zephyr-examples-storefront](https://www.npmjs.com/package/zephyr-examples-storefront). The project runs on its own after you copy this directory.
+[Vite+](apps/host/vite.config.ts) builds the five remotes before the host. Run `pnpm exec vp run --dry-run vite-plus-host#build` to inspect the task graph.
+Each task skips caching so the Zephyr plugin runs on every build.
 
-> Use Vite+ to build and deploy five independent React remotes before their storefront host with Zephyr Cloud.
+[The federation settings](federation.ts) define module names and development ports.
+The [registration hook](apps/host/src/entries.ts) reads deployed entries from the Zephyr manifest.
+Keep the Vite alias aligned with the Vite+ engine and the federation runtime aligned with its Vite adapter.
 
-The channel controls simulate design changes in this tab. They do not change Zephyr tags, environments or deployments.
+## Run the store
 
-For a deployed store, use the host URL from `pnpm build`.
-
-## Quick Start
-
-Use Node.js 24 and pnpm 10.33.0. The workspace includes the Vite+ CLI.
+Use Node.js 24 and pnpm 10. Sign in to Zephyr when prompted.
+The [storefront package](https://www.npmjs.com/package/zephyr-examples-storefront) supplies the views, catalog, styles and photos.
 
 ```sh
-npx degit ZephyrCloudIO/zephyr-examples/build-systems/vite-plus my-store
-cd my-store
 pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Sign in to Zephyr if the plugin prompts you. Wait for all six Vite servers to start.
-Open [Zephyr Store](http://127.0.0.1:7440).
-
-## What's Inside
-
-Vite+ runs the apps in parallel during development. Each app has its own Vite configuration, package name and Zephyr deployment.
+Open [the host](http://127.0.0.1:7440) after all apps start.
 
 | App             | Local port | Responsibility                                                |
 | --------------- | ---------- | ------------------------------------------------------------- |
@@ -45,69 +38,20 @@ Vite+ runs the apps in parallel during development. Each app has its own Vite co
 | `apps/account`  | 7444       | Profile and release channels                                  |
 | `apps/design`   | 7445       | Versioned buttons, cards and the v2.0 design tokens           |
 
-The apps import project configuration, cart helpers and fallback styles from the local `@store/gear` package at build time.
-The host loads the five remotes at runtime. Each remote also has a standalone page.
-The [federation definitions](federation.ts) supply the module names and ports to the build, inspector and tests.
+Select **Boundaries** to see which app owns each region. **Inspect Config** shows the remote entries.
+Use **DS** to compare v1.4 and v2.0. In **Split**, change a region under **Account → Manage channels**.
+These settings affect only the current tab. They do not change Zephyr tags or deployments.
 
-## Try the inspector
+## Test and deploy
 
-1. Select **See How Remotes Compose**. The inspector shows the region, bundler and design system version.
-2. Select **Inspect Config** to see the host URL, module names and remote entries.
-3. Select **Manage channels** under Account. Change the catalog from Production to Canary.
-4. Switch between **v1.4**, **Split** and **v2.0**. The host keeps the cart and release choices.
-5. Open **Edge Hoodie**. Choose a size and add it to the cart.
-6. Change the quantity and complete checkout. The demo applies a 20% discount and clears the cart without taking payment.
-
-The store starts on v1.4. In Split mode, Production uses v1.4. Canary and Preview use v2.0.
-Catalog and checkout start on Production. Product starts on Canary. Account starts on Preview.
-These choices affect only the current page. Both versions come from one design system remote.
-
-To check isolation, stop one remote and reload the host. The other regions stay available.
-If the design system fails, the host uses the built-in v1.4 components.
-
-## Build and deploy
-
-Use a Git repository with a remote and a commit. Run the following commands from the workspace root.
+Stop the development servers before testing. Playwright starts them automatically.
 
 ```sh
-pnpm exec vp run --dry-run vite-plus-host#build
-pnpm build
-```
-
-The first command shows the task order without deploying.
-The [host build task](apps/host/vite.config.ts) depends on the five remote builds.
-Vite+ runs up to two remote builds at a time. It waits for all five before building the host.
-The tasks run without caching so the Zephyr Vite plugin deploys each app.
-To deploy one remote independently, run a task such as `pnpm exec vp run vite_plus_product#build`.
-
-The host declares the five apps in `zephyr:dependencies`. Zephyr supplies their URLs in `zephyr-manifest.json`.
-During development, the host sets local entries for the current tab.
-
-## Dependency choices
-
-- Keep the `vite` alias aligned with the `@voidzero-dev/vite-plus-core` version that Vite+ installs. This lets the adapters share one engine.
-- pnpm supplies the Rollup 4 peer dependency for `vite-plugin-zephyr`.
-- Match the host's Module Federation runtime to the Vite adapter. The [registration hook](apps/host/src/entries.ts) applies the Zephyr URL to each lazy remote.
-
-## Check the storefront
-
-```sh
-pnpm exec vp check
-pnpm typecheck
-pnpm exec playwright install chromium --only-shell
+pnpm exec playwright install chromium
 pnpm test
 ```
 
-Playwright starts the local apps if necessary. To check a deployment, supply the host URL from the build output.
-
-```sh
-STORE_URL="<host URL>" pnpm test
-```
-
-Chromium checks desktop and mobile shopping, the inspector, release changes, cart retention, checkout, standalone pages and each remote failure.
-Deployment tests read the host manifest and check for requests to local servers.
-
-## Learn More
-
-- [Vite+ workspace tasks and dependencies](https://viteplus.dev/guide/run)
-- [Zephyr remote dependencies](https://docs.zephyr-cloud.io/features/remote-dependencies)
+Set `STORE_URL` to the deployed host URL to test a deployment.
+Stop the development servers before you deploy. Run `pnpm build` in a Git repository with a remote.
+The build deploys the remotes before the host. Use the URLs in the build log.
+To deploy a single remote, run `pnpm exec vp run vite_plus_product#build`.

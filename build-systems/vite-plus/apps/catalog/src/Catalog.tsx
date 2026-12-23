@@ -1,1 +1,1 @@
-export { Catalog as default } from 'zephyr-examples-storefront/react';
+export { Catalog as default } from "zephyr-examples-storefront/react";

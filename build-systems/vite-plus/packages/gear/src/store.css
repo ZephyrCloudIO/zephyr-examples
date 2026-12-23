@@ -1,5 +1,5 @@
 @import "@fontsource/roboto-condensed/latin-700-italic.css";
-@import 'zephyr-examples-storefront/styles.css';
+@import "zephyr-examples-storefront/styles.css";
 @font-face {
   font-family: Inter;
   src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
@@ -25,11 +25,6 @@
   --btn-r: 8px;
   --field-r: 8px;
 }
-.inspectbar b {
-  color: #fafafa;
-  margin: 0 auto 0 172px;
-}
-/* Boundary inspector: outlines stay inside the layout and never move content. */
 
 .deployments {
   overflow-wrap: anywhere;

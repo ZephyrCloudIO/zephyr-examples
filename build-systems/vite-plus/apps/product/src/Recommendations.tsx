@@ -1,1 +1,1 @@
-export { Recommendations as default } from 'zephyr-examples-storefront/react';
+export { Recommendations as default } from "zephyr-examples-storefront/react";
