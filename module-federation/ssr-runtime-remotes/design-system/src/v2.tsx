@@ -1,4 +1,5 @@
-import { Button, Card, fallback } from '../../shared/components';
+import { Button } from 'zephyr-examples-storefront/react';
+import { Card, fallback } from '../../shared/components';
 import type { Kit } from '../../shared/contracts';
 
 const aurora: Kit = {

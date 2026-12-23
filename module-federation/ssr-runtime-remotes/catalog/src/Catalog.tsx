@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { SearchIcon } from '../../shared/components';
+import { SearchIcon } from 'zephyr-examples-storefront/react';
 import type { CatalogProps } from '../../shared/contracts';
 
 export default function Catalog({

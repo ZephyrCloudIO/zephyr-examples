@@ -1,6 +1,5 @@
 import { Button } from 'zephyr-examples-storefront/react';
 import type { Kit } from './contracts';
-export { Button, Dialog, SearchIcon } from 'zephyr-examples-storefront/react';
 
 export const Card: Kit['Card'] = ({ product, photo, open, quickAdd, build }) => (
   <article className="card" data-build={build}>

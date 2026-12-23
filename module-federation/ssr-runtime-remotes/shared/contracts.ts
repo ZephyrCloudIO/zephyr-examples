@@ -1,11 +1,14 @@
-import type { ComponentType, ButtonHTMLAttributes, CSSProperties } from 'react';
+import type { ComponentType, CSSProperties } from 'react';
+import type {
+  CatalogProps as BaseCatalogProps,
+  Kit as BaseKit,
+  DetailProps,
+  Photo,
+  Product,
+} from 'zephyr-examples-storefront/react';
+export type * from 'zephyr-examples-storefront/react';
 
-import type { Channels, Channel, Line, Photo, Product, Region, Version } from 'zephyr-examples-storefront/types';
-export type * from 'zephyr-examples-storefront/types';
-
-export type Kit = {
-  version: Version;
-  Button: ComponentType<ButtonHTMLAttributes<HTMLButtonElement>>;
+export type Kit = Omit<BaseKit, 'Card'> & {
   Card: ComponentType<{
     product: Product;
     photo: Photo;
@@ -21,31 +24,8 @@ export type CardProps = {
   add: DetailProps['add'];
   ui: Kit;
 };
-export type CatalogProps = {
+export type CatalogProps = Omit<BaseCatalogProps, 'ui'> & {
   ProductCard?: ComponentType<CardProps>;
   add?: DetailProps['add'];
-  products: Product[];
-  open: (product: Product) => void;
-  ui: Kit;
-  category: string;
-  setCategory: (category: string) => void;
-};
-export type HeroProps = { product: Product; compose: () => void; ui: Kit };
-export type CampaignProps = { group: Photo; portrait: Photo };
-export type DetailProps = {
-  product: Product;
-  ui: Kit;
-  add: (product: Product, option: string) => void;
-};
-export type RecommendationsProps = Pick<CatalogProps, 'products' | 'open' | 'ui'>;
-export type CheckoutProps = {
-  lines: Line[];
-  change: (line: Line, delta: number) => void;
-  complete: () => void;
-  ui: Kit;
-};
-export type AccountProps = {
-  channels: Channels;
-  release: (region: Region, channel: Channel) => void;
   ui: Kit;
 };

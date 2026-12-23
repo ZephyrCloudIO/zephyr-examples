@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { fallback, Dialog, SearchIcon } from '../../shared/components';
+import { Dialog, SearchIcon } from 'zephyr-examples-storefront/react';
+import { fallback } from '../../shared/components';
 import { useCart } from '../../shared/cart';
 import { useChannels } from '../../shared/channels';
 import type { Product, Region } from '../../shared/contracts';
