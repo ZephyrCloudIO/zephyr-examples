@@ -14,6 +14,7 @@
     "@angular/build": "22.1.9",
     "@angular/compiler": "22.1.8",
     "@angular/compiler-cli": "22.1.8",
+    "@babel/core": "8.0.1",
     "@module-federation/vite": "1.26.2",
     "@playwright/test": "1.66.1",
     "@types/node": "24.19.5",

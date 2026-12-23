@@ -1,8 +1,5 @@
 import { Component } from '@angular/core';
-import { fallback, Store } from 'zephyr-examples-storefront/angular';
-import { Hero } from './Hero';
-import { Catalog } from './Catalog';
-import { Campaign } from './Campaign';
+import { Hero, Catalog, Campaign, fallback, Store } from 'zephyr-examples-storefront/angular';
 
 @Component({
   selector: 'app-root',

@@ -1,4 +1,6 @@
 import angular from '@analogjs/vite-plugin-angular';
+import linker from '@angular/compiler-cli/linker/babel';
+import { transformAsync } from '@babel/core';
 import { defineConfig } from 'vite';
 import { withZephyr, type ModuleFederationOptions } from 'vite-plugin-zephyr';
 
@@ -17,7 +19,22 @@ export function storefront(port: number, app: ModuleFederationOptions) {
     },
   };
   return defineConfig({
-    plugins: [angular(), withZephyr({ mfConfig })],
+    plugins: [
+      angular(),
+      // Analog links fesm bundles. The storefront ships partial Angular declarations in dist/angular.
+      {
+        name: 'link-storefront',
+        apply: 'build',
+        transform: {
+          filter: { id: /zephyr-examples-storefront\/dist\/angular\/.*\.js$/, code: /ɵɵngDeclare/ },
+          async handler(code, filename) {
+            const result = await transformAsync(code, { filename, plugins: [linker], sourceMaps: true });
+            return result?.code ? { code: result.code, map: JSON.stringify(result.map) } : null;
+          },
+        },
+      },
+      withZephyr({ mfConfig }),
+    ],
     server: { port, strictPort: true, origin: 'http://localhost:' + port },
   });
 }

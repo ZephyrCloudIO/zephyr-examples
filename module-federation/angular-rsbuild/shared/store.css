@@ -10,14 +10,12 @@
   height: 460px;
 }
 @media (max-width: 1240px) {
-  [data-inspect] .body,
-  [data-inspect] .rail {
+  [data-inspect] .body {
     row-gap: 48px;
   }
 }
 @media (max-width: 860px) {
-  .campaign store-campaign > img,
-  .campaign figure img {
+  .campaign store-campaign > img {
     height: auto;
   }
 }

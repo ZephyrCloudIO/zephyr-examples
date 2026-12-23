@@ -1,42 +1,35 @@
 declare module 'angular_vite_catalog/Hero' {
-  import type { Type } from '@angular/core';
-  export const Hero: Type<unknown>;
+  export { Hero } from 'zephyr-examples-storefront/angular';
   export const entry: string;
 }
 
 declare module 'angular_vite_catalog/Catalog' {
-  import type { Type } from '@angular/core';
-  export const Catalog: Type<unknown>;
+  export { Catalog } from 'zephyr-examples-storefront/angular';
   export const entry: string;
 }
 
 declare module 'angular_vite_catalog/Campaign' {
-  import type { Type } from '@angular/core';
-  export const Campaign: Type<unknown>;
+  export { Campaign } from 'zephyr-examples-storefront/angular';
   export const entry: string;
 }
 
 declare module 'angular_vite_product/Recommendations' {
-  import type { Type } from '@angular/core';
-  export const Recommendations: Type<unknown>;
+  export { Recommendations } from 'zephyr-examples-storefront/angular';
   export const entry: string;
 }
 
 declare module 'angular_vite_product/ProductDetail' {
-  import type { Type } from '@angular/core';
-  export const ProductDetail: Type<unknown>;
+  export { ProductDetail } from 'zephyr-examples-storefront/angular';
   export const entry: string;
 }
 
 declare module 'angular_vite_account/Account' {
-  import type { Type } from '@angular/core';
-  export const Account: Type<unknown>;
+  export { Account } from 'zephyr-examples-storefront/angular';
   export const entry: string;
 }
 
 declare module 'angular_vite_checkout/Checkout' {
-  import type { Type } from '@angular/core';
-  export const Checkout: Type<unknown>;
+  export { Checkout } from 'zephyr-examples-storefront/angular';
   export const entry: string;
 }
 
