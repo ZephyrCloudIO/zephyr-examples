@@ -11,7 +11,7 @@
   "dependencies": {
     "@angular/common": "20.3.19",
     "@angular/compiler": "20.3.19",
-    "@angular/core": "20.3.19",
+    "@angular/core": "21.2.20",
     "@angular/platform-browser": "20.3.19",
     "@angular/router": "20.3.32",
     "@angular/ssr": "20.3.19",
