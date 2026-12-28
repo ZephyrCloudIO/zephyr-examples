@@ -12,22 +12,22 @@ importers:
     dependencies:
       '@angular/common':
         specifier: 20.3.19
-        version: 20.3.19(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2)
+        version: 20.3.19(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2)
       '@angular/compiler':
         specifier: 20.3.19
         version: 20.3.19
       '@angular/core':
-        specifier: 20.3.19
-        version: 20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1)
+        specifier: 21.2.20
+        version: 21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1)
       '@angular/platform-browser':
         specifier: 20.3.19
-        version: 20.3.19(@angular/common@20.3.19(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))
+        version: 20.3.19(@angular/common@20.3.19(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))
       '@angular/router':
         specifier: 20.3.32
-        version: 20.3.32(@angular/common@20.3.19(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@20.3.19(@angular/common@20.3.19(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2)
+        version: 20.3.32(@angular/common@20.3.19(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@20.3.19(@angular/common@20.3.19(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2)
       '@angular/ssr':
         specifier: 20.3.19
-        version: 20.3.19(@angular/common@20.3.19(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/router@20.3.32(@angular/common@20.3.19(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@20.3.19(@angular/common@20.3.19(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2))
+        version: 20.3.19(@angular/common@20.3.19(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/router@20.3.32(@angular/common@20.3.19(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@20.3.19(@angular/common@20.3.19(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2))
       rxjs:
         specifier: ^7.8.2
         version: 7.8.2
@@ -46,7 +46,7 @@ importers:
         version: 2.4.0(@rsbuild/core@1.7.5)(@rspack/core@1.7.11(@swc/helpers@0.5.21))(node-fetch@2.7.0(encoding@0.1.13))(typescript@5.8.3)
       '@nx/angular-rsbuild':
         specifier: ^21.2.0
-        version: 21.2.0(4f2f5a85c061ccfa77e870e77cd4123c)
+        version: 21.2.0(f7505f5aa6afdd87e89cb5cd1944d825)
       '@rsbuild/core':
         specifier: ^1.7.5
         version: 1.7.5
@@ -55,28 +55,28 @@ importers:
         version: 5.8.3
       zephyr-rsbuild-plugin:
         specifier: latest
-        version: 1.9.0(@rsbuild/core@1.7.5)(@rspack/core@1.7.11(@swc/helpers@0.5.21))(supports-color@8.1.1)
+        version: 1.11.1(@rsbuild/core@1.7.5)(@rspack/core@1.7.11(@swc/helpers@0.5.21))(supports-color@8.1.1)
 
   remote:
     dependencies:
       '@angular/common':
         specifier: 20.3.19
-        version: 20.3.19(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2)
+        version: 20.3.19(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2)
       '@angular/compiler':
         specifier: 20.3.19
         version: 20.3.19
       '@angular/core':
-        specifier: 20.3.19
-        version: 20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1)
+        specifier: 21.2.20
+        version: 21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1)
       '@angular/platform-browser':
         specifier: 20.3.19
-        version: 20.3.19(@angular/common@20.3.19(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))
+        version: 20.3.19(@angular/common@20.3.19(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))
       '@angular/router':
         specifier: 20.3.32
-        version: 20.3.32(@angular/common@20.3.19(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@20.3.19(@angular/common@20.3.19(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2)
+        version: 20.3.32(@angular/common@20.3.19(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@20.3.19(@angular/common@20.3.19(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2)
       '@angular/ssr':
         specifier: 20.3.19
-        version: 20.3.19(@angular/common@20.3.19(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/router@20.3.32(@angular/common@20.3.19(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@20.3.19(@angular/common@20.3.19(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2))
+        version: 20.3.19(@angular/common@20.3.19(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/router@20.3.32(@angular/common@20.3.19(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@20.3.19(@angular/common@20.3.19(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2))
       rxjs:
         specifier: ^7.8.2
         version: 7.8.2
@@ -95,7 +95,7 @@ importers:
         version: 2.4.0(@rsbuild/core@1.7.5)(@rspack/core@1.7.11(@swc/helpers@0.5.21))(node-fetch@2.7.0(encoding@0.1.13))(typescript@5.8.3)
       '@nx/angular-rsbuild':
         specifier: ^21.2.0
-        version: 21.2.0(4f2f5a85c061ccfa77e870e77cd4123c)
+        version: 21.2.0(f7505f5aa6afdd87e89cb5cd1944d825)
       '@rsbuild/core':
         specifier: ^1.7.5
         version: 1.7.5
@@ -104,7 +104,7 @@ importers:
         version: 5.8.3
       zephyr-rsbuild-plugin:
         specifier: latest
-        version: 1.9.0(@rsbuild/core@1.7.5)(@rspack/core@1.7.11(@swc/helpers@0.5.21))(supports-color@8.1.1)
+        version: 1.11.1(@rsbuild/core@1.7.5)(@rspack/core@1.7.11(@swc/helpers@0.5.21))(supports-color@8.1.1)
 
 packages:
 
@@ -193,13 +193,13 @@ packages:
     resolution: {integrity: sha512-ETkgDKm0l2PuaBubgPJe0ccy8kE75DFu6/zKcz7TUuk3KrKF2OZAopbbjftsUSZGeCNvCdqHzjmcL6hQ6oAOwA==}
     engines: {node: ^20.19.0 || ^22.12.0 || >=24.0.0}
 
-  '@angular/core@20.3.19':
-    resolution: {integrity: sha512-SYnwW+q51bQoPtGFoGovm1P5GK9fMEXsG0lGaEAUapjskblAYyX7hLlM/jgueSojv2SjhqNF8aXR+gjHLhZVNA==}
+  '@angular/core@21.2.20':
+    resolution: {integrity: sha512-4yp6EKd1VJHUOiKmd3+s9UUXtBGsdO/IKewABuPXZ+UdrXPQSRMhgnMt49yqgz29XS7jSHyq6nZgt0CXOVEDZg==}
     engines: {node: ^20.19.0 || ^22.12.0 || >=24.0.0}
     peerDependencies:
-      '@angular/compiler': 20.3.19
+      '@angular/compiler': 21.2.20
       rxjs: ^6.5.3 || ^7.4.0
-      zone.js: ~0.15.0
+      zone.js: ~0.15.0 || ~0.16.0
     peerDependenciesMeta:
       '@angular/compiler':
         optional: true
@@ -2531,24 +2531,24 @@ packages:
     resolution: {integrity: sha512-U/PBtDf35ff0D8X8D0jfdzHYEPFxAI7jJlxZXwCSez5M3190m+QobIfh+sWDWSHMCWWJN2AWamkegn6vr6YBTw==}
     engines: {node: '>=18'}
 
-  zephyr-agent@1.9.0:
-    resolution: {integrity: sha512-77LdW+lF+nCBU1zT65Exmtljj2CrI1r2BSuPVpCTDAkuGemenmwHyaMp1HgnyJHSHWakdRYs4LizcpZvAry4dw==}
+  zephyr-agent@1.11.1:
+    resolution: {integrity: sha512-utjKaesEyIshoLk1aSO4+d2s7/lBBZFUdwTBoZT+rCffSzZOCKf0PxdJQ9Bic1GGkEuBFp4C9yO07EYxxWqR3w==}
 
-  zephyr-edge-contract@1.9.0:
-    resolution: {integrity: sha512-G93o2CkhTlJjyNem6cYx1nfnEYbWxDwHRrD6mgd/8+hF/OedxFhtTdSUzXf6YdRD8BtZUBzJOEDZEKTHeDEr6g==}
+  zephyr-edge-contract@1.11.1:
+    resolution: {integrity: sha512-zm751TI/D/Ojf6ki3L+ZhJT+vesYh6KKv2NbQq7ulgRpZjrLtTJxTDm/bnIAcBD9plDJEYy/UiEe09A4tVrx/Q==}
 
-  zephyr-rsbuild-plugin@1.9.0:
-    resolution: {integrity: sha512-j8irAutwQtY5FR7n08PxfBxpp8x+4Io0DmHSU9JvgtPpXZsUbNXk3Y4gxFc9X2PPN6Q3+g1lVzcqFCpcGFhzAg==}
+  zephyr-rsbuild-plugin@1.11.1:
+    resolution: {integrity: sha512-7lwzsW44Z+HPvmPuQBpOexAZH0xa0+/FGvi2ugBXXvs+Fz9FU3bAYu5+cEjHyTbbdG4Tbq8m1Rotivh0A9nVWg==}
     peerDependencies:
       '@rsbuild/core': ^1.0.0 || ^2.0.0-0
 
-  zephyr-rspack-plugin@1.9.0:
-    resolution: {integrity: sha512-0z1sU8KoPNNytCju4xZkJ3zGZcU07cS57g4mqy0CnuaidHvy+D9LRVOmQqX5sqjUnXCkunY+SHCnh4ZhGKyLMQ==}
+  zephyr-rspack-plugin@1.11.1:
+    resolution: {integrity: sha512-UYEvf9aUdlZce7nr7gWM46yOYt91+z3AOKu3rJkf1c173Y42Zr8t7LYUtZAALDKnd6WhhdlfHuuTGYvY593yrw==}
     peerDependencies:
       '@rspack/core': ^1.0.0 || ^2.0.0-0
 
-  zephyr-xpack-internal@1.9.0:
-    resolution: {integrity: sha512-h6jXO1wiTByzN9Sb+uht/5jX8/5aMrL68s/a+rZkoOoyMx2u8NsP2bzMoXtrJw2mO8ZnIt+GQW4tALOgHBW1lw==}
+  zephyr-xpack-internal@1.11.1:
+    resolution: {integrity: sha512-LlHBawzfCGVr67Aj5JEmYNAV3FyXdQDIXPAadc/0wwdv2L+GtuWUQi7FED3YZgKFDvew9sovGnYyFpu1HHuRtw==}
 
   zone.js@0.15.1:
     resolution: {integrity: sha512-XE96n56IQpJM7NAoXswY3XRLcWFW83xe0BiAOeMD7K5k5xecOeul3Qcpx6GqEeeHNkW5DWL5zOyTbEfB4eti8w==}
@@ -2578,7 +2578,7 @@ snapshots:
     optionalDependencies:
       chokidar: 4.0.3
 
-  '@angular/build@20.1.6(4c7c39e8c4296c2956ba89187807bf2c)':
+  '@angular/build@20.1.6(af53402461a12c871878792fe763cdc6)':
     dependencies:
       '@ampproject/remapping': 2.3.0
       '@angular-devkit/architect': 0.2001.6(chokidar@4.0.3)
@@ -2611,9 +2611,9 @@ snapshots:
       vite: 7.0.6(jiti@2.6.1)(less@4.6.4)(sass-embedded@1.99.0)(sass@1.89.2)
       watchpack: 2.4.4
     optionalDependencies:
-      '@angular/core': 20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1)
-      '@angular/platform-browser': 20.3.19(@angular/common@20.3.19(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))
-      '@angular/ssr': 20.3.19(@angular/common@20.3.19(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/router@20.3.32(@angular/common@20.3.19(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@20.3.19(@angular/common@20.3.19(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2))
+      '@angular/core': 21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1)
+      '@angular/platform-browser': 20.3.19(@angular/common@20.3.19(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))
+      '@angular/ssr': 20.3.19(@angular/common@20.3.19(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/router@20.3.32(@angular/common@20.3.19(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@20.3.19(@angular/common@20.3.19(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2))
       less: 4.6.4
       lmdb: 3.4.1
       postcss: 8.5.13
@@ -2630,9 +2630,9 @@ snapshots:
       - tsx
       - yaml
 
-  '@angular/common@20.3.19(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2)':
+  '@angular/common@20.3.19(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2)':
     dependencies:
-      '@angular/core': 20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1)
+      '@angular/core': 21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1)
       rxjs: 7.8.2
       tslib: 2.8.1
 
@@ -2656,7 +2656,7 @@ snapshots:
     dependencies:
       tslib: 2.8.1
 
-  '@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1)':
+  '@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1)':
     dependencies:
       rxjs: 7.8.2
       tslib: 2.8.1
@@ -2664,25 +2664,25 @@ snapshots:
       '@angular/compiler': 20.3.19
       zone.js: 0.15.1
 
-  '@angular/platform-browser@20.3.19(@angular/common@20.3.19(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))':
+  '@angular/platform-browser@20.3.19(@angular/common@20.3.19(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))':
     dependencies:
-      '@angular/common': 20.3.19(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2)
-      '@angular/core': 20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1)
+      '@angular/common': 20.3.19(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2)
+      '@angular/core': 21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1)
       tslib: 2.8.1
 
-  '@angular/router@20.3.32(@angular/common@20.3.19(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@20.3.19(@angular/common@20.3.19(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2)':
+  '@angular/router@20.3.32(@angular/common@20.3.19(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@20.3.19(@angular/common@20.3.19(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2)':
     dependencies:
-      '@angular/common': 20.3.19(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2)
-      '@angular/core': 20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1)
-      '@angular/platform-browser': 20.3.19(@angular/common@20.3.19(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))
+      '@angular/common': 20.3.19(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2)
+      '@angular/core': 21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1)
+      '@angular/platform-browser': 20.3.19(@angular/common@20.3.19(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))
       rxjs: 7.8.2
       tslib: 2.8.1
 
-  '@angular/ssr@20.3.19(@angular/common@20.3.19(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/router@20.3.32(@angular/common@20.3.19(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@20.3.19(@angular/common@20.3.19(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2))':
+  '@angular/ssr@20.3.19(@angular/common@20.3.19(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/router@20.3.32(@angular/common@20.3.19(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@20.3.19(@angular/common@20.3.19(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2))':
     dependencies:
-      '@angular/common': 20.3.19(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2)
-      '@angular/core': 20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1)
-      '@angular/router': 20.3.32(@angular/common@20.3.19(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@20.3.19(@angular/common@20.3.19(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2)
+      '@angular/common': 20.3.19(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2)
+      '@angular/core': 21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1)
+      '@angular/router': 20.3.32(@angular/common@20.3.19(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@20.3.19(@angular/common@20.3.19(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2)
       tslib: 2.8.1
 
   '@babel/code-frame@7.29.0':
@@ -3278,11 +3278,11 @@ snapshots:
       '@tybys/wasm-util': 0.10.2
     optional: true
 
-  '@nx/angular-rsbuild@21.2.0(4f2f5a85c061ccfa77e870e77cd4123c)':
+  '@nx/angular-rsbuild@21.2.0(f7505f5aa6afdd87e89cb5cd1944d825)':
     dependencies:
-      '@angular/common': 20.3.19(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2)
-      '@angular/ssr': 20.3.19(@angular/common@20.3.19(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/router@20.3.32(@angular/common@20.3.19(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@20.3.19(@angular/common@20.3.19(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@20.3.19(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2))
-      '@nx/angular-rspack-compiler': 21.2.0(62a94498dc1da422e05342d112eedded)
+      '@angular/common': 20.3.19(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2)
+      '@angular/ssr': 20.3.19(@angular/common@20.3.19(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/router@20.3.32(@angular/common@20.3.19(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@20.3.19(@angular/common@20.3.19(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.20(@angular/compiler@20.3.19)(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2))
+      '@nx/angular-rspack-compiler': 21.2.0(d36e5fb0cf7f131094d4b92dda278440)
       '@rsbuild/core': 1.7.5
       '@rsbuild/plugin-less': 1.6.3(@rsbuild/core@1.7.5)(@rspack/core@1.7.11(@swc/helpers@0.5.21))
       '@rsbuild/plugin-sass': 1.5.2(@rsbuild/core@1.7.5)
@@ -3317,9 +3317,9 @@ snapshots:
       - webpack
       - yaml
 
-  '@nx/angular-rspack-compiler@21.2.0(62a94498dc1da422e05342d112eedded)':
+  '@nx/angular-rspack-compiler@21.2.0(d36e5fb0cf7f131094d4b92dda278440)':
     dependencies:
-      '@angular/build': 20.1.6(4c7c39e8c4296c2956ba89187807bf2c)
+      '@angular/build': 20.1.6(af53402461a12c871878792fe763cdc6)
       '@angular/compiler-cli': 20.3.19(@angular/compiler@20.3.19)(supports-color@8.1.1)(typescript@5.8.3)
       '@rsbuild/core': 1.7.5
       sass-embedded: 1.99.0
@@ -4912,7 +4912,7 @@ snapshots:
 
   yoctocolors-cjs@2.1.3: {}
 
-  zephyr-agent@1.9.0(supports-color@8.1.1):
+  zephyr-agent@1.11.1(supports-color@8.1.1):
     dependencies:
       '@bybrave/proper-lockfile2': 5.0.0
       '@toon-format/toon': 4.4.0
@@ -4924,37 +4924,37 @@ snapshots:
       jiti: 2.7.0
       jose: 6.3.0
       open: 11.0.4
-      zephyr-edge-contract: 1.9.0
+      zephyr-edge-contract: 1.11.1
     transitivePeerDependencies:
       - kerberos
       - supports-color
 
-  zephyr-edge-contract@1.9.0: {}
+  zephyr-edge-contract@1.11.1: {}
 
-  zephyr-rsbuild-plugin@1.9.0(@rsbuild/core@1.7.5)(@rspack/core@1.7.11(@swc/helpers@0.5.21))(supports-color@8.1.1):
+  zephyr-rsbuild-plugin@1.11.1(@rsbuild/core@1.7.5)(@rspack/core@1.7.11(@swc/helpers@0.5.21))(supports-color@8.1.1):
     dependencies:
       '@rsbuild/core': 1.7.5
-      zephyr-agent: 1.9.0(supports-color@8.1.1)
-      zephyr-rspack-plugin: 1.9.0(@rspack/core@1.7.11(@swc/helpers@0.5.21))(supports-color@8.1.1)
-      zephyr-xpack-internal: 1.9.0(supports-color@8.1.1)
+      zephyr-agent: 1.11.1(supports-color@8.1.1)
+      zephyr-rspack-plugin: 1.11.1(@rspack/core@1.7.11(@swc/helpers@0.5.21))(supports-color@8.1.1)
+      zephyr-xpack-internal: 1.11.1(supports-color@8.1.1)
     transitivePeerDependencies:
       - '@rspack/core'
       - kerberos
       - supports-color
 
-  zephyr-rspack-plugin@1.9.0(@rspack/core@1.7.11(@swc/helpers@0.5.21))(supports-color@8.1.1):
+  zephyr-rspack-plugin@1.11.1(@rspack/core@1.7.11(@swc/helpers@0.5.21))(supports-color@8.1.1):
     dependencies:
       '@rspack/core': 1.7.11(@swc/helpers@0.5.21)
-      zephyr-agent: 1.9.0(supports-color@8.1.1)
-      zephyr-xpack-internal: 1.9.0(supports-color@8.1.1)
+      zephyr-agent: 1.11.1(supports-color@8.1.1)
+      zephyr-xpack-internal: 1.11.1(supports-color@8.1.1)
     transitivePeerDependencies:
       - kerberos
       - supports-color
 
-  zephyr-xpack-internal@1.9.0(supports-color@8.1.1):
+  zephyr-xpack-internal@1.11.1(supports-color@8.1.1):
     dependencies:
-      zephyr-agent: 1.9.0(supports-color@8.1.1)
-      zephyr-edge-contract: 1.9.0
+      zephyr-agent: 1.11.1(supports-color@8.1.1)
+      zephyr-edge-contract: 1.11.1
     transitivePeerDependencies:
       - kerberos
       - supports-color
