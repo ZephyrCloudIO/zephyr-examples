@@ -25,7 +25,7 @@ importers:
         version: 2.16.0(@swc/helpers@0.5.21)
       parcel-reporter-zephyr:
         specifier: latest
-        version: 1.9.0(@parcel/plugin@2.16.0(@parcel/core@2.16.0(@swc/helpers@0.5.21)))(@parcel/types@2.16.0(@parcel/core@2.16.0(@swc/helpers@0.5.21)))
+        version: 1.11.1(@parcel/plugin@2.16.0(@parcel/core@2.16.0(@swc/helpers@0.5.21)))(@parcel/types@2.16.0(@parcel/core@2.16.0(@swc/helpers@0.5.21)))
       process:
         specifier: ^0.11.10
         version: 0.11.10
@@ -49,7 +49,7 @@ importers:
         specifier: ^1.6.0
         version: 1.7.6(@swc/helpers@0.5.21)
       '@rspack/plugin-react-refresh':
-        specifier: ^1.5.2
+        specifier: ^1.6.1
         version: 1.6.1(react-refresh@0.18.0)
       '@types/react':
         specifier: ^19.2.2
@@ -65,7 +65,7 @@ importers:
         version: 5.9.3
       zephyr-rspack-plugin:
         specifier: latest
-        version: 1.9.0(@rspack/core@1.7.6(@swc/helpers@0.5.21))
+        version: 1.11.1(@rspack/core@1.7.6(@swc/helpers@0.5.21))
 
   bundlers/react-vite:
     dependencies:
@@ -77,7 +77,7 @@ importers:
         version: 19.2.4(react@19.2.4)
       vite-plugin-zephyr:
         specifier: latest
-        version: 1.9.0(@module-federation/vite@1.15.1(rollup@4.70.0)(typescript@5.9.3)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)))(rollup@4.70.0)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))
+        version: 1.11.1(@module-federation/vite@1.15.1(rollup@4.70.0)(typescript@5.9.3)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)))(rollup@4.70.0)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))
     devDependencies:
       '@types/react':
         specifier: ^19.2.2
@@ -133,7 +133,7 @@ importers:
         version: 1.0.0-beta.46
       zephyr-rolldown-plugin:
         specifier: latest
-        version: 1.9.0(rolldown@1.0.0-beta.46)
+        version: 1.11.1(rolldown@1.0.0-beta.46)
 
   bundlers/rollup-react:
     dependencies:
@@ -145,7 +145,7 @@ importers:
         version: 19.2.4(react@19.2.4)
       rollup-plugin-zephyr:
         specifier: latest
-        version: 1.9.0(rollup@4.60.0)
+        version: 1.11.1(rollup@4.60.0)
     devDependencies:
       '@babel/preset-react':
         specifier: ^7.28.5
@@ -233,7 +233,7 @@ importers:
         version: 4.1.8(@types/node@24.12.2)(happy-dom@20.8.9)(jsdom@27.4.0(@noble/hashes@1.8.0))(rolldown-vite@7.3.1(@types/node@24.12.2)(esbuild@0.27.3)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))
       zephyr-rolldown-plugin:
         specifier: latest
-        version: 1.9.0(rolldown@1.0.0-rc.17)
+        version: 1.11.1(rolldown@1.0.0-rc.17)
 
   frameworks/angular-vite:
     dependencies:
@@ -266,7 +266,7 @@ importers:
         version: 2.8.1
       vite-plugin-zephyr:
         specifier: latest
-        version: 1.9.0(@module-federation/vite@1.15.1(rollup@4.70.0)(typescript@5.9.3)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.90.0)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)))(rollup@4.70.0)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.90.0)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))
+        version: 1.11.1(@module-federation/vite@1.15.1(rollup@4.70.0)(typescript@5.9.3)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.90.0)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)))(rollup@4.70.0)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.90.0)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))
       zone.js:
         specifier: ^0.15.1
         version: 0.15.1
@@ -307,7 +307,7 @@ importers:
     devDependencies:
       zephyr-astro-integration:
         specifier: latest
-        version: 1.9.0(astro@5.18.1(@types/node@26.6.11)(db0@0.3.4)(jiti@2.7.0)(lightningcss@1.32.0)(rollup@4.70.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(typescript@5.9.3)(yaml@2.8.2))(vite@8.0.10(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))
+        version: 1.11.1(astro@5.18.1(@types/node@26.6.11)(db0@0.3.4)(jiti@2.7.0)(lightningcss@1.32.0)(rollup@4.70.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(typescript@5.9.3)(yaml@2.8.2))(vite@8.0.10(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))
 
   frameworks/ember-vite:
     devDependencies:
@@ -460,7 +460,7 @@ importers:
         version: 7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)
       vite-plugin-zephyr:
         specifier: latest
-        version: 1.9.0(@module-federation/vite@1.15.1(rollup@4.70.0)(typescript@5.9.3)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)))(rollup@4.70.0)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))
+        version: 1.11.1(@module-federation/vite@1.15.1(rollup@4.70.0)(typescript@5.9.3)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)))(rollup@4.70.0)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))
 
   frameworks/modernjs:
     dependencies:
@@ -506,10 +506,10 @@ importers:
         version: 5.9.3
       zephyr-modernjs-plugin:
         specifier: latest
-        version: 1.9.0(@modern-js/app-tools@2.70.8(@rspack/core@1.7.11(@swc/helpers@0.5.18))(encoding@0.1.13)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(rollup@4.70.0)(styled-components@5.3.11(@babel/core@7.29.7)(react-dom@19.2.4(react@19.2.4))(react-is@18.3.1)(react@19.2.4))(tsconfig-paths@4.2.0)(type-fest@4.41.0)(typescript@5.9.3)(webpack-dev-server@5.2.6(webpack@5.105.1(esbuild@0.25.5))))(zephyr-rspack-plugin@1.9.0(@rspack/core@1.7.11(@swc/helpers@0.5.18)))
+        version: 1.11.1(@modern-js/app-tools@2.70.8(@rspack/core@1.7.11(@swc/helpers@0.5.18))(encoding@0.1.13)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(rollup@4.70.0)(styled-components@5.3.11(@babel/core@7.29.7)(react-dom@19.2.4(react@19.2.4))(react-is@18.3.1)(react@19.2.4))(tsconfig-paths@4.2.0)(type-fest@4.41.0)(typescript@5.9.3)(webpack-dev-server@5.2.6(webpack@5.105.1(esbuild@0.25.5))))(zephyr-rspack-plugin@1.11.1(@rspack/core@1.7.11(@swc/helpers@0.5.18)))
       zephyr-rspack-plugin:
         specifier: latest
-        version: 1.9.0(@rspack/core@1.7.11(@swc/helpers@0.5.18))
+        version: 1.11.1(@rspack/core@1.7.11(@swc/helpers@0.5.18))
 
   frameworks/rspress:
     dependencies:
@@ -539,7 +539,7 @@ importers:
         version: 3.3.3
       zephyr-rspress-plugin:
         specifier: latest
-        version: 1.9.0(@rsbuild/core@1.7.3)(@rspack/core@1.7.6(@swc/helpers@0.5.18))(@rspress/core@1.45.8(tslib@2.9.1)(webpack@5.105.1))
+        version: 1.11.1(@rsbuild/core@1.7.3)(@rspack/core@1.7.6(@swc/helpers@0.5.18))(@rspress/core@1.45.8(tslib@2.9.1)(webpack@5.105.1))
     devDependencies:
       '@types/node':
         specifier: ^24.12.0
@@ -552,7 +552,7 @@ importers:
         version: 1.9.11
       vite-plugin-zephyr:
         specifier: latest
-        version: 1.9.0(@module-federation/vite@1.15.1(rollup@4.70.0)(typescript@5.9.3)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)))(rollup@4.70.0)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))
+        version: 1.11.1(@module-federation/vite@1.15.1(rollup@4.70.0)(typescript@5.9.3)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)))(rollup@4.70.0)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))
     devDependencies:
       typescript:
         specifier: ^5.9.3
@@ -568,7 +568,7 @@ importers:
     dependencies:
       vite-plugin-zephyr:
         specifier: latest
-        version: 1.9.0(@module-federation/vite@1.15.1(rollup@4.70.0)(typescript@5.9.3)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)))(rollup@4.70.0)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))
+        version: 1.11.1(@module-federation/vite@1.15.1(rollup@4.70.0)(typescript@5.9.3)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)))(rollup@4.70.0)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))
     devDependencies:
       '@sveltejs/vite-plugin-svelte':
         specifier: ^6.2.1
@@ -629,7 +629,7 @@ importers:
         version: 4.2.2
       vite-plugin-tanstack-start-zephyr:
         specifier: latest
-        version: 1.9.0(@tanstack/react-start@1.167.16(@rsbuild/core@1.7.5)(crossws@0.4.4(srvx@0.11.22))(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(vite-plugin-solid@2.11.11(@testing-library/jest-dom@6.9.1)(solid-js@1.9.11)(vite@7.3.1(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)))(vite@7.3.1(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))(webpack@5.105.1))(vite@7.3.1(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))
+        version: 1.11.1(@tanstack/react-start@1.167.16(@rsbuild/core@1.7.5)(crossws@0.4.4(srvx@0.11.22))(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(vite-plugin-solid@2.11.11(@testing-library/jest-dom@6.9.1)(solid-js@1.9.11)(vite@7.3.1(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)))(vite@7.3.1(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))(webpack@5.105.1))(vite@7.3.1(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))
       vite-tsconfig-paths:
         specifier: ^6.0.2
         version: 6.1.1(typescript@5.9.3)(vite@7.3.1(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))
@@ -723,7 +723,7 @@ importers:
         version: 5.8.3
       zephyr-rsbuild-plugin:
         specifier: latest
-        version: 1.9.0(@rsbuild/core@1.7.5)(@rspack/core@1.7.11(@swc/helpers@0.5.21))
+        version: 1.11.1(@rsbuild/core@1.7.5)(@rspack/core@1.7.11(@swc/helpers@0.5.21))
 
   module-federation/angular-rsbuild/remote:
     dependencies:
@@ -772,7 +772,7 @@ importers:
         version: 5.8.3
       zephyr-rsbuild-plugin:
         specifier: latest
-        version: 1.9.0(@rsbuild/core@1.7.5)(@rspack/core@1.7.11(@swc/helpers@0.5.21))
+        version: 1.11.1(@rsbuild/core@1.7.5)(@rspack/core@1.7.11(@swc/helpers@0.5.21))
 
   module-federation/angular-vite:
     devDependencies:
@@ -781,7 +781,7 @@ importers:
         version: 1.15.1(rollup@4.70.0)(typescript@5.9.3)(vite@8.0.10(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))
       vite-plugin-zephyr:
         specifier: latest
-        version: 1.9.0(@module-federation/vite@1.15.1(rollup@4.70.0)(typescript@5.9.3)(vite@8.0.10(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)))(rollup@4.70.0)(vite@8.0.10(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))
+        version: 1.11.1(@module-federation/vite@1.15.1(rollup@4.70.0)(typescript@5.9.3)(vite@8.0.10(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)))(rollup@4.70.0)(vite@8.0.10(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))
 
   module-federation/angular-vite/host:
     dependencies:
@@ -827,7 +827,7 @@ importers:
         version: 8.0.10(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)
       vite-plugin-zephyr:
         specifier: latest
-        version: 1.9.0(@module-federation/vite@1.15.1(rollup@4.70.0)(typescript@5.9.3)(vite@8.0.10(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)))(rollup@4.70.0)(vite@8.0.10(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))
+        version: 1.11.1(@module-federation/vite@1.15.1(rollup@4.70.0)(typescript@5.9.3)(vite@8.0.10(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)))(rollup@4.70.0)(vite@8.0.10(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))
 
   module-federation/angular-vite/remote:
     dependencies:
@@ -873,7 +873,7 @@ importers:
         version: 8.0.10(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)
       vite-plugin-zephyr:
         specifier: latest
-        version: 1.9.0(@module-federation/vite@1.15.1(rollup@4.70.0)(typescript@5.9.3)(vite@8.0.10(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)))(rollup@4.70.0)(vite@8.0.10(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))
+        version: 1.11.1(@module-federation/vite@1.15.1(rollup@4.70.0)(typescript@5.9.3)(vite@8.0.10(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)))(rollup@4.70.0)(vite@8.0.10(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))
 
   module-federation/react-rsbuild: {}
 
@@ -909,7 +909,7 @@ importers:
         version: 5.9.3
       zephyr-rsbuild-plugin:
         specifier: latest
-        version: 1.9.0(@rsbuild/core@1.7.3)(@rspack/core@1.7.11(@swc/helpers@0.5.21))
+        version: 1.11.1(@rsbuild/core@1.7.3)(@rspack/core@1.7.11(@swc/helpers@0.5.21))
 
   module-federation/react-rsbuild/provider:
     dependencies:
@@ -943,7 +943,7 @@ importers:
         version: 5.9.3
       zephyr-rsbuild-plugin:
         specifier: latest
-        version: 1.9.0(@rsbuild/core@1.7.3)(@rspack/core@1.7.11(@swc/helpers@0.5.21))
+        version: 1.11.1(@rsbuild/core@1.7.3)(@rspack/core@1.7.11(@swc/helpers@0.5.21))
 
   module-federation/react-webpack:
     devDependencies:
@@ -964,7 +964,7 @@ importers:
         version: 19.2.4(react@19.2.4)
       zephyr-webpack-plugin:
         specifier: latest
-        version: 1.9.0(webpack@5.105.1)
+        version: 1.11.1(webpack@5.105.1)
     devDependencies:
       '@babel/core':
         specifier: ^7.28.5
@@ -1001,7 +1001,7 @@ importers:
         version: 19.2.4(react@19.2.4)
       zephyr-webpack-plugin:
         specifier: latest
-        version: 1.9.0(webpack@5.105.1)
+        version: 1.11.1(webpack@5.105.1)
     devDependencies:
       '@babel/core':
         specifier: ^7.28.5
@@ -1053,7 +1053,7 @@ importers:
         specifier: ^1.6.0
         version: 1.7.6(@swc/helpers@0.5.21)
       '@rspack/plugin-react-refresh':
-        specifier: ^1.5.2
+        specifier: ^1.6.1
         version: 1.6.1(react-refresh@0.18.0)
       '@types/canvas-confetti':
         specifier: ^1.9.0
@@ -1078,7 +1078,7 @@ importers:
         version: 5.9.3
       zephyr-rspack-plugin:
         specifier: latest
-        version: 1.9.0(@rspack/core@1.7.6(@swc/helpers@0.5.21))
+        version: 1.11.1(@rspack/core@1.7.6(@swc/helpers@0.5.21))
 
   module-federation/tractor-sample/apps/app: {}
 
@@ -1104,7 +1104,7 @@ importers:
         version: 7.3.0
       zephyr-agent:
         specifier: latest
-        version: 1.9.0
+        version: 1.11.1
     devDependencies:
       '@playwright/test':
         specifier: ^1.61.0
@@ -1127,25 +1127,25 @@ importers:
     devDependencies:
       nitro:
         specifier: ^3.0.260311-beta
-        version: 3.0.260311-beta(chokidar@5.0.0)(dotenv@17.3.1)(giget@2.0.0)(jiti@2.7.0)(lru-cache@11.5.3)(miniflare@4.20260317.2)(rollup@4.70.0)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))(zephyr-agent@1.9.0)
+        version: 3.0.260311-beta(chokidar@5.0.0)(dotenv@17.3.1)(giget@2.0.0)(jiti@2.7.0)(lru-cache@11.5.3)(miniflare@4.20260317.2)(rollup@4.70.0)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))(zephyr-agent@1.11.1)
       vite:
         specifier: ^7.1.12
         version: 7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)
       zephyr-agent:
         specifier: latest
-        version: 1.9.0
+        version: 1.11.1
 
   server/nitro-hello-world:
     devDependencies:
       nitro:
         specifier: ^3.0.260311-beta
-        version: 3.0.260311-beta(chokidar@5.0.0)(dotenv@17.3.1)(giget@2.0.0)(jiti@2.7.0)(lru-cache@11.5.3)(miniflare@4.20260317.2)(rollup@4.70.0)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))(zephyr-agent@1.9.0)
+        version: 3.0.260311-beta(chokidar@5.0.0)(dotenv@17.3.1)(giget@2.0.0)(jiti@2.7.0)(lru-cache@11.5.3)(miniflare@4.20260317.2)(rollup@4.70.0)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))(zephyr-agent@1.11.1)
       vite:
         specifier: ^7.1.12
         version: 7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)
       zephyr-agent:
         specifier: latest
-        version: 1.9.0
+        version: 1.11.1
 
   server/nitro-hono:
     dependencies:
@@ -1155,13 +1155,13 @@ importers:
     devDependencies:
       nitro:
         specifier: ^3.0.260311-beta
-        version: 3.0.260311-beta(chokidar@5.0.0)(dotenv@17.3.1)(giget@2.0.0)(jiti@2.7.0)(lru-cache@11.5.3)(miniflare@4.20260317.2)(rollup@4.70.0)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))(zephyr-agent@1.9.0)
+        version: 3.0.260311-beta(chokidar@5.0.0)(dotenv@17.3.1)(giget@2.0.0)(jiti@2.7.0)(lru-cache@11.5.3)(miniflare@4.20260317.2)(rollup@4.70.0)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))(zephyr-agent@1.11.1)
       vite:
         specifier: ^7.1.12
         version: 7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)
       zephyr-agent:
         specifier: latest
-        version: 1.9.0
+        version: 1.11.1
 
   server/ssr-html-shell:
     dependencies:
@@ -1198,7 +1198,7 @@ importers:
         version: 7.3.6(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)
       vite-plugin-zephyr:
         specifier: latest
-        version: 1.9.0(@module-federation/vite@1.15.1(rollup@4.70.0)(typescript@5.9.3)(vite@7.3.6(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)))(rollup@4.70.0)(vite@7.3.6(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))
+        version: 1.11.1(@module-federation/vite@1.15.1(rollup@4.70.0)(typescript@5.9.3)(vite@7.3.6(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)))(rollup@4.70.0)(vite@7.3.6(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))
       wrangler:
         specifier: ^4.151.0
         version: 4.151.0(@types/node@24.12.2)
@@ -1238,7 +1238,7 @@ importers:
         version: 7.3.6(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)
       vite-plugin-zephyr:
         specifier: latest
-        version: 1.9.0(@module-federation/vite@1.15.1(rollup@4.70.0)(typescript@5.9.3)(vite@7.3.6(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)))(rollup@4.70.0)(vite@7.3.6(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))
+        version: 1.11.1(@module-federation/vite@1.15.1(rollup@4.70.0)(typescript@5.9.3)(vite@7.3.6(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)))(rollup@4.70.0)(vite@7.3.6(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))
       wrangler:
         specifier: ^4.151.0
         version: 4.151.0(@types/node@24.12.2)
@@ -1278,7 +1278,7 @@ importers:
         version: 7.3.6(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)
       vite-plugin-zephyr:
         specifier: latest
-        version: 1.9.0(@module-federation/vite@1.15.1(rollup@4.70.0)(typescript@5.9.3)(vite@7.3.6(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)))(rollup@4.70.0)(vite@7.3.6(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))
+        version: 1.11.1(@module-federation/vite@1.15.1(rollup@4.70.0)(typescript@5.9.3)(vite@7.3.6(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)))(rollup@4.70.0)(vite@7.3.6(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))
       wrangler:
         specifier: ^4.151.0
         version: 4.151.0(@types/node@24.12.2)
@@ -11138,6 +11138,7 @@ packages:
   dts-resolver@2.1.3:
     resolution: {integrity: sha512-bihc7jPC90VrosXNzK0LTE2cuLP6jr0Ro8jk+kMugHReJVLIpHz/xadeq3MhuwyO4TD4OA3L1Q8pBBFRc08Tsw==}
     engines: {node: '>=20.19.0'}
+    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
     peerDependencies:
       oxc-resolver: '>=11.0.0'
     peerDependenciesMeta:
@@ -12264,6 +12265,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   glob@7.2.3:
     resolution: {integrity: sha512-nFR0zLpU2YCaRxwoCJvL6UvCH2JFyFVIvwTLsIf21AuHlMskA1hhTdk+LlYJtOlYt9v6dvszD2BGRqBL+iQK9Q==}
@@ -14837,8 +14839,8 @@ packages:
   param-case@3.0.4:
     resolution: {integrity: sha512-RXlj7zCYokReqWpOPH9oYivUzLYZ5vAPIfEmCTNViosC78F8F0H9y7T7gG2M39ymgutxF5gcFEsyZQSph9Bp3A==}
 
-  parcel-reporter-zephyr@1.9.0:
-    resolution: {integrity: sha512-0bUzeWlRFnjpeTxoOQwwbxW6fgoGRgaWYmXBAE+rpRIhAU0W5wNI/pamzcEiV2H+yRp8ymhRmCsMlrGmArBGHQ==}
+  parcel-reporter-zephyr@1.11.1:
+    resolution: {integrity: sha512-Ky3BYsEqudyJwnIgmaVnoPVjkbpx46dgWtySQZ+UDBVBj5IqCtYiwmBv7vlDhJdk8BZA/QJfIKV4ZbGC1DjIJg==}
     peerDependencies:
       '@parcel/plugin': ^2.0.0
       '@parcel/types': ^2.0.0
@@ -16551,8 +16553,8 @@ packages:
     peerDependencies:
       postcss: 8.x
 
-  rollup-plugin-zephyr@1.9.0:
-    resolution: {integrity: sha512-wCm5jD3tXMM6D0tPa/JZk/Vs7F++0Zr2hIW9OHwclI2yNyMc4JybICCn6zVckGRhUvmncddRlFXBbNtLdFvHGg==}
+  rollup-plugin-zephyr@1.11.1:
+    resolution: {integrity: sha512-YYZ/K2ErQl/E2kBX7rhUWtbweYM4NN+KqIZ4YC+6m+q49L0PZZnDyAdE51QIgdMT/VDNThxF0NERM18EZFD/uw==}
     peerDependencies:
       rollup: ^4.0.0
 
@@ -18471,14 +18473,14 @@ packages:
       '@testing-library/jest-dom':
         optional: true
 
-  vite-plugin-tanstack-start-zephyr@1.9.0:
-    resolution: {integrity: sha512-wXh0MorauDutLpTlaXT19x5mCf/jSaUVWypGTfy61LEo8noNi+SUUNnJsh7MNTxSKUT+j4Cx8tvuUAdRPI62aA==}
+  vite-plugin-tanstack-start-zephyr@1.11.1:
+    resolution: {integrity: sha512-6Vjowhu8iGKrjZjiNQWVEVDy4kHs+brIOQci8rMKZs+hzQa5K3jGs13WBcSbAydoZSjHNVn4qiyMzrIVrqA9NQ==}
     peerDependencies:
       '@tanstack/react-start': ^1.0.0
       vite: ^7.0.0 || ^8.0.0
 
-  vite-plugin-zephyr@1.9.0:
-    resolution: {integrity: sha512-7PU3LuWixIpJ4Lyj/8CDmHHf+CF+4uttjk28RQ/hJfPce2yrsoOGtoV/GM9XDBdMeMg1R/4UsxVbqLfaaUcIng==}
+  vite-plugin-zephyr@1.11.1:
+    resolution: {integrity: sha512-fxuh12QgOhgIGxqpoDJDFNARK0z3H/Hbq3N+k44pPCFS7doQguzD3vHDvPsApoJZbEQSLj9QUZkCMbx89AhO7A==}
     peerDependencies:
       '@module-federation/vite': ^1.13.2
       rollup: ^4.0.0
@@ -19379,54 +19381,54 @@ packages:
   youch@4.1.0-beta.10:
     resolution: {integrity: sha512-rLfVLB4FgQneDr0dv1oddCVZmKjcJ6yX6mS4pU82Mq/Dt9a3cLZQ62pDBL4AUO+uVrCvtWz3ZFUL2HFAFJ/BXQ==}
 
-  zephyr-agent@1.9.0:
-    resolution: {integrity: sha512-77LdW+lF+nCBU1zT65Exmtljj2CrI1r2BSuPVpCTDAkuGemenmwHyaMp1HgnyJHSHWakdRYs4LizcpZvAry4dw==}
+  zephyr-agent@1.11.1:
+    resolution: {integrity: sha512-utjKaesEyIshoLk1aSO4+d2s7/lBBZFUdwTBoZT+rCffSzZOCKf0PxdJQ9Bic1GGkEuBFp4C9yO07EYxxWqR3w==}
 
-  zephyr-astro-integration@1.9.0:
-    resolution: {integrity: sha512-Amiia6Gjmn2zzzQEXLDqzaV+TpDo37vA+hh+EKAYdAOqhClQ5HNScLtSYcEzbhuajsU9zgMBALhImNu2ZCuC2w==}
+  zephyr-astro-integration@1.11.1:
+    resolution: {integrity: sha512-Be5hbsN7GTctJMJJOGVZJ31hgXxthbbqIDrRUkcw7iUocy7KtZ1HKBHwe21AiqdRmcN4m9fLVe0wtJuri9VmYA==}
     peerDependencies:
       astro: ^4.0.0 || ^5.15.8 || ^6.4.6 || ^7.0.7
       vite: ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
 
-  zephyr-edge-contract@1.9.0:
-    resolution: {integrity: sha512-G93o2CkhTlJjyNem6cYx1nfnEYbWxDwHRrD6mgd/8+hF/OedxFhtTdSUzXf6YdRD8BtZUBzJOEDZEKTHeDEr6g==}
+  zephyr-edge-contract@1.11.1:
+    resolution: {integrity: sha512-zm751TI/D/Ojf6ki3L+ZhJT+vesYh6KKv2NbQq7ulgRpZjrLtTJxTDm/bnIAcBD9plDJEYy/UiEe09A4tVrx/Q==}
 
-  zephyr-modernjs-plugin@1.9.0:
-    resolution: {integrity: sha512-XTxr6avIziba0G7nJ5PnageTHeOz79T9jT2WOtkOxMf8W+HtSueD7Es1QhWpZsJ8jkxSAU3KNeVNVpcetVWwFQ==}
+  zephyr-modernjs-plugin@1.11.1:
+    resolution: {integrity: sha512-H2aO1FD1Fhs79+DaPbV+boJvHvxRAsLGzBjkECtvtc7ArdbrFdxgM/PnLZTFqfqH15XMC0dkumit0A6JiXfSKw==}
     peerDependencies:
       '@modern-js/app-tools': ^3.0.0
-      zephyr-rspack-plugin: ^1.9.0
+      zephyr-rspack-plugin: ^1.11.1
     peerDependenciesMeta:
       zephyr-rspack-plugin:
         optional: true
 
-  zephyr-rolldown-plugin@1.9.0:
-    resolution: {integrity: sha512-av5kCQ9Z2YOEzSzcqO7Qbo+W9FoPCsopqFhBLW0bTmKFn7eDlmxc1lzwNO6xqq8vhYfn+9fvpWsXGugzG/lA3A==}
+  zephyr-rolldown-plugin@1.11.1:
+    resolution: {integrity: sha512-T+8H8SbxeUJ5sXWRTrvDT6Rcn4k8+8E0ViH7lu0C0zVVxhsbiZkLCZDjFgSOGHoNfWqEG54Zxo9fIxIbLqThAg==}
     peerDependencies:
       rolldown: '>=1.0.0-beta.0'
 
-  zephyr-rsbuild-plugin@1.9.0:
-    resolution: {integrity: sha512-j8irAutwQtY5FR7n08PxfBxpp8x+4Io0DmHSU9JvgtPpXZsUbNXk3Y4gxFc9X2PPN6Q3+g1lVzcqFCpcGFhzAg==}
+  zephyr-rsbuild-plugin@1.11.1:
+    resolution: {integrity: sha512-7lwzsW44Z+HPvmPuQBpOexAZH0xa0+/FGvi2ugBXXvs+Fz9FU3bAYu5+cEjHyTbbdG4Tbq8m1Rotivh0A9nVWg==}
     peerDependencies:
       '@rsbuild/core': ^1.0.0 || ^2.0.0-0
 
-  zephyr-rspack-plugin@1.9.0:
-    resolution: {integrity: sha512-0z1sU8KoPNNytCju4xZkJ3zGZcU07cS57g4mqy0CnuaidHvy+D9LRVOmQqX5sqjUnXCkunY+SHCnh4ZhGKyLMQ==}
+  zephyr-rspack-plugin@1.11.1:
+    resolution: {integrity: sha512-UYEvf9aUdlZce7nr7gWM46yOYt91+z3AOKu3rJkf1c173Y42Zr8t7LYUtZAALDKnd6WhhdlfHuuTGYvY593yrw==}
     peerDependencies:
       '@rspack/core': ^1.0.0 || ^2.0.0-0
 
-  zephyr-rspress-plugin@1.9.0:
-    resolution: {integrity: sha512-1JnqffYh4aH230wdJfkaMV1+LcRreNFsKKd5Nb6LjzAn8Hx3Pd48rFgSwobww37c4ONxTdLoy+zzKy0Zb/EQWQ==}
+  zephyr-rspress-plugin@1.11.1:
+    resolution: {integrity: sha512-+SrYYpz6O/zARZZV/XU4Q3x767s35I+dfU5Kzm0uPcChCl5d2anVHZ+p+Qme5RzareITsnvWZhE7TqN5hkurxg==}
     peerDependencies:
       '@rspress/core': ^2.0.0
 
-  zephyr-webpack-plugin@1.9.0:
-    resolution: {integrity: sha512-1uAIIqpSn0he7uAMgXtH+fvEZ8bJlIS1IfZ6wTb4CF6oWUhIs0wbGwu/+pMoxWPjLva+WcOfWjZ1YVRrLWhyzg==}
+  zephyr-webpack-plugin@1.11.1:
+    resolution: {integrity: sha512-V/xUxGbdWsJBGTPp7pbTwEF7ifgOpj66htWeokFVojRobjtBQG+sGTqvhR7qIcKzklTKs54nANM2SfN1O71HMw==}
     peerDependencies:
       webpack: ^5.0.0
 
-  zephyr-xpack-internal@1.9.0:
-    resolution: {integrity: sha512-h6jXO1wiTByzN9Sb+uht/5jX8/5aMrL68s/a+rZkoOoyMx2u8NsP2bzMoXtrJw2mO8ZnIt+GQW4tALOgHBW1lw==}
+  zephyr-xpack-internal@1.11.1:
+    resolution: {integrity: sha512-LlHBawzfCGVr67Aj5JEmYNAV3FyXdQDIXPAadc/0wwdv2L+GtuWUQi7FED3YZgKFDvew9sovGnYyFpu1HHuRtw==}
 
   zimmerframe@1.1.4:
     resolution: {integrity: sha512-B58NGBEoc8Y9MWWCQGl/gq9xBCe4IiKM0a2x7GZdQKOW5Exr8S1W24J6OgM1njK8xCRGvAJIL/MxXHf6SkmQKQ==}
@@ -36919,7 +36921,7 @@ snapshots:
 
   nice-try@1.0.5: {}
 
-  nitro@3.0.260311-beta(chokidar@5.0.0)(dotenv@17.3.1)(giget@2.0.0)(jiti@2.7.0)(lru-cache@11.5.3)(miniflare@4.20260317.2)(rollup@4.70.0)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))(zephyr-agent@1.9.0):
+  nitro@3.0.260311-beta(chokidar@5.0.0)(dotenv@17.3.1)(giget@2.0.0)(jiti@2.7.0)(lru-cache@11.5.3)(miniflare@4.20260317.2)(rollup@4.70.0)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))(zephyr-agent@1.11.1):
     dependencies:
       consola: 3.4.2
       crossws: 0.4.4(srvx@0.11.13)
@@ -36941,7 +36943,7 @@ snapshots:
       jiti: 2.7.0
       rollup: 4.70.0
       vite: 7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)
-      zephyr-agent: 1.9.0
+      zephyr-agent: 1.11.1
     transitivePeerDependencies:
       - '@azure/app-configuration'
       - '@azure/cosmos'
@@ -37374,12 +37376,12 @@ snapshots:
       dot-case: 3.0.4
       tslib: 2.9.1
 
-  parcel-reporter-zephyr@1.9.0(@parcel/plugin@2.16.0(@parcel/core@2.16.0(@swc/helpers@0.5.21)))(@parcel/types@2.16.0(@parcel/core@2.16.0(@swc/helpers@0.5.21))):
+  parcel-reporter-zephyr@1.11.1(@parcel/plugin@2.16.0(@parcel/core@2.16.0(@swc/helpers@0.5.21)))(@parcel/types@2.16.0(@parcel/core@2.16.0(@swc/helpers@0.5.21))):
     dependencies:
       '@parcel/plugin': 2.16.0(@parcel/core@2.16.0(@swc/helpers@0.5.21))
       '@parcel/types': 2.16.0(@parcel/core@2.16.0(@swc/helpers@0.5.21))
-      zephyr-agent: 1.9.0
-      zephyr-edge-contract: 1.9.0
+      zephyr-agent: 1.11.1
+      zephyr-edge-contract: 1.11.1
     transitivePeerDependencies:
       - kerberos
       - supports-color
@@ -39304,11 +39306,11 @@ snapshots:
     transitivePeerDependencies:
       - ts-node
 
-  rollup-plugin-zephyr@1.9.0(rollup@4.60.0):
+  rollup-plugin-zephyr@1.11.1(rollup@4.60.0):
     dependencies:
       rollup: 4.60.0
-      zephyr-agent: 1.9.0
-      zephyr-edge-contract: 1.9.0
+      zephyr-agent: 1.11.1
+      zephyr-edge-contract: 1.11.1
     transitivePeerDependencies:
       - kerberos
       - supports-color
@@ -41761,65 +41763,65 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  vite-plugin-tanstack-start-zephyr@1.9.0(@tanstack/react-start@1.167.16(@rsbuild/core@1.7.5)(crossws@0.4.4(srvx@0.11.22))(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(vite-plugin-solid@2.11.11(@testing-library/jest-dom@6.9.1)(solid-js@1.9.11)(vite@7.3.1(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)))(vite@7.3.1(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))(webpack@5.105.1))(vite@7.3.1(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)):
+  vite-plugin-tanstack-start-zephyr@1.11.1(@tanstack/react-start@1.167.16(@rsbuild/core@1.7.5)(crossws@0.4.4(srvx@0.11.22))(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(vite-plugin-solid@2.11.11(@testing-library/jest-dom@6.9.1)(solid-js@1.9.11)(vite@7.3.1(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)))(vite@7.3.1(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))(webpack@5.105.1))(vite@7.3.1(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)):
     dependencies:
       '@tanstack/react-start': 1.167.16(@rsbuild/core@1.7.5)(crossws@0.4.4(srvx@0.11.22))(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(vite-plugin-solid@2.11.11(@testing-library/jest-dom@6.9.1)(solid-js@1.9.11)(vite@7.3.1(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)))(vite@7.3.1(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))(webpack@5.105.1)
       vite: 7.3.1(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)
-      zephyr-agent: 1.9.0
+      zephyr-agent: 1.11.1
     transitivePeerDependencies:
       - kerberos
       - supports-color
 
-  vite-plugin-zephyr@1.9.0(@module-federation/vite@1.15.1(rollup@4.70.0)(typescript@5.9.3)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.90.0)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)))(rollup@4.70.0)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.90.0)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)):
+  vite-plugin-zephyr@1.11.1(@module-federation/vite@1.15.1(rollup@4.70.0)(typescript@5.9.3)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.90.0)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)))(rollup@4.70.0)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.90.0)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)):
     dependencies:
       acorn: 8.18.0
       acorn-walk: 8.3.5
       magic-string: 1.2.3
       rollup: 4.70.0
       vite: 7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.90.0)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)
-      zephyr-agent: 1.9.0
+      zephyr-agent: 1.11.1
     optionalDependencies:
       '@module-federation/vite': 1.15.1(rollup@4.70.0)(typescript@5.9.3)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.90.0)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))
     transitivePeerDependencies:
       - kerberos
       - supports-color
 
-  vite-plugin-zephyr@1.9.0(@module-federation/vite@1.15.1(rollup@4.70.0)(typescript@5.9.3)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)))(rollup@4.70.0)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)):
+  vite-plugin-zephyr@1.11.1(@module-federation/vite@1.15.1(rollup@4.70.0)(typescript@5.9.3)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)))(rollup@4.70.0)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)):
     dependencies:
       acorn: 8.18.0
       acorn-walk: 8.3.5
       magic-string: 1.2.3
       rollup: 4.70.0
       vite: 7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)
-      zephyr-agent: 1.9.0
+      zephyr-agent: 1.11.1
     optionalDependencies:
       '@module-federation/vite': 1.15.1(rollup@4.70.0)(typescript@5.9.3)(vite@7.3.1(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))
     transitivePeerDependencies:
       - kerberos
       - supports-color
 
-  vite-plugin-zephyr@1.9.0(@module-federation/vite@1.15.1(rollup@4.70.0)(typescript@5.9.3)(vite@7.3.6(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)))(rollup@4.70.0)(vite@7.3.6(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)):
+  vite-plugin-zephyr@1.11.1(@module-federation/vite@1.15.1(rollup@4.70.0)(typescript@5.9.3)(vite@7.3.6(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)))(rollup@4.70.0)(vite@7.3.6(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)):
     dependencies:
       acorn: 8.18.0
       acorn-walk: 8.3.5
       magic-string: 1.2.3
       rollup: 4.70.0
       vite: 7.3.6(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)
-      zephyr-agent: 1.9.0
+      zephyr-agent: 1.11.1
     optionalDependencies:
       '@module-federation/vite': 1.15.1(rollup@4.70.0)(typescript@5.9.3)(vite@7.3.6(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))
     transitivePeerDependencies:
       - kerberos
       - supports-color
 
-  vite-plugin-zephyr@1.9.0(@module-federation/vite@1.15.1(rollup@4.70.0)(typescript@5.9.3)(vite@8.0.10(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)))(rollup@4.70.0)(vite@8.0.10(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)):
+  vite-plugin-zephyr@1.11.1(@module-federation/vite@1.15.1(rollup@4.70.0)(typescript@5.9.3)(vite@8.0.10(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)))(rollup@4.70.0)(vite@8.0.10(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)):
     dependencies:
       acorn: 8.18.0
       acorn-walk: 8.3.5
       magic-string: 1.2.3
       rollup: 4.70.0
       vite: 8.0.10(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)
-      zephyr-agent: 1.9.0
+      zephyr-agent: 1.11.1
     optionalDependencies:
       '@module-federation/vite': 1.15.1(rollup@4.70.0)(typescript@5.9.3)(vite@8.0.10(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))
     transitivePeerDependencies:
@@ -42949,7 +42951,7 @@ snapshots:
       cookie: 1.1.1
       youch-core: 0.3.3
 
-  zephyr-agent@1.9.0:
+  zephyr-agent@1.11.1:
     dependencies:
       '@bybrave/proper-lockfile2': 5.0.0
       '@toon-format/toon': 4.1.1
@@ -42961,147 +42963,147 @@ snapshots:
       jiti: 2.7.0
       jose: 6.2.12
       open: 11.0.4
-      zephyr-edge-contract: 1.9.0
+      zephyr-edge-contract: 1.11.1
     transitivePeerDependencies:
       - kerberos
       - supports-color
 
-  zephyr-astro-integration@1.9.0(astro@5.18.1(@types/node@26.6.11)(db0@0.3.4)(jiti@2.7.0)(lightningcss@1.32.0)(rollup@4.70.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(typescript@5.9.3)(yaml@2.8.2))(vite@8.0.10(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)):
+  zephyr-astro-integration@1.11.1(astro@5.18.1(@types/node@26.6.11)(db0@0.3.4)(jiti@2.7.0)(lightningcss@1.32.0)(rollup@4.70.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(typescript@5.9.3)(yaml@2.8.2))(vite@8.0.10(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)):
     dependencies:
       astro: 5.18.1(@types/node@26.6.11)(db0@0.3.4)(jiti@2.7.0)(lightningcss@1.32.0)(rollup@4.70.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(typescript@5.9.3)(yaml@2.8.2)
       vite: 8.0.10(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2)
-      zephyr-agent: 1.9.0
-      zephyr-edge-contract: 1.9.0
+      zephyr-agent: 1.11.1
+      zephyr-edge-contract: 1.11.1
     transitivePeerDependencies:
       - kerberos
       - supports-color
 
-  zephyr-edge-contract@1.9.0: {}
+  zephyr-edge-contract@1.11.1: {}
 
-  zephyr-modernjs-plugin@1.9.0(@modern-js/app-tools@2.70.8(@rspack/core@1.7.11(@swc/helpers@0.5.18))(encoding@0.1.13)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(rollup@4.70.0)(styled-components@5.3.11(@babel/core@7.29.7)(react-dom@19.2.4(react@19.2.4))(react-is@18.3.1)(react@19.2.4))(tsconfig-paths@4.2.0)(type-fest@4.41.0)(typescript@5.9.3)(webpack-dev-server@5.2.6(webpack@5.105.1(esbuild@0.25.5))))(zephyr-rspack-plugin@1.9.0(@rspack/core@1.7.11(@swc/helpers@0.5.18))):
+  zephyr-modernjs-plugin@1.11.1(@modern-js/app-tools@2.70.8(@rspack/core@1.7.11(@swc/helpers@0.5.18))(encoding@0.1.13)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(rollup@4.70.0)(styled-components@5.3.11(@babel/core@7.29.7)(react-dom@19.2.4(react@19.2.4))(react-is@18.3.1)(react@19.2.4))(tsconfig-paths@4.2.0)(type-fest@4.41.0)(typescript@5.9.3)(webpack-dev-server@5.2.6(webpack@5.105.1(esbuild@0.25.5))))(zephyr-rspack-plugin@1.11.1(@rspack/core@1.7.11(@swc/helpers@0.5.18))):
     dependencies:
       '@modern-js/app-tools': 2.70.8(@rspack/core@1.7.11(@swc/helpers@0.5.18))(encoding@0.1.13)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(rollup@4.70.0)(styled-components@5.3.11(@babel/core@7.29.7)(react-dom@19.2.4(react@19.2.4))(react-is@18.3.1)(react@19.2.4))(tsconfig-paths@4.2.0)(type-fest@4.41.0)(typescript@5.9.3)(webpack-dev-server@5.2.6(webpack@5.105.1(esbuild@0.25.5)))
-      zephyr-agent: 1.9.0
-      zephyr-edge-contract: 1.9.0
+      zephyr-agent: 1.11.1
+      zephyr-edge-contract: 1.11.1
     optionalDependencies:
-      zephyr-rspack-plugin: 1.9.0(@rspack/core@1.7.11(@swc/helpers@0.5.18))
+      zephyr-rspack-plugin: 1.11.1(@rspack/core@1.7.11(@swc/helpers@0.5.18))
     transitivePeerDependencies:
       - kerberos
       - supports-color
 
-  zephyr-rolldown-plugin@1.9.0(rolldown@1.0.0-beta.46):
+  zephyr-rolldown-plugin@1.11.1(rolldown@1.0.0-beta.46):
     dependencies:
       rolldown: 1.0.0-beta.46
-      zephyr-agent: 1.9.0
-      zephyr-edge-contract: 1.9.0
+      zephyr-agent: 1.11.1
+      zephyr-edge-contract: 1.11.1
     transitivePeerDependencies:
       - kerberos
       - supports-color
 
-  zephyr-rolldown-plugin@1.9.0(rolldown@1.0.0-rc.17):
+  zephyr-rolldown-plugin@1.11.1(rolldown@1.0.0-rc.17):
     dependencies:
       rolldown: 1.0.0-rc.17
-      zephyr-agent: 1.9.0
-      zephyr-edge-contract: 1.9.0
+      zephyr-agent: 1.11.1
+      zephyr-edge-contract: 1.11.1
     transitivePeerDependencies:
       - kerberos
       - supports-color
 
-  zephyr-rsbuild-plugin@1.9.0(@rsbuild/core@1.7.3)(@rspack/core@1.7.11(@swc/helpers@0.5.21)):
+  zephyr-rsbuild-plugin@1.11.1(@rsbuild/core@1.7.3)(@rspack/core@1.7.11(@swc/helpers@0.5.21)):
     dependencies:
       '@rsbuild/core': 1.7.3
-      zephyr-agent: 1.9.0
-      zephyr-rspack-plugin: 1.9.0(@rspack/core@1.7.11(@swc/helpers@0.5.21))
-      zephyr-xpack-internal: 1.9.0
+      zephyr-agent: 1.11.1
+      zephyr-rspack-plugin: 1.11.1(@rspack/core@1.7.11(@swc/helpers@0.5.21))
+      zephyr-xpack-internal: 1.11.1
     transitivePeerDependencies:
       - '@rspack/core'
       - kerberos
       - supports-color
 
-  zephyr-rsbuild-plugin@1.9.0(@rsbuild/core@1.7.3)(@rspack/core@1.7.6(@swc/helpers@0.5.18)):
+  zephyr-rsbuild-plugin@1.11.1(@rsbuild/core@1.7.3)(@rspack/core@1.7.6(@swc/helpers@0.5.18)):
     dependencies:
       '@rsbuild/core': 1.7.3
-      zephyr-agent: 1.9.0
-      zephyr-rspack-plugin: 1.9.0(@rspack/core@1.7.6(@swc/helpers@0.5.18))
-      zephyr-xpack-internal: 1.9.0
+      zephyr-agent: 1.11.1
+      zephyr-rspack-plugin: 1.11.1(@rspack/core@1.7.6(@swc/helpers@0.5.18))
+      zephyr-xpack-internal: 1.11.1
     transitivePeerDependencies:
       - '@rspack/core'
       - kerberos
       - supports-color
 
-  zephyr-rsbuild-plugin@1.9.0(@rsbuild/core@1.7.5)(@rspack/core@1.7.11(@swc/helpers@0.5.21)):
+  zephyr-rsbuild-plugin@1.11.1(@rsbuild/core@1.7.5)(@rspack/core@1.7.11(@swc/helpers@0.5.21)):
     dependencies:
       '@rsbuild/core': 1.7.5
-      zephyr-agent: 1.9.0
-      zephyr-rspack-plugin: 1.9.0(@rspack/core@1.7.11(@swc/helpers@0.5.21))
-      zephyr-xpack-internal: 1.9.0
+      zephyr-agent: 1.11.1
+      zephyr-rspack-plugin: 1.11.1(@rspack/core@1.7.11(@swc/helpers@0.5.21))
+      zephyr-xpack-internal: 1.11.1
     transitivePeerDependencies:
       - '@rspack/core'
       - kerberos
       - supports-color
 
-  zephyr-rspack-plugin@1.9.0(@rspack/core@1.7.11(@swc/helpers@0.5.18)):
+  zephyr-rspack-plugin@1.11.1(@rspack/core@1.7.11(@swc/helpers@0.5.18)):
     dependencies:
       '@rspack/core': 1.7.11(@swc/helpers@0.5.18)
-      zephyr-agent: 1.9.0
-      zephyr-xpack-internal: 1.9.0
+      zephyr-agent: 1.11.1
+      zephyr-xpack-internal: 1.11.1
     transitivePeerDependencies:
       - kerberos
       - supports-color
 
-  zephyr-rspack-plugin@1.9.0(@rspack/core@1.7.11(@swc/helpers@0.5.21)):
+  zephyr-rspack-plugin@1.11.1(@rspack/core@1.7.11(@swc/helpers@0.5.21)):
     dependencies:
       '@rspack/core': 1.7.11(@swc/helpers@0.5.21)
-      zephyr-agent: 1.9.0
-      zephyr-xpack-internal: 1.9.0
+      zephyr-agent: 1.11.1
+      zephyr-xpack-internal: 1.11.1
     transitivePeerDependencies:
       - kerberos
       - supports-color
 
-  zephyr-rspack-plugin@1.9.0(@rspack/core@1.7.6(@swc/helpers@0.5.18)):
+  zephyr-rspack-plugin@1.11.1(@rspack/core@1.7.6(@swc/helpers@0.5.18)):
     dependencies:
       '@rspack/core': 1.7.6(@swc/helpers@0.5.18)
-      zephyr-agent: 1.9.0
-      zephyr-xpack-internal: 1.9.0
+      zephyr-agent: 1.11.1
+      zephyr-xpack-internal: 1.11.1
     transitivePeerDependencies:
       - kerberos
       - supports-color
 
-  zephyr-rspack-plugin@1.9.0(@rspack/core@1.7.6(@swc/helpers@0.5.21)):
+  zephyr-rspack-plugin@1.11.1(@rspack/core@1.7.6(@swc/helpers@0.5.21)):
     dependencies:
       '@rspack/core': 1.7.6(@swc/helpers@0.5.21)
-      zephyr-agent: 1.9.0
-      zephyr-xpack-internal: 1.9.0
+      zephyr-agent: 1.11.1
+      zephyr-xpack-internal: 1.11.1
     transitivePeerDependencies:
       - kerberos
       - supports-color
 
-  zephyr-rspress-plugin@1.9.0(@rsbuild/core@1.7.3)(@rspack/core@1.7.6(@swc/helpers@0.5.18))(@rspress/core@1.45.8(tslib@2.9.1)(webpack@5.105.1)):
+  zephyr-rspress-plugin@1.11.1(@rsbuild/core@1.7.3)(@rspack/core@1.7.6(@swc/helpers@0.5.18))(@rspress/core@1.45.8(tslib@2.9.1)(webpack@5.105.1)):
     dependencies:
       '@rspress/core': 1.45.8(tslib@2.9.1)(webpack@5.105.1)
-      zephyr-agent: 1.9.0
-      zephyr-edge-contract: 1.9.0
-      zephyr-rsbuild-plugin: 1.9.0(@rsbuild/core@1.7.3)(@rspack/core@1.7.6(@swc/helpers@0.5.18))
-      zephyr-xpack-internal: 1.9.0
+      zephyr-agent: 1.11.1
+      zephyr-edge-contract: 1.11.1
+      zephyr-rsbuild-plugin: 1.11.1(@rsbuild/core@1.7.3)(@rspack/core@1.7.6(@swc/helpers@0.5.18))
+      zephyr-xpack-internal: 1.11.1
     transitivePeerDependencies:
       - '@rsbuild/core'
       - '@rspack/core'
       - kerberos
       - supports-color
 
-  zephyr-webpack-plugin@1.9.0(webpack@5.105.1):
+  zephyr-webpack-plugin@1.11.1(webpack@5.105.1):
     dependencies:
       webpack: 5.105.1(webpack-cli@6.0.1)
-      zephyr-agent: 1.9.0
-      zephyr-xpack-internal: 1.9.0
+      zephyr-agent: 1.11.1
+      zephyr-xpack-internal: 1.11.1
     transitivePeerDependencies:
       - kerberos
       - supports-color
 
-  zephyr-xpack-internal@1.9.0:
+  zephyr-xpack-internal@1.11.1:
     dependencies:
-      zephyr-agent: 1.9.0
-      zephyr-edge-contract: 1.9.0
+      zephyr-agent: 1.11.1
+      zephyr-edge-contract: 1.11.1
     transitivePeerDependencies:
       - kerberos
       - supports-color
