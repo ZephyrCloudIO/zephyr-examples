@@ -9,7 +9,7 @@
     "preview": "rsbuild preview"
   },
   "dependencies": {
-    "@angular/common": "20.3.19",
+    "@angular/common": "21.2.20",
     "@angular/compiler": "20.3.19",
     "@angular/core": "20.3.19",
     "@angular/platform-browser": "20.3.19",
