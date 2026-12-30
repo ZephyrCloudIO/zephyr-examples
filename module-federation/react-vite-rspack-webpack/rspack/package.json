@@ -13,8 +13,8 @@
   "devDependencies": {
     "@rspack/cli": "^1.6.0",
     "@rspack/core": "^1.6.0",
-    "@types/react": "^19.2.2",
-    "@types/react-dom": "^19.2.2",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
     "cross-env": "^10.1.0"
   },
   "dependencies": {
